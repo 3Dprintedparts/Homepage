@@ -12,8 +12,9 @@ RewriteRule ^ https://www.3dprintedparts.de%{REQUEST_URI} [R=301,L]
 # Alte Adressen der bisherigen Seite auf die neuen umleiten
 RedirectMatch 301 ^/3-d-druckteil-kalkulieren/?$ /kontakt/
 RedirectMatch 301 ^/kontaktformular/?$ /kontakt/
-RedirectMatch 301 ^/filamentshop/?$ /filament/
-RedirectMatch 301 ^/filamentbestellung/?$ /filament/
+RedirectMatch 301 ^/filamentshop/?$ /filament/bestellen/
+RedirectMatch 301 ^/filamentbestellung/?$ /filament/bestellen/
+RedirectMatch 301 ^/filament/?$ /filament/bestellen/
 RedirectMatch 301 ^/inside-3-d-druck/?$ /3d-druck/#oberflaechen
 RedirectMatch 301 ^/produkte/?$ /
 RedirectMatch 301 ^/referenzen/?$ /#referenzen
