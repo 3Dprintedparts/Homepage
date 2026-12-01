@@ -108,9 +108,17 @@ try {
             if ($gespeichert) {
                 $info = '';
                 if (!empty($_POST['mail'])) {
-                    $ok = mail_senden($ziel['email'], 'Neue Datei in Ihrem Kundenbereich',
-                        "Guten Tag " . $ziel['name'] . ",\n\nwir haben " . (count($gespeichert) === 1 ? 'eine Datei' : count($gespeichert) . ' Dateien') . " für Sie bereitgestellt:\n- " . implode("\n- ", $gespeichert)
-                        . "\n\nSie können sie in Ihrem Kundenbereich herunterladen:\n" . SEITE . "/konto/\n\nFreundliche Grüße\n3Dprintedparts – Sascha Priwall\n07143 959011");
+                    $n = count($gespeichert);
+                    [$mt, $mh] = mail_vorlage([
+                        'titel' => $n === 1 ? 'Neue Datei für Sie' : 'Neue Dateien für Sie',
+                        'anrede' => 'Guten Tag ' . $ziel['name'],
+                        'absaetze' => [$n === 1 ? 'in Ihrem Kundenbereich liegt eine neue Datei zum Download bereit:' : 'in Ihrem Kundenbereich liegen ' . $n . ' neue Dateien zum Download bereit:'],
+                        'liste' => $gespeichert,
+                        'knopf_text' => 'Zum Kundenbereich',
+                        'knopf_url' => SEITE . '/konto/',
+                        'hinweis' => 'Zum Herunterladen melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.',
+                    ]);
+                    $ok = mail_senden($ziel['email'], 'Neue Datei in Ihrem Kundenbereich', $mt, $mh);
                     $info = $ok ? ' Der Kunde wurde per E-Mail informiert.' : ' Die E-Mail an den Kunden konnte nicht gesendet werden.';
                 }
                 flash(count($gespeichert) . ' Datei(en) für ' . $ziel['name'] . ' bereitgestellt.' . $info);

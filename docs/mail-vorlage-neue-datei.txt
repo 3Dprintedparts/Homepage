@@ -1,0 +1,15 @@
+{{ANREDE}},
+
+in Ihrem Kundenbereich liegt eine neue Datei zum Download bereit:
+
+- {{DATEINAME}}
+
+Zum Kundenbereich:
+https://www.3dprintedparts.de/konto/
+
+Zum Herunterladen melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.
+
+Freundliche Grüße
+3Dprintedparts – Sascha Priwall
+Tel. 07143 959011 · kontakt@3dprintedparts.de
+https://www.3dprintedparts.de

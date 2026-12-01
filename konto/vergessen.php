@@ -27,9 +27,15 @@ try {
                 $st->execute([':e' => $email]);
                 if ($k = $st->fetch()) {
                     $token = einladung_erzeugen((int) $k['id']);
-                    mail_senden($k['email'], 'Passwort für Ihren Kundenbereich festlegen',
-                        "Guten Tag " . $k['name'] . ",\n\nüber den folgenden Link können Sie ein Passwort für Ihren Kundenbereich festlegen. Der Link ist 7 Tage gültig und kann nur einmal benutzt werden:\n\n"
-                        . SEITE . "/konto/passwort-festlegen.php?t=" . $token . "\n\nWenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.\n\nFreundliche Grüße\n3Dprintedparts – Sascha Priwall\n07143 959011");
+                    [$mt, $mh] = mail_vorlage([
+                        'titel' => 'Passwort festlegen',
+                        'anrede' => 'Guten Tag ' . $k['name'],
+                        'absaetze' => ['über den folgenden Button können Sie ein Passwort für Ihren Kundenbereich festlegen. Der Link ist 7 Tage gültig und kann nur einmal benutzt werden.'],
+                        'knopf_text' => 'Passwort festlegen',
+                        'knopf_url' => SEITE . '/konto/passwort-festlegen.php?t=' . $token,
+                        'hinweis' => 'Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren.',
+                    ]);
+                    mail_senden($k['email'], 'Passwort für Ihren Kundenbereich festlegen', $mt, $mh);
                 }
             }
             $fertig = true;

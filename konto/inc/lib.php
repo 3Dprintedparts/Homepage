@@ -147,9 +147,61 @@ function ip_hash(): string { return hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '
 function mail_hash(string $m): string { return hash('sha256', strtolower($m) . '|3dpp-konto'); }
 
 function betreff(string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; }
-function mail_senden(string $an, string $betreff, string $text): bool {
-    $kopf = "From: 3Dprintedparts <" . MAIL_VON . ">\r\nReply-To: " . MAIL_VON . "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nMIME-Version: 1.0";
-    return @mail($an, betreff($betreff), $text, $kopf, '-f' . MAIL_VON);
+function mail_senden(string $an, string $betreff, string $text, ?string $html = null): bool {
+    $kopf = "From: 3Dprintedparts <" . MAIL_VON . ">\r\nReply-To: " . MAIL_VON . "\r\nMIME-Version: 1.0\r\n";
+    if ($html === null) {
+        $kopf .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+        return @mail($an, betreff($betreff), $text, $kopf, '-f' . MAIL_VON);
+    }
+    $g = '=_dpp_' . bin2hex(random_bytes(12));
+    $kopf .= "Content-Type: multipart/alternative; boundary=\"" . $g . "\"";
+    $body = "--" . $g . "\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
+        . "--" . $g . "\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
+        . "--" . $g . "--\r\n";
+    return @mail($an, betreff($betreff), $body, $kopf, '-f' . MAIL_VON);
+}
+
+/**
+ * Gestaltete E-Mail (HTML + Text-Alternative).
+ * $d: titel, anrede, absaetze[] (Text), liste[] (optional, Dateinamen o. ä.), knopf_text, knopf_url, hinweis (optional, klein)
+ * Gibt [text, html] zurück.
+ */
+function mail_vorlage(array $d): array {
+    $absaetze = $d['absaetze'] ?? [];
+    $liste = $d['liste'] ?? [];
+    $kt = (string) ($d['knopf_text'] ?? '');
+    $ku = (string) ($d['knopf_url'] ?? '');
+    $hinweis = (string) ($d['hinweis'] ?? '');
+    $text = $d['anrede'] . ",\n\n";
+    foreach ($absaetze as $x) { $text .= $x . "\n\n"; }
+    foreach ($liste as $x) { $text .= "- " . $x . "\n"; }
+    if ($liste) { $text .= "\n"; }
+    if ($ku !== '') { $text .= $kt . ":\n" . $ku . "\n\n"; }
+    if ($hinweis !== '') { $text .= $hinweis . "\n\n"; }
+    $text .= "Freundliche Grüße\n3Dprintedparts – Sascha Priwall\nTel. 07143 959011 · kontakt@3dprintedparts.de\n" . SEITE . "\n";
+    $f = 'font-family:Arial,Helvetica,sans-serif;';
+    $h = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . h((string) $d['titel']) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
+        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">'
+        . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="' . h(SEITE) . '/" style="text-decoration:none;"><img src="' . h(SEITE) . '/img/logo.png" width="90" alt="3Dprintedparts" style="display:block;border:0;color:#010080;' . $f . 'font-size:20px;font-weight:bold;"></a></td></tr>'
+        . '<tr><td style="padding:28px 28px 8px 28px;' . $f . 'color:#14171b;font-size:16px;line-height:1.55;">'
+        . '<h1 style="margin:0 0 18px 0;font-size:22px;line-height:1.25;color:#14171b;' . $f . '">' . h((string) $d['titel']) . '</h1>'
+        . '<p style="margin:0 0 16px 0;">' . h((string) $d['anrede']) . ',</p>';
+    foreach ($absaetze as $x) { $h .= '<p style="margin:0 0 16px 0;">' . nl2br(h((string) $x)) . '</p>'; }
+    if ($liste) {
+        $h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;background:#eceef1;border-left:4px solid #565c64;">';
+        foreach ($liste as $x) { $h .= '<tr><td style="padding:10px 14px;' . $f . 'font-size:15px;color:#14171b;">' . h((string) $x) . '</td></tr>'; }
+        $h .= '</table>';
+    }
+    if ($ku !== '') {
+        $h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px 0;"><tr><td style="background:#010080;border-radius:6px;"><a href="' . h($ku) . '" style="display:inline-block;padding:13px 26px;' . $f . 'font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">' . h($kt) . '</a></td></tr></table>'
+            . '<p style="margin:0 0 16px 0;font-size:13px;color:#565c64;">Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:<br><a href="' . h($ku) . '" style="color:#010080;word-break:break-all;">' . h($ku) . '</a></p>';
+    }
+    if ($hinweis !== '') { $h .= '<p style="margin:0 0 16px 0;font-size:13px;color:#565c64;">' . h($hinweis) . '</p>'; }
+    $h .= '<p style="margin:8px 0 24px 0;">Freundliche Grüße<br><strong>3Dprintedparts – Sascha Priwall</strong></p></td></tr>'
+        . '<tr><td style="background:#1c1f24;padding:18px 28px;' . $f . 'font-size:13px;line-height:1.6;color:#d6d9de;">3Dprintedparts · Sascha Priwall · Walheim<br>Tel. 07143 959011 · <a href="mailto:kontakt@3dprintedparts.de" style="color:#ffffff;">kontakt@3dprintedparts.de</a> · <a href="' . h(SEITE) . '/" style="color:#ffffff;">www.3dprintedparts.de</a></td></tr>'
+        . '</table></td></tr></table></body></html>';
+    return [$text, $h];
 }
 
 function groesse_text(int $b): string {
