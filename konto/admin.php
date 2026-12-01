@@ -48,7 +48,26 @@ try {
             $pw = zufalls_passwort();
             $pdo->prepare('INSERT INTO kunden (email, name, firma, pw_hash, ist_admin, aktiv, muss_aendern, angelegt_am) VALUES (:e, :n, :f, :h, 0, 1, 1, :t)')
                 ->execute([':e' => $email, ':n' => mb_substr($name, 0, 100), ':f' => mb_substr($firma, 0, 150), ':h' => password_hash($pw, PASSWORD_DEFAULT), ':t' => date('Y-m-d H:i:s')]);
-            flash('<strong>Konto angelegt.</strong> Diese Zugangsdaten werden nur jetzt angezeigt:<br>Adresse: ' . h(SEITE . '/konto/') . '<br>E-Mail: ' . h($email) . '<br>Vorläufiges Passwort: <code>' . h($pw) . '</code><br>Der Kunde muss es bei der ersten Anmeldung ändern.', 'zugang');
+            if (!empty($_POST['einladung'])) {
+                $kid = (int) $pdo->lastInsertId();
+                $token = einladung_erzeugen($kid);
+                $link = SEITE . '/konto/passwort-festlegen.php?t=' . $token;
+                [$mt, $mh] = mail_vorlage([
+                    'titel' => 'Zugang zu Ihrem Kundenbereich',
+                    'anrede' => 'Guten Tag ' . mb_substr($name, 0, 100),
+                    'absaetze' => ['für Sie wurde ein Zugang zum Kundenbereich von 3Dprintedparts eingerichtet. Dort finden Sie Ihre Dateien zum Download.', 'Bitte legen Sie über den folgenden Button Ihr Passwort fest. Der Link ist 7 Tage gültig und kann nur einmal benutzt werden.'],
+                    'knopf_text' => 'Passwort festlegen',
+                    'knopf_url' => $link,
+                    'hinweis' => 'Danach melden Sie sich unter ' . SEITE . '/konto/ mit dieser E-Mail-Adresse und Ihrem Passwort an. Ist der Link abgelaufen, können Sie dort über „Passwort vergessen?“ einen neuen anfordern.',
+                ]);
+                if (mail_senden($email, 'Ihr Zugang zum Kundenbereich von 3Dprintedparts', $mt, $mh)) {
+                    flash('<strong>Konto angelegt.</strong> Die Einladung mit dem Link zum Passwortfestlegen wurde an ' . h($email) . ' gesendet.');
+                } else {
+                    flash('<strong>Konto angelegt, aber die E-Mail konnte nicht gesendet werden.</strong> Geben Sie dem Kunden diesen Link (7 Tage gültig, nur einmal nutzbar) selbst weiter:<br><code>' . h($link) . '</code>', 'zugang');
+                }
+            } else {
+                flash('<strong>Konto angelegt.</strong> Diese Zugangsdaten werden nur jetzt angezeigt:<br>Adresse: ' . h(SEITE . '/konto/') . '<br>E-Mail: ' . h($email) . '<br>Vorläufiges Passwort: <code>' . h($pw) . '</code><br>Der Kunde muss es bei der ersten Anmeldung ändern.', 'zugang');
+            }
         }
         elseif ($aktion === 'passwort_neu') {
             $id = (int) ($_POST['id'] ?? 0);
@@ -175,6 +194,7 @@ try {
         . '<label for="n-name">Name</label><input id="n-name" name="name" type="text" required maxlength="100">'
         . '<label for="n-firma">Firma (optional)</label><input id="n-firma" name="firma" type="text" maxlength="150">'
         . '<label for="n-mail">E-Mail</label><input id="n-mail" name="email" type="email" required maxlength="150">'
+        . '<label class="haken"><input type="checkbox" name="einladung" value="1" checked><span>Einladung per E-Mail senden (Kunde legt sein Passwort selbst fest)</span></label>'
         . '<button class="knopf" type="submit">Konto anlegen</button></form>';
     seite_fuss();
 } catch (Throwable $e) { fehlerseite($e); }
