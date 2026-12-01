@@ -1,0 +1,36 @@
+# robots.txt für www.3dprintedparts.de
+# Suchmaschinen und KI-Suche sind ausdrücklich willkommen.
+
+User-agent: *
+Allow: /
+Disallow: /konto/
+
+# KI-Crawler (Training, Suche und Antwort-Assistenten)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.3dprintedparts.de/sitemap.xml

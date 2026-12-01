@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament bestellen | 3DPrintedParts</title>
+<meta name="description" content="Filament online anfragen: PLA, PETG und PCTG, 1,75 mm, 1 kg. Rollen auswählen, Anfrage senden, Auftragsbestätigung abwarten.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.3dprintedparts.de/filament/bestellen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="3DPrintedParts">
+<meta property="og:title" content="Filament bestellen | 3DPrintedParts">
+<meta property="og:description" content="Filament online anfragen: PLA, PETG und PCTG, 1,75 mm, 1 kg. Rollen auswählen, Anfrage senden, Auftragsbestätigung abwarten.">
+<meta property="og:url" content="https://www.3dprintedparts.de/filament/bestellen/">
+<meta property="og:image" content="https://www.3dprintedparts.de/img/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3Dprintedparts: 3D-Druck, CAD und 3D-Scan aus Walheim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.3dprintedparts.de/img/og-bild.jpg">
+<link rel="icon" type="image/png" href="https://www.3dprintedparts.de/favicon.png">
+<link rel="apple-touch-icon" href="https://www.3dprintedparts.de/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../../js/main.js" defer></script>
+</head>
+<body>
+<a class="zurueck-sichtbar" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="huelle">
+<a class="logo" href="../../index.html" aria-label="3Dprintedparts, zur Startseite"><img src="../../img/logo.png" alt="3Dprintedparts" width="74" height="42" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'3Dprintedparts'}))"></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+<nav class="nav" id="nav" aria-label="Hauptmenü">
+<div class="mit-unter"><a href="../../index.html#leistungen">Leistungen</a><div class="unter"><a href="../../3d-druck/index.html">3D-Druck</a><a href="../../3d-scan/index.html">3D-Scan</a><a href="../../cad-konstruktion/index.html">CAD-Konstruktion</a></div></div>
+<a href="../../index.html#werkstoffe">Werkstoffe</a><a href="../../index.html#referenzen">Referenzen</a><a href="../../filament/index.html">Filament</a><a href="../../faq/index.html">FAQ</a><a href="../../konto/">Kundenbereich</a>
+<a class="tel" href="tel:+497143959011">07143 959011</a>
+<a class="knopf klein" href="../../kontakt/index.html">Angebot anfragen</a>
+</nav></div></header>
+<main id="inhalt">
+<section class="seitenkopf schichten"><div class="huelle"><p class="krumen"><a href="../../index.html">Start</a> / <a href="../index.html">Filament</a> / Bestellen</p><h1>Filament bestellen</h1>
+<p class="lead">Wählen Sie die gewünschten Filamente in der entsprechenden Farbe und der Anzahl aus und senden Sie die Anfrage. Wir prüfen den Lagerbestand und schicken Ihnen eine Auftragsbestätigung mit Zahlungs- und Lieferbedingungen. Der Vertrag kommt erst mit dem Erhalt der Auftragsbestätigung zustande und ist dann bindend.</p></div></section>
+<section class="abschnitt"><div class="huelle">
+<p id="ladehinweis" class="klein-text" role="status">Lagerbestand wird geladen …</p>
+<noscript><p class="todo" style="max-width:none">Die Auswahl braucht JavaScript. Ohne JavaScript bestellen Sie bitte per <a href="../../kontakt/index.html">Anfrage</a>, telefonisch unter <a href="tel:+497143959011">07143 959011</a> oder per E-Mail an <a href="mailto:kontakt@3dprintedparts.de">kontakt@3dprintedparts.de</a>.</p></noscript>
+<h2 class="schritt"><span class="nr">1</span> Filament auswählen</h2>
+<div class="werkzeuge">
+<label class="suche"><span>Suche</span><input id="f-suche" type="search" placeholder="z. B. Schwarz oder RAL 7011" autocomplete="off"></label>
+<label class="sortieren"><span>Sortieren nach</span><select id="f-sort"><option value="name">Name</option><option value="preis-auf">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option></select></label>
+<label class="haken nur-lager"><input id="f-lager" type="checkbox"> Nur vorrätige anzeigen</label>
+</div>
+<div class="filterzeile"><span class="filter-label" id="l-hersteller">Hersteller</span><div id="f-hersteller" class="serien" role="group" aria-labelledby="l-hersteller"></div></div>
+<div class="filterzeile"><span class="filter-label" id="l-typ">Typ</span><div id="serien" class="serien" role="group" aria-labelledby="l-typ"></div></div>
+<p id="keine" class="klein-text" hidden>Keine passenden Artikel. Ändern Sie Suche oder Filter, oder fragen Sie uns nach Ihrer Wunschfarbe.</p>
+<div id="sortiment"></div>
+<p class="klein-text">Durchmesser und Gewicht stehen bei jedem Artikel. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet, die Preise sind Endpreise. Farbangaben mit RAL sind ähnlich, die Darstellung am Bildschirm weicht von der Rolle ab.</p>
+<form id="bestellform" class="formular bestell" action="../../bestellen.php" method="post" style="margin-top:2rem">
+<h2 class="schritt" id="bestellung"><span class="nr">2</span> Ihre Auswahl und Angaben</h2>
+<div id="auswahl" class="auswahl" aria-live="polite"><p class="klein-text">Noch nichts ausgewählt. Wählen Sie oben bei den Artikeln die Menge.</p></div>
+<div id="summenleiste" class="summenleiste" hidden><p><strong id="s-rollen">0 Rollen</strong>, Warenwert <strong id="s-summe">0,00 €</strong><br><span class="klein-text">Versandkosten nennen wir in der Auftragsbestätigung.</span></p></div>
+<label for="b-name">Name</label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="100">
+<label for="b-firma">Firma (optional)</label><input id="b-firma" name="firma" type="text" autocomplete="organization" maxlength="150">
+<label for="b-mail">E-Mail</label><input id="b-mail" name="email" type="email" autocomplete="email" required maxlength="150">
+<label for="b-tel">Telefon (optional)</label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40">
+<fieldset id="lieferung" class="wahl"><legend>Übergabe</legend>
+<label class="haken"><input type="radio" name="lieferung" value="abholung" checked> Abholung in Walheim, Termin nach Zahlungseingang</label>
+<label class="haken"><input type="radio" name="lieferung" value="versand"> Versand als Paket</label></fieldset>
+<div id="adresse" hidden>
+<label for="b-str">Straße und Hausnummer</label><input id="b-str" name="strasse" type="text" autocomplete="street-address" maxlength="100">
+<label for="b-plz">Postleitzahl</label><input id="b-plz" name="plz" type="text" autocomplete="postal-code" maxlength="10">
+<label for="b-ort">Ort</label><input id="b-ort" name="ort" type="text" autocomplete="address-level2" maxlength="80"></div>
+<label for="b-anm">Anmerkung (optional)</label><textarea id="b-anm" name="anmerkung" rows="4" maxlength="2000"></textarea>
+<div class="falle" aria-hidden="true"><label for="b-web">Bitte leer lassen</label><input id="b-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="t" value="">
+<label class="haken"><input type="checkbox" name="zustimmung" value="ja" required><span>Ich habe die <a href="../../agb/index.html">AGB</a>, die <a href="../../widerruf/index.html">Widerrufsbelehrung</a> und die <a href="../../datenschutz/index.html">Datenschutzerklärung</a> gelesen. Meine Angaben dürfen zur Bearbeitung der Bestellung verwendet werden.</span></label>
+<button id="absenden" class="knopf" type="submit" disabled>Bestellung senden</button>
+<p class="hinweis">Mit dem Absenden entsteht noch kein Vertrag. Zahlung bevorzugt per PayPal oder Überweisung, nach der Auftragsbestätigung.</p>
+</form>
+<script src="../../js/bestellen.js" defer></script>
+</div></section>
+</main>
+<footer class="fuss"><div class="huelle">
+<div><h2>3Dprintedparts – Sascha Priwall</h2>
+<p>Bergstraße 5<br>74399 Walheim</p>
+<p><a href="tel:+497143959011">07143 959011</a><br><a href="mailto:kontakt@3dprintedparts.de">kontakt@3dprintedparts.de</a></p></div>
+<div><h2>Leistungen</h2><ul>
+<li><a href="../../3d-druck/index.html">3D-Druck</a></li><li><a href="../../3d-scan/index.html">3D-Scan</a></li><li><a href="../../cad-konstruktion/index.html">CAD-Konstruktion</a></li>
+<li><a href="../../filament/index.html">Filament</a></li><li><a href="../../faq/index.html">FAQ</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul>
+<li><a href="../../impressum/index.html">Impressum</a></li><li><a href="../../datenschutz/index.html">Datenschutz</a></li>
+<li><a href="../../agb/index.html">AGB</a></li><li><a href="../../widerruf/index.html">Widerrufsbelehrung</a></li><li><a href="#" data-cookie-einstellungen>Cookie-Einstellungen</a></li></ul></div>
+<div><h2>Folgen Sie uns</h2><ul><li><a href="https://www.facebook.com/profile.php?id=61576815359663" target="_blank" rel="noopener me">Facebook</a></li><li><a href="https://www.instagram.com/3dprintedparts_sp/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.linkedin.com/company/3dprintedparts-sascha-priwall/" target="_blank" rel="noopener me">LinkedIn</a></li></ul></div>
+<p class="klein-text">© 2026 3Dprintedparts – Sascha Priwall. Alle Rechte vorbehalten.</p>
+</div></footer>
+<script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
+<script src="../../js/consent.js" defer></script>
+</body>
+</html>

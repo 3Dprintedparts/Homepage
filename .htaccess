@@ -1,0 +1,33 @@
+# .htaccess für STRATO Webhosting (Apache)
+# Nach dem Hochladen testen: http://, ohne www und alte Adressen müssen sauber umleiten.
+RewriteEngine On
+
+# Immer HTTPS und immer mit www, aber nur für die echte Domain.
+# Andere Adressen (z. B. die Webhosting-ID zum Testen) werden nicht umgeleitet.
+RewriteCond %{HTTP_HOST} ^(www\.)?3dprintedparts\.de$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.3dprintedparts.de%{REQUEST_URI} [R=301,L]
+
+# Alte Adressen der bisherigen Seite auf die neuen umleiten
+RedirectMatch 301 ^/3-d-druckteil-kalkulieren/?$ /kontakt/
+RedirectMatch 301 ^/kontaktformular/?$ /kontakt/
+RedirectMatch 301 ^/filamentshop/?$ /filament/
+RedirectMatch 301 ^/filamentbestellung/?$ /filament/
+RedirectMatch 301 ^/inside-3-d-druck/?$ /3d-druck/#oberflaechen
+RedirectMatch 301 ^/produkte/?$ /
+RedirectMatch 301 ^/referenzen/?$ /#referenzen
+RedirectMatch 301 ^/datenschutzerklarung/?$ /datenschutz/
+RedirectMatch 301 ^/widerrufsbelehrung/?$ /widerruf/
+
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Browser-Cache für Dateien, die sich selten ändern
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

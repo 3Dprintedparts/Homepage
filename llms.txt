@@ -1,0 +1,28 @@
+# 3DPrintedParts
+
+> 3DPrintedParts (Inhaber: Sascha Priwall) ist ein 3D-Druck-Dienstleister in Walheim (Region Stuttgart/Heilbronn, Aufträge auch für Berlin, Frankfurt und München). Angebot: FDM-3D-Druck für Prototypen und Kleinserien, CAD-Konstruktion (druckgerechtes Design), 3D-Scan und Reverse Engineering sowie Filament zur Abholung. Zielgruppe: Unternehmen, Entwickler und Privatkunden. Angebot meist innerhalb von 24 Stunden, Fertigung meist 2 bis 5 Werktage, Bauraum bis ca. 325 × 320 × 325 mm.
+
+Kontakt: kontakt@3dprintedparts.de · Tel. +49 7143 959011 · Bergstraße 5, 74399 Walheim, Deutschland
+
+## Leistungen
+
+- [3D-Druck](https://www.3dprintedparts.de/3d-druck/): FDM-Druck in PLA, PETG, ABS, PA6, ASA, TPU und Carbonfaser-Varianten, Toleranzen ca. ±0,1 bis ±0,2 mm
+- [3D-Scan und Reverse Engineering](https://www.3dprintedparts.de/3d-scan/): Digitalisierung kleiner und mittlerer Bauteile
+- [CAD-Konstruktion](https://www.3dprintedparts.de/cad-konstruktion/): druckgerechtes Konstruieren und Datenoptimierung für FDM
+
+## Shop
+
+- [Filament](https://www.3dprintedparts.de/filament/): Filament 1,75 mm, 1 kg, Abholung in Walheim
+
+## Wissen und Kontakt
+
+- [FAQ](https://www.3dprintedparts.de/faq/): Werkstoffe, Bauraum, Toleranzen, Dateiformate, Lieferzeit, Mehrfarbdruck, Festigkeit, Abholung
+- [Kontakt und Angebot anfragen](https://www.3dprintedparts.de/kontakt/)
+- [Startseite mit Werkstoff-Übersicht und Referenzen](https://www.3dprintedparts.de/)
+
+## Rechtliches
+
+- [Impressum](https://www.3dprintedparts.de/impressum/)
+- [Datenschutz](https://www.3dprintedparts.de/datenschutz/)
+- [AGB](https://www.3dprintedparts.de/agb/)
+- [Widerrufsbelehrung](https://www.3dprintedparts.de/widerruf/)

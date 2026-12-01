@@ -1,0 +1,9 @@
+# Zugangsdaten und Hilfsdateien nur auf dem Server, nie ins Repository
+konfig/db.php
+konfig/konto.php
+konto/diagnose.php
+konfig/kundendateien/*
+!konfig/kundendateien/.htaccess
+*.sqlite
+*.sqlite3
+.DS_Store
