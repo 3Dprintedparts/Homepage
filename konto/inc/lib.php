@@ -214,7 +214,7 @@ function seite_kopf(string $titel, ?array $k, string $klasse = ''): void {
     kopfzeilen();
     echo '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><title>' . h($titel) . ' – Kundenbereich 3Dprintedparts</title>'
-        . '<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/style.css"></head><body>'
+        . '<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/style.css?v=' . (int) @filemtime(dirname(__DIR__, 2) . '/css/style.css') . '"></head><body>'
         . '<header class="kopf"><div class="huelle"><a class="logo" href="/" aria-label="Zur Startseite"><img src="/img/logo.png" alt="3Dprintedparts" width="74" height="42"></a>'
         . '<nav class="nav konto-nav" aria-label="Kundenbereich">';
     if ($k) {
