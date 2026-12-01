@@ -468,3 +468,42 @@ p { margin: 0 0 1rem; max-width: 66ch; }
   .hero.scroll-druck .scroll-hinweis { display: block; position: absolute; right: 0; top: .2rem; margin: 0; font: 600 .85rem/1 var(--kopf); letter-spacing: .06em; text-transform: uppercase; color: var(--stahl); transition: opacity .3s; }
   .hero.scroll-druck .scroll-hinweis.weg { opacity: 0; }
 }
+
+/* Kundenbereich: Kopfband, Karten, Dateiliste */
+.konto-main { background: var(--bett); }
+.konto-band { padding-block: clamp(1.6rem, 3.5vw, 2.6rem) clamp(1.4rem, 3vw, 2.2rem); border-bottom: 1px solid var(--linie); }
+.konto-band .krumen { margin: 0 0 .5rem; font: 700 .8rem/1 var(--kopf); letter-spacing: .14em; text-transform: uppercase; color: var(--ultra); }
+.konto-band .konto-titel { margin: 0; font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: none; }
+.konto-inhalt { padding-block: clamp(1.8rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.konto-schmal { max-width: 30rem; margin-inline: auto; background: #fff; border: 1px solid var(--linie); border-top: 4px solid var(--ultra); border-radius: 0 0 12px 12px; padding: 1.8rem clamp(1.2rem, 4vw, 2rem); box-shadow: 0 24px 48px -28px rgba(15,17,20,.4); }
+.konto-schmal > p:first-child { margin-top: 0; }
+.konto-schmal .formular { border: 0; padding: 0; background: transparent; }
+.konto-meldung { border: 1px solid var(--linie); border-left-width: 5px; border-radius: 8px; box-shadow: 0 10px 24px -20px rgba(15,17,20,.5); }
+.konto-willkommen { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin: 0 0 1.4rem; }
+.konto-willkommen p { margin: 0; color: var(--stahl); }
+.konto-willkommen .konto-hallo { font: 700 1.35rem/1.2 var(--kopf); color: var(--tinte); }
+.datei-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.datei { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; background: #fff; border: 1px solid var(--linie); border-left: 4px solid var(--ultra); border-radius: 10px; padding: 1rem 1.2rem; box-shadow: 0 12px 28px -24px rgba(15,17,20,.5); transition: transform .15s, box-shadow .15s; }
+.datei:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(15,17,20,.6); }
+.datei-art { display: grid; place-items: center; min-width: 3.4rem; height: 3.4rem; padding: 0 .4rem; background: var(--graphit); color: #fff; border-radius: 8px; font: 700 .85rem/1 var(--kopf); letter-spacing: .06em; }
+.datei-info { display: grid; gap: .2rem; min-width: 0; }
+.datei-name { font-weight: 650; font-size: 1.05rem; overflow-wrap: anywhere; }
+.datei-meta { color: var(--stahl); font-size: .9rem; }
+.konto-leer { display: grid; justify-items: center; gap: .6rem; text-align: center; background: #fff; border: 1px dashed var(--stahl); border-radius: 12px; padding: 2.6rem 1.4rem; color: var(--stahl); }
+.konto-leer p { margin: 0; max-width: 34ch; }
+.konto-inhalt .tabelle-rahmen { border-radius: 10px; box-shadow: 0 12px 28px -24px rgba(15,17,20,.5); }
+.konto-inhalt .tabelle-konto th { background: var(--graphit); color: #fff; }
+.konto-inhalt .konto-h2 { display: flex; align-items: center; gap: .7rem; }
+.konto-inhalt .konto-h2::before { content: ""; width: .45rem; height: 1.4rem; background: var(--ultra); border-radius: 2px; }
+.konto-inhalt .formular { border-radius: 12px; box-shadow: 0 12px 28px -24px rgba(15,17,20,.5); }
+.konto-nav a { padding: .3rem .1rem; }
+@media (max-width: 640px) { .datei { grid-template-columns: auto 1fr; } .datei .knopf { grid-column: 1 / -1; text-align: center; } }
+body:has(.konto-main) { display: flex; flex-direction: column; min-height: 100vh; }
+body:has(.konto-main) .konto-main { flex: 1; }
+.konto-main + .fuss { padding-block: 1.6rem; }
+.konto-main + .fuss .huelle { display: block; }
+.konto-main + .fuss .klein-text { border-top: 0; padding-top: 0; }
+.konto-schmal .formular, .konto-schmal .formular:hover { box-shadow: none; border-radius: 0; }
+.konto-schmal .formular label:first-of-type { margin-top: .4rem; }
+.konto-schmal .formular .knopf { margin-top: 1.2rem; width: 100%; }
+.konto-schmal .formular + p, .konto-schmal form + p { margin: 1.2rem 0 0; text-align: center; }

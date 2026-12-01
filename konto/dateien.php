@@ -8,16 +8,18 @@ try {
     $st->execute([':k' => $k['id']]);
     $dateien = $st->fetchAll();
     seite_kopf('Ihre Dateien', $k);
-    echo '<p>Hallo ' . h($k['name']) . '. Hier liegen die Dateien, die wir für Sie bereitgestellt haben.</p>';
+    $n = count($dateien);
+    echo '<div class="konto-willkommen"><p class="konto-hallo">Hallo ' . h($k['name']) . '</p><p>' . ($n === 0 ? 'Aktuell liegen keine Dateien für Sie bereit.' : ($n === 1 ? 'Für Sie liegt <strong>1 Datei</strong> zum Download bereit.' : 'Für Sie liegen <strong>' . $n . ' Dateien</strong> zum Download bereit.')) . '</p></div>';
     if (!$dateien) {
-        echo '<p class="klein-text">Aktuell sind noch keine Dateien für Sie bereitgestellt. Wir informieren Sie per E-Mail, sobald etwas bereitliegt.</p>';
+        echo '<div class="konto-leer"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 6v8h8M17 26h14M17 33h9" fill="none" stroke="currentColor" stroke-width="2"/></svg><p>Sobald wir etwas für Sie bereitstellen, informieren wir Sie per E-Mail und Sie finden die Dateien hier.</p></div>';
     } else {
-        echo '<div class="tabelle-rahmen"><table class="tabelle-konto"><thead><tr><th>Datei</th><th>Größe</th><th>Bereitgestellt am</th><th><span class="nur-lesegeraet">Download</span></th></tr></thead><tbody>';
+        echo '<ul class="datei-liste">';
         foreach ($dateien as $d) {
-            echo '<tr><td>' . h($d['anzeigename']) . '</td><td>' . h(groesse_text((int) $d['groesse'])) . '</td><td>' . h(datum_text($d['hochgeladen_am'])) . '</td>'
-                . '<td><a class="knopf klein" href="/konto/download.php?id=' . (int) $d['id'] . '">Herunterladen</a></td></tr>';
+            echo '<li class="datei"><span class="datei-art" aria-hidden="true">' . h(strtoupper((string) $d['endung'])) . '</span>'
+                . '<span class="datei-info"><span class="datei-name">' . h($d['anzeigename']) . '</span><span class="datei-meta">' . h(groesse_text((int) $d['groesse'])) . ' · bereitgestellt am ' . h(datum_text($d['hochgeladen_am'])) . '</span></span>'
+                . '<a class="knopf klein" href="/konto/download.php?id=' . (int) $d['id'] . '">Herunterladen</a></li>';
         }
-        echo '</tbody></table></div>';
+        echo '</ul>';
     }
     seite_fuss();
 } catch (Throwable $e) { fehlerseite($e); }

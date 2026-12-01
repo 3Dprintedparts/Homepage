@@ -225,7 +225,8 @@ function seite_kopf(string $titel, ?array $k, string $klasse = ''): void {
     } else {
         echo '<a href="/">Zur Website</a>';
     }
-    echo '</nav></div></header><main id="inhalt"><section class="abschnitt"><div class="huelle ' . h($klasse) . '"><h1 class="konto-titel">' . h($titel) . '</h1>';
+    echo '</nav></div></header><main id="inhalt" class="konto-main"><section class="seitenkopf schichten konto-band"><div class="huelle"><p class="krumen">Kundenbereich</p><h1 class="konto-titel">' . h($titel) . '</h1></div></section>'
+        . '<section class="abschnitt konto-inhalt"><div class="huelle ' . h($klasse) . '">';
     flash_ausgeben();
 }
 function seite_fuss(): void {
