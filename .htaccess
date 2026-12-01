@@ -30,4 +30,21 @@ DirectoryIndex index.html
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+
+# Komprimierung (kleinere Übertragung, schnellere Seite)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Sicherheits-Header (nur wenn der Server mod_headers anbietet, sonst wird die Datei einfach weiter benutzt)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # HSTS: Browser nutzen für 6 Monate nur noch HTTPS (ohne Unterdomains)
+  Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
 </IfModule>
