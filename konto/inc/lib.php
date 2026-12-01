@@ -178,7 +178,7 @@ function mail_vorlage(array $d): array {
     if ($liste) { $text .= "\n"; }
     if ($ku !== '') { $text .= $kt . ":\n" . $ku . "\n\n"; }
     if ($hinweis !== '') { $text .= $hinweis . "\n\n"; }
-    $text .= "Freundliche Grüße\n3Dprintedparts – Sascha Priwall\nTel. 07143 959011 · kontakt@3dprintedparts.de\n" . SEITE . "\n";
+    $text .= "Mit freundlichen Grüßen\nSascha Priwall\n3Dprintedparts\nTel. 07143 959011 · kontakt@3dprintedparts.de\n" . SEITE . "\n";
     $f = 'font-family:Arial,Helvetica,sans-serif;';
     $h = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . h((string) $d['titel']) . '</title></head>'
         . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
@@ -198,7 +198,7 @@ function mail_vorlage(array $d): array {
             . '<p style="margin:0 0 16px 0;font-size:13px;color:#565c64;">Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:<br><a href="' . h($ku) . '" style="color:#010080;word-break:break-all;">' . h($ku) . '</a></p>';
     }
     if ($hinweis !== '') { $h .= '<p style="margin:0 0 16px 0;font-size:13px;color:#565c64;">' . h($hinweis) . '</p>'; }
-    $h .= '<p style="margin:8px 0 24px 0;">Freundliche Grüße<br><strong>3Dprintedparts – Sascha Priwall</strong></p></td></tr>'
+    $h .= '<p style="margin:8px 0 24px 0;">Mit freundlichen Grüßen<br><strong>Sascha Priwall</strong></p></td></tr>'
         . '<tr><td style="background:#1c1f24;padding:18px 28px;' . $f . 'font-size:13px;line-height:1.6;color:#d6d9de;">3Dprintedparts · Sascha Priwall · Walheim<br>Tel. 07143 959011 · <a href="mailto:kontakt@3dprintedparts.de" style="color:#ffffff;">kontakt@3dprintedparts.de</a> · <a href="' . h(SEITE) . '/" style="color:#ffffff;">www.3dprintedparts.de</a></td></tr>'
         . '</table></td></tr></table></body></html>';
     return [$text, $h];
