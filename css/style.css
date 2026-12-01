@@ -243,16 +243,16 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .thermo { margin: 2rem 0 3rem; }
 .thermo figcaption { font-family: var(--kopf); font-weight: 650; font-size: 1.3rem; margin-bottom: .5rem; }
 .skala { display: grid; gap: .9rem; padding: .5rem 0 0; }
-.zeile { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: .8rem; }
-.zeile .name { font-family: var(--kopf); font-weight: 650; line-height: 1.15; }
-.zeile .name small { display: block; font-family: var(--text); font-weight: 400; font-size: .8rem; color: var(--stahl); white-space: nowrap; }
-.spur { position: relative; height: 1.7rem; background: linear-gradient(to right, #2b6cb0 0%, #3aa5c8 22%, #f2b705 58%, #e8630a 80%, #c8261a 100%); }
-.spur .leer { position: absolute; top: 0; bottom: 0; right: 0; background: var(--bett); }
-.spur .bis { position: absolute; top: 0; bottom: 0; z-index: 1; background: repeating-linear-gradient(135deg, rgba(207,211,216,.85) 0 2px, transparent 2px 5px); }
-.zeile.achse { margin-top: -.2rem; }
-.zeile.achse .spur { height: 1.2rem; background: none; border-top: 2px solid var(--tinte); }
-.zeile.achse .spur span { position: absolute; top: .15rem; font-size: .8rem; color: var(--stahl); transform: translateX(-50%); white-space: nowrap; }
-.zeile.achse .spur span:first-child { transform: none; }
+.t-zeile { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: .8rem; }
+.t-zeile .name { font-family: var(--kopf); font-weight: 650; line-height: 1.15; }
+.t-zeile .name small { display: block; font-family: var(--text); font-weight: 400; font-size: .8rem; color: var(--stahl); white-space: nowrap; }
+.t-spur { position: relative; height: 1.7rem; background: linear-gradient(to right, #2b6cb0 0%, #3aa5c8 22%, #f2b705 58%, #e8630a 80%, #c8261a 100%); }
+.t-spur .leer { position: absolute; top: 0; bottom: 0; right: 0; background: var(--bett); }
+.t-spur .bis { position: absolute; top: 0; bottom: 0; z-index: 1; background: repeating-linear-gradient(135deg, rgba(207,211,216,.85) 0 2px, transparent 2px 5px); }
+.t-zeile.achse { margin-top: -.2rem; }
+.t-zeile.achse .t-spur { height: 1.2rem; background: none; border-top: 2px solid var(--tinte); }
+.t-zeile.achse .t-spur span { position: absolute; top: .15rem; font-size: .8rem; color: var(--stahl); transform: translateX(-50%); white-space: nowrap; }
+.t-zeile.achse .t-spur span:first-child { transform: none; }
 .schritte { list-style: none; counter-reset: s; margin: 0; padding: 0 0 0 2rem; border-left: 2px solid var(--linie); }
 .schritte li { counter-increment: s; position: relative; padding-bottom: 2rem; }
 .schritte li:last-child { padding-bottom: 0; }
