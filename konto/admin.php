@@ -61,7 +61,7 @@ try {
                     'hinweis' => 'Danach melden Sie sich unter ' . SEITE . '/konto/ mit dieser E-Mail-Adresse und Ihrem Passwort an. Ist der Link abgelaufen, können Sie dort über „Passwort vergessen?“ einen neuen anfordern.',
                 ]);
                 if (mail_senden($email, 'Ihr Zugang zum Kundenbereich von 3Dprintedparts', $mt, $mh)) {
-                    flash('<strong>Konto angelegt.</strong> Die Einladung mit dem Link zum Passwortfestlegen wurde an ' . h($email) . ' gesendet.');
+                    flash('Konto angelegt. Die Einladung mit dem Link zum Passwortfestlegen wurde an ' . $email . ' gesendet.');
                 } else {
                     flash('<strong>Konto angelegt, aber die E-Mail konnte nicht gesendet werden.</strong> Geben Sie dem Kunden diesen Link (7 Tage gültig, nur einmal nutzbar) selbst weiter:<br><code>' . h($link) . '</code>', 'zugang');
                 }
