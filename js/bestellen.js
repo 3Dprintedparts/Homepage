@@ -60,8 +60,27 @@
     ['Gelb', '#fbc02d'], ['Grün', '#2e9e4f'], ['Türkis', '#1fb5ad'], ['Blau', '#1e5fc2'], ['Violett', '#7b3fb0'],
     ['Rosa', '#ec7fb0'], ['Braun', '#7a4a2b'], ['Beige', '#d9c3a0']
   ];
+  var NAMEN = [
+    ['Schwarz', /schwarz|black/i], ['Weiß', /wei(ß|ss)|white|natur|transparent/i], ['Grau', /grau|grey|gray|silber|silver/i],
+    ['Rosa', /rosa|pink|magenta/i], ['Rot', /\brot|red\b|bordeaux/i], ['Orange', /orange/i], ['Gelb', /gelb|yellow|gold/i],
+    ['Türkis', /türkis|tuerkis|cyan|teal/i], ['Grün', /gr(ü|ue)n|green|oliv/i], ['Blau', /blau|blue|navy/i],
+    ['Violett', /violett|lila|purple|viol/i], ['Braun', /braun|brown|kaffee|holz/i], ['Beige', /beige|sand|creme|elfenbein/i]
+  ];
+  function familieName(text) {
+    for (var i = 0; i < NAMEN.length; i++) { if (NAMEN[i][1].test(text || '')) { return NAMEN[i][0]; } }
+    return '';
+  }
+  function hexNormal(v) {
+    v = String(v || '').trim();
+    var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v);
+    if (m) { var h = m[1]; if (h.length === 3) { h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; } return '#' + h.toLowerCase(); }
+    m = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i.exec(v);
+    if (m) { return '#' + [m[1], m[2], m[3]].map(function (n) { return ('0' + Math.min(255, +n).toString(16)).slice(-2); }).join(''); }
+    return '';
+  }
   function familie(hex) {
-    if (!/^#[0-9a-f]{6}$/i.test(hex || '')) { return ''; }
+    hex = hexNormal(hex);
+    if (!hex) { return ''; }
     var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
     var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
     var sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
@@ -110,7 +129,7 @@
       p.bestand = parseInt(p.bestand, 10) || 0;
       p.hersteller = p.hersteller || 'Sonstige';
       p.typ = p.typ || 'Filament';
-      p.familie = familie(p.farbwert);
+      p.familie = familie(p.farbwert) || familieName(p.farbe || p.name);
       return p;
     });
     if (!artikel.length) { fehler(); return; }
