@@ -12,12 +12,14 @@
   var nurLager = document.getElementById('f-lager');
   var chipsTyp = document.getElementById('serien');
   var chipsHersteller = document.getElementById('f-hersteller');
+  var chipsFarbe = document.getElementById('f-farbe');
   var leiste = document.getElementById('summenleiste');
   var auswahlBox = document.getElementById('auswahl');
   var hinweis = document.getElementById('ladehinweis');
   var keine = document.getElementById('keine');
   var aktivTyp = 'Alle';
   var aktivHersteller = 'Alle';
+  var aktivFarbe = 'Alle';
   var karten = [];
   var gruppen = [];
 
@@ -52,6 +54,50 @@
       filtere();
     });
   }
+  // Farbfamilie aus dem Farbwert (Hex) bestimmen, damit die Auswahl wenige, klare Kästen zeigt
+  var FAMILIEN = [
+    ['Schwarz', '#14171b'], ['Grau', '#8a9099'], ['Weiß', '#ffffff'], ['Rot', '#d32f2f'], ['Orange', '#f57c00'],
+    ['Gelb', '#fbc02d'], ['Grün', '#2e9e4f'], ['Türkis', '#1fb5ad'], ['Blau', '#1e5fc2'], ['Violett', '#7b3fb0'],
+    ['Rosa', '#ec7fb0'], ['Braun', '#7a4a2b'], ['Beige', '#d9c3a0']
+  ];
+  function familie(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || '')) { return ''; }
+    var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    var sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    if (l < 0.14) { return 'Schwarz'; }
+    if (l > 0.92 && sat < 0.5) { return 'Weiß'; }
+    if (sat < 0.14) { return l > 0.8 ? 'Weiß' : 'Grau'; }
+    var h;
+    if (mx === r) { h = ((g - b) / d + 6) % 6; } else if (mx === g) { h = (b - r) / d + 2; } else { h = (r - g) / d + 4; }
+    h *= 60;
+    if ((h < 50 || h >= 345) && l > 0.72 && sat < 0.95 && (h >= 345 || h < 30)) { return 'Rosa'; }
+    if (h < 20 || h >= 345) { return l < 0.34 ? 'Braun' : 'Rot'; }
+    if (h < 45) { return l < 0.4 ? 'Braun' : (sat < 0.5 && l > 0.7 ? 'Beige' : 'Orange'); }
+    if (h < 70) { return l < 0.3 ? 'Braun' : (sat < 0.5 && l > 0.7 ? 'Beige' : 'Gelb'); }
+    if (h < 165) { return 'Grün'; }
+    if (h < 200) { return 'Türkis'; }
+    if (h < 255) { return 'Blau'; }
+    if (h < 300) { return 'Violett'; }
+    return 'Rosa';
+  }
+  function farbReihe(box, namen, setze) {
+    function knopf(name, hex) {
+      var b = el('button', 'farbkasten' + (name === 'Alle' ? ' alle' : ''), name === 'Alle' ? 'Alle' : '');
+      b.type = 'button'; b.setAttribute('aria-pressed', name === 'Alle' ? 'true' : 'false'); b.dataset.farbe = name;
+      if (name !== 'Alle') { b.title = name; b.setAttribute('aria-label', name); b.style.setProperty('--f', hex); if (name === 'Weiß') { b.classList.add('hellkasten'); } }
+      box.appendChild(b);
+    }
+    knopf('Alle');
+    FAMILIEN.forEach(function (f) { if (namen.indexOf(f[0]) !== -1) { knopf(f[0], f[1]); } });
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button') : null;
+      if (!t) { return; }
+      setze(t.dataset.farbe);
+      box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+      filtere();
+    });
+  }
   function eindeutig(artikel, feld, standard) {
     var w = [];
     artikel.forEach(function (p) { var v = p[feld] || standard; if (w.indexOf(v) === -1) { w.push(v); } });
@@ -64,6 +110,7 @@
       p.bestand = parseInt(p.bestand, 10) || 0;
       p.hersteller = p.hersteller || 'Sonstige';
       p.typ = p.typ || 'Filament';
+      p.familie = familie(p.farbwert);
       return p;
     });
     if (!artikel.length) { fehler(); return; }
@@ -91,6 +138,8 @@
 
     chipReihe(chipsHersteller, eindeutig(artikel, 'hersteller'), function (w) { aktivHersteller = w; });
     chipReihe(chipsTyp, eindeutig(artikel, 'typ'), function (w) { aktivTyp = w; });
+    var famWerte = []; artikel.forEach(function (p) { if (p.familie && famWerte.indexOf(p.familie) === -1) { famWerte.push(p.familie); } });
+    if (chipsFarbe && famWerte.length) { farbReihe(chipsFarbe, famWerte, function (w) { aktivFarbe = w; }); } else if (chipsFarbe) { chipsFarbe.parentNode.hidden = true; }
     suche.addEventListener('input', filtere);
     nurLager.addEventListener('change', filtere);
     sortierung.addEventListener('change', sortiere);
@@ -103,6 +152,7 @@
     var li = el('li', 'artikel' + (p.bestand > 0 ? '' : ' aus'));
     li.dataset.typ = p.typ;
     li.dataset.hersteller = p.hersteller;
+    li.dataset.farbe = p.familie || '';
     li.dataset.text = [p.nr, p.name, p.hersteller, p.typ, p.serie, p.farbe, p.ral].join(' ').toLowerCase();
 
     var bild = el('div', 'spule' + (p.bild ? ' foto' : ''));
@@ -145,6 +195,7 @@
     karten.forEach(function (k) {
       var zeigen = (aktivTyp === 'Alle' || k.dataset.typ === aktivTyp) &&
         (aktivHersteller === 'Alle' || k.dataset.hersteller === aktivHersteller) &&
+        (aktivFarbe === 'Alle' || k.dataset.farbe === aktivFarbe) &&
         (!nurLager.checked || k._p.bestand > 0) &&
         (!q || k.dataset.text.indexOf(q) !== -1);
       k.hidden = !zeigen; if (zeigen) { sichtbar++; }

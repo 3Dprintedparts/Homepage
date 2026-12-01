@@ -319,6 +319,12 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .serien { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
 .serien button { font: inherit; padding: .45rem .9rem; border: 1px solid #010080; background: #fff; color: #010080; cursor: pointer; }
 .serien button[aria-pressed=true] { background: #010080; color: #fff; }
+.serien.farben { gap: .45rem; }
+.serien.farben button.farbkasten { width: 2.2rem; height: 2.2rem; padding: 0; background: var(--f); border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.serien.farben button.hellkasten { box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.serien.farben button.farbkasten.alle { width: auto; height: 2.2rem; padding: 0 .9rem; background: #fff; box-shadow: none; border: 1px solid #010080; color: #010080; }
+.serien.farben button.alle[aria-pressed=true] { background: #010080; color: #fff; }
+.serien.farben button.farbkasten:not(.alle)[aria-pressed=true] { border-color: #010080; outline: 2px solid #fff; outline-offset: -5px; box-shadow: 0 0 0 2px #010080; }
 .serien button:focus-visible, .artikel select:focus-visible, .werkzeuge input:focus-visible, .werkzeuge select:focus-visible { outline: 3px solid #010080; outline-offset: 2px; }
 .sortiment { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .artikel { border: 1px solid var(--linie); background: #fff; padding: 1rem; display: grid; gap: .5rem; align-content: start; }
