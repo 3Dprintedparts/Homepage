@@ -32,9 +32,9 @@
       var body = el('tbody');
       zeilen.forEach(function (g) {
         var r = el('tr'), th = el('th', g.hersteller); th.scope = 'row'; r.appendChild(th);
-        r.appendChild(el('td', g.typ));
-        r.appendChild(el('td', g.farben > 0 ? String(g.farben) : 'derzeit nicht vorrätig'));
-        var td = el('td'); var s = el('strong', g.farben === 0 ? '–' : (g.min === g.max ? euro(g.min) : 'ab ' + euro(g.min))); td.appendChild(s); r.appendChild(td);
+        var t1 = el('td', g.typ); t1.setAttribute('data-label', 'Typ'); r.appendChild(t1);
+        var t2 = el('td', g.farben > 0 ? String(g.farben) : 'derzeit nicht vorrätig'); t2.setAttribute('data-label', 'Farben lagernd'); r.appendChild(t2);
+        var td = el('td'); td.setAttribute('data-label', 'Preis je Rolle'); var s = el('strong', g.farben === 0 ? '–' : (g.min === g.max ? euro(g.min) : 'ab ' + euro(g.min))); td.appendChild(s); r.appendChild(td);
         body.appendChild(r);
       });
       tab.appendChild(body);

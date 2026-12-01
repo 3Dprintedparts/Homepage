@@ -222,9 +222,14 @@ p { margin: 0 0 1rem; max-width: 66ch; }
   .ablauf { grid-template-columns: 1fr 1fr; }
   .fakten { grid-template-columns: 1fr; }
   .fakten div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linie); }
-  .tabelle th, .tabelle td { display: block; padding: .3rem 0; border: 0; }
-  .tabelle tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--linie); }
+  .tabelle, .tabelle tbody { display: block; }
+  .tabelle caption { display: block; }
   .tabelle thead { display: none; }
+  .tabelle tr { display: block; margin-bottom: .8rem; padding: .9rem 1rem; background: #fff; border: 1px solid var(--linie); border-left: 4px solid #010080; }
+  .tabelle tbody th { display: block; padding: 0 0 .5rem; border: 0; white-space: normal; }
+  .tabelle td { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border: 0; border-top: 1px solid var(--linie); }
+  .tabelle td[data-label]::before { content: attr(data-label); color: var(--stahl); font-size: .9rem; }
+  .tabelle td { text-align: right; }
   .daten { grid-template-columns: 1fr; gap: 0; }
   .daten dd { margin-bottom: .8rem; }
 }
