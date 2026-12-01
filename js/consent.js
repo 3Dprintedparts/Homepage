@@ -22,8 +22,17 @@
     gtag('config', ADS_ID);
   }
 
+  // Conversion melden (nur mit Marketing-Einwilligung). label = Teil nach dem Schrägstrich aus Google Ads.
+  window.dppConversion = function (label) {
+    var w = lesen();
+    if (!w || !w.marketing) { return false; }
+    adsLaden();
+    gtag('event', 'conversion', { send_to: ADS_ID + '/' + label });
+    return true;
+  };
+
   function anwenden(w, vorher) {
-    if (w.marketing) { adsLaden(); }
+    if (w.marketing) { adsLaden(); document.dispatchEvent(new CustomEvent('dpp-marketing-erlaubt')); }
     else if (vorher && vorher.marketing) { location.reload(); return; } // Widerruf: Seite neu laden, damit das Tag verschwindet
     if (w.extern || (vorher && vorher.extern)) { document.dispatchEvent(new CustomEvent('einwilligung-geaendert', { detail: w })); }
   }

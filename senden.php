@@ -28,7 +28,7 @@ function kopf(string $s): string { return trim(preg_replace('/[\r\n]+/', ' ', $s
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /kontakt/', true, 303); exit; }
 
 // Spamschutz: verstecktes Feld und zu schnelles Absenden
-if (feld('web', 100) !== '') { header('Location: /kontakt/danke/', true, 303); exit; }
+if (feld('web', 100) !== '') { header('Location: /kontakt/danke/?b=1', true, 303); exit; }
 $zeit = (int) feld('t', 20);
 if ($zeit > 0 && time() - $zeit < 3) { seite('Bitte kurz warten', 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es in ein paar Sekunden erneut.', 429); }
 
