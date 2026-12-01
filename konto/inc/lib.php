@@ -162,6 +162,21 @@ function mail_senden(string $an, string $betreff, string $text, ?string $html = 
 }
 
 /**
+ * Liest eine HTML-Vorlage aus /konfig/mail-vorlage-<name>.html und setzt die Platzhalter ein ({{ANREDE}} usw.).
+ * $werte: Platzhalter => bereits HTML-sicherer Text. Gibt null zurück, wenn es die Vorlage nicht gibt (dann gilt die eingebaute).
+ * Dieselben Dateien nutzt auch /api/kunden.php (App), damit beide Wege gleich aussehen.
+ */
+function mail_vorlage_datei(string $name, array $werte): ?string {
+    $pfad = __DIR__ . '/../../konfig/mail-vorlage-' . $name . '.html';
+    if (!is_file($pfad)) { return null; }
+    $t = @file_get_contents($pfad);
+    if (!is_string($t) || trim($t) === '') { return null; }
+    $ers = [];
+    foreach ($werte as $k => $v) { $ers['{{' . $k . '}}'] = $v; }
+    return strtr($t, $ers);
+}
+
+/**
  * Gestaltete E-Mail (HTML + Text-Alternative).
  * $d: titel, anrede, absaetze[] (Text), liste[] (optional, Dateinamen o. ä.), knopf_text, knopf_url, hinweis (optional, klein)
  * Gibt [text, html] zurück.

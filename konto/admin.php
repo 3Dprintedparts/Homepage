@@ -60,6 +60,7 @@ try {
                     'knopf_url' => $link,
                     'hinweis' => 'Danach melden Sie sich unter ' . SEITE . '/konto/ mit dieser E-Mail-Adresse und Ihrem Passwort an. Ist der Link abgelaufen, können Sie dort über „Passwort vergessen?“ einen neuen anfordern.',
                 ]);
+                $mh = mail_vorlage_datei('einladung', ['ANREDE' => h('Guten Tag ' . mb_substr($name, 0, 100)), 'LINK' => h($link), 'EMAIL' => h($email)]) ?? $mh;
                 if (mail_senden($email, 'Ihr Zugang zum Kundenbereich von 3Dprintedparts', $mt, $mh)) {
                     flash('Konto angelegt. Die Einladung mit dem Link zum Passwortfestlegen wurde an ' . $email . ' gesendet.');
                 } else {
@@ -137,6 +138,7 @@ try {
                         'knopf_url' => SEITE . '/konto/',
                         'hinweis' => 'Zum Herunterladen melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.',
                     ]);
+                    $mh = mail_vorlage_datei('neue-datei', ['ANREDE' => h('Guten Tag ' . $ziel['name']), 'DATEINAME' => implode('<br>', array_map('h', $gespeichert))]) ?? $mh;
                     $ok = mail_senden($ziel['email'], 'Neue Datei in Ihrem Kundenbereich', $mt, $mh);
                     $info = $ok ? ' Der Kunde wurde per E-Mail informiert.' : ' Die E-Mail an den Kunden konnte nicht gesendet werden.';
                 }
