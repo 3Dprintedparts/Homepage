@@ -1,6 +1,6 @@
 # 3DPrintedParts
 
-> 3DPrintedParts (Inhaber: Sascha Priwall) ist ein 3D-Druck-Dienstleister in Walheim (Region Stuttgart/Heilbronn, Aufträge auch für Berlin, Frankfurt und München). Angebot: FDM-3D-Druck für Prototypen und Kleinserien, CAD-Konstruktion (druckgerechtes Design), 3D-Scan und Reverse Engineering sowie Filament zur Abholung. Zielgruppe: Unternehmen, Entwickler und Privatkunden. Angebot meist innerhalb von 24 Stunden, Fertigung meist 2 bis 5 Werktage, Bauraum bis ca. 325 × 320 × 325 mm.
+> 3DPrintedParts (Inhaber: Sascha Priwall) ist ein 3D-Druck-Dienstleister in Walheim (Region Stuttgart/Heilbronn/Ludwigsburg/Karlsruhe, Aufträge auch für Berlin, Frankfurt und München). Angebot: FDM-3D-Druck für Prototypen und Kleinserien, CAD-Konstruktion (druckgerechtes Design), 3D-Scan und Reverse Engineering sowie Filament zur Abholung. Zielgruppe: Unternehmen, Entwickler und Privatkunden. Angebot meist innerhalb von 24 Stunden, Fertigung meist 2 bis 5 Werktage, Bauraum bis ca. 325 × 320 × 325 mm.
 
 Kontakt: kontakt@3dprintedparts.de · Tel. +49 7143 959011 · Bergstraße 5, 74399 Walheim, Deutschland
 
