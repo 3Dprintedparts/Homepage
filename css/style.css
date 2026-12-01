@@ -507,3 +507,4 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .konto-schmal .formular label:first-of-type { margin-top: .4rem; }
 .konto-schmal .formular .knopf { margin-top: 1.2rem; width: 100%; }
 .konto-schmal .formular + p, .konto-schmal form + p { margin: 1.2rem 0 0; text-align: center; }
+.konto-schmal .konto-neu { margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--linie); }

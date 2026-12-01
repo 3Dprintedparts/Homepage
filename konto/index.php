@@ -38,11 +38,11 @@ try {
         }
     }
     seite_kopf('Anmelden', null, 'konto-schmal');
-    echo '<p>Hier finden Sie die Dateien, die wir für Sie bereitgestellt haben. Zugangsdaten bekommen Sie von uns. Sie haben noch keine? <a href="/kontakt/?thema=zugang">Schreiben Sie uns</a>.</p>';
+    echo '<p>In Ihrem Kundenbereich finden Sie die Daten, die wir für Sie bereitgestellt haben.</p>';
     if ($fehler) { echo '<div class="konto-meldung fehler" role="alert">' . h($fehler) . '</div>'; }
     echo '<form class="formular" method="post" action="/konto/">' . csrf_feld()
         . '<label for="k-mail">E-Mail</label><input id="k-mail" name="email" type="email" autocomplete="username" required maxlength="150" value="' . h($email) . '">'
         . '<label for="k-pw">Passwort</label><input id="k-pw" name="passwort" type="password" autocomplete="current-password" required maxlength="200">'
-        . '<button class="knopf" type="submit">Anmelden</button></form><p><a href="/konto/vergessen.php">Passwort vergessen?</a></p>';
+        . '<button class="knopf" type="submit">Anmelden</button></form><p><a href="/konto/vergessen.php">Passwort vergessen?</a></p><p class="konto-neu">Noch keinen Login? <a href="/kontakt/?thema=zugang">Jetzt Registrieren</a></p>';
     seite_fuss();
 } catch (Throwable $e) { fehlerseite($e); }
