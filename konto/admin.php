@@ -110,7 +110,7 @@ try {
                 if (!empty($_POST['mail'])) {
                     $n = count($gespeichert);
                     [$mt, $mh] = mail_vorlage([
-                        'titel' => $n === 1 ? 'Neue Datei für Sie' : 'Neue Dateien für Sie',
+                        'titel' => 'Daten bereit zum Download',
                         'anrede' => 'Guten Tag ' . $ziel['name'],
                         'absaetze' => [$n === 1 ? 'in Ihrem Kundenbereich liegt eine neue Datei zum Download bereit:' : 'in Ihrem Kundenbereich liegen ' . $n . ' neue Dateien zum Download bereit:'],
                         'liste' => $gespeichert,
