@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://www.3dprintedparts.de/img/og-bild.jpg">
 <link rel="icon" type="image/png" href="https://www.3dprintedparts.de/favicon.png">
 <link rel="apple-touch-icon" href="https://www.3dprintedparts.de/apple-touch-icon.png">
-<link rel="stylesheet" href="../css/style.css?v=37">
+<link rel="stylesheet" href="../css/style.css?v=42">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/main.js?v=37" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Kontakt", "url": "https://www.3dprintedparts.de/kontakt/", "about": {"@id": "https://www.3dprintedparts.de/#business"}}</script>
@@ -41,35 +41,17 @@
 <main id="inhalt">
 <section class="seitenkopf schichten"><div class="huelle"><p class="krumen"><a href="../index.html">Start</a> / Kontakt</p><h1>Ihr Projekt anfragen</h1>
 <p class="lead">Was soll gedruckt, gescannt oder konstruiert werden? Schreiben Sie uns kurz, was Sie brauchen. Eine 3D-Datei, ein Muster oder nur eine Idee reicht für den Anfang, danach bekommen Sie Ihr Angebot.</p></div></section>
-<section class="abschnitt"><div class="huelle zwei">
-<div>
-<dl class="daten">
-<dt>Telefon</dt><dd><a href="tel:+497143959011">07143 959011</a></dd>
-<dt>Mobil</dt><dd><a href="tel:+4916092280502">0160 92280502</a></dd>
-<dt>E-Mail</dt><dd><a href="mailto:kontakt@3dprintedparts.de">kontakt@3dprintedparts.de</a></dd>
-<dt>Social Media</dt><dd><a href="https://www.facebook.com/profile.php?id=61576815359663" target="_blank" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/3dprintedparts_sp/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.linkedin.com/company/3dprintedparts-sascha-priwall/" target="_blank" rel="noopener me">LinkedIn</a></dd>
-<dt>Ansprechpartner</dt><dd>Sascha Priwall</dd>
-<dt>Werkstatt</dt><dd>3Dprintedparts – Sascha Priwall<br>Bergstraße 5<br>74399 Walheim</dd>
-</dl>
-<p class="klein-text">Abholung nach Absprache.</p>
-<div id="karte-box" class="karte-box">
-<p class="klein-text">Die Karte wird von Google Maps geladen. Dabei wird Ihre IP-Adresse an Google übertragen. Mehr dazu in der <a href="../datenschutz/index.html#google-maps">Datenschutzerklärung</a>.</p>
-<button type="button" class="knopf" id="karte-laden">Karte laden</button>
-</div>
-<p class="klein-text"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bergstra%C3%9Fe%205%2C%2074399%20Walheim" target="_blank" rel="noopener">Route in Google Maps planen</a></p>
-</div>
+<section class="abschnitt"><div class="huelle kontakt-seite">
 <form class="formular" action="../senden.php" method="post" enctype="multipart/form-data">
-<h2 style="font-size:1.5rem">Anfrage senden</h2>
+<h2 class="konto-h2" style="font-size:1.5rem">Anfrage senden</h2>
 <p>Hilfreich für das Angebot: Stückzahl, Einsatzort und gewünschter Liefertermin. Material und Farbe wählen Sie unten aus.</p>
-<label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
-<label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="150">
-<label for="f-tel">Telefon (optional)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40">
-<label for="f-art">Worum geht es?</label>
-<select id="f-art" name="leistung"><option>3D-Druck</option><option>3D-Scan</option><option>CAD-Konstruktion</option><option>Filament</option><option>Etwas anderes</option><option>Kundenbereich: Zugang anfragen</option></select>
-<div data-nur-projekt>
-<label for="f-mat">Material</label>
-<select id="f-mat" name="material"><option value="">Noch offen, bitte beraten</option><option>PLA</option><option>PETG</option><option>ABS</option><option>ASA</option><option>PA6 (Nylon)</option><option>TPU</option><option>Carbonfaser-Werkstoff</option></select>
-<label for="f-farbe">Farbe (optional)</label><input id="f-farbe" name="farbe" type="text" maxlength="60">
+<div class="feldpaar"><div><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"></div><div><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="150"></div></div>
+<div class="feldpaar"><div><label for="f-tel">Telefon (optional)</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div><div><label for="f-art">Worum geht es?</label>
+<select id="f-art" name="leistung"><option>3D-Druck</option><option>3D-Scan</option><option>CAD-Konstruktion</option><option>Filament</option><option>Etwas anderes</option><option>Kundenbereich: Zugang anfragen</option></select></div></div>
+<div data-nur-projekt class="feldpaar">
+<div><label for="f-mat">Material</label>
+<select id="f-mat" name="material"><option value="">Noch offen, bitte beraten</option><option>PLA</option><option>PETG</option><option>ABS</option><option>ASA</option><option>PA6 (Nylon)</option><option>TPU</option><option>Carbonfaser-Werkstoff</option></select></div>
+<div><label for="f-farbe">Farbe (optional)</label><input id="f-farbe" name="farbe" type="text" maxlength="60"></div>
 </div>
 <label for="f-text">Ihre Nachricht</label><textarea id="f-text" name="nachricht" rows="6" required maxlength="5000"></textarea>
 <div data-nur-projekt>
@@ -81,7 +63,24 @@
 <label class="haken"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="../datenschutz/index.html">Datenschutzerklärung</a> gelesen. Meine Angaben dürfen zur Bearbeitung der Anfrage verwendet werden.</span></label>
 <button class="knopf" type="submit">Anfrage senden</button>
 <p class="hinweis">Ihre Anfrage geht direkt per E-Mail an uns. Es werden keine Daten an Dritte übertragen. Sie können auch direkt per <a href="mailto:kontakt@3dprintedparts.de">E-Mail</a> schreiben.</p>
-</form></div></section>
+</form>
+<div class="kontakt-info"><div class="kontakt-karte"><h2 class="konto-h2" style="font-size:1.25rem">Direkt erreichen</h2>
+<dl class="daten">
+<dt>Telefon</dt><dd><a href="tel:+497143959011">07143 959011</a></dd>
+<dt>Mobil</dt><dd><a href="tel:+4916092280502">0160 92280502</a></dd>
+<dt>E-Mail</dt><dd><a href="mailto:kontakt@3dprintedparts.de">kontakt@3dprintedparts.de</a></dd>
+<dt>Social Media</dt><dd><a href="https://www.facebook.com/profile.php?id=61576815359663" target="_blank" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/3dprintedparts_sp/" target="_blank" rel="noopener me">Instagram</a> · <a href="https://www.linkedin.com/company/3dprintedparts-sascha-priwall/" target="_blank" rel="noopener me">LinkedIn</a></dd>
+<dt>Ansprechpartner</dt><dd>Sascha Priwall</dd>
+<dt>Werkstatt</dt><dd>3Dprintedparts – Sascha Priwall<br>Bergstraße 5<br>74399 Walheim</dd>
+</dl>
+<p class="klein-text">Abholung nach Absprache.</p></div>
+<div class="kontakt-karte"><h2 class="konto-h2" style="font-size:1.25rem">So finden Sie uns</h2>
+<div id="karte-box" class="karte-box">
+<p class="klein-text">Die Karte wird von Google Maps geladen. Dabei wird Ihre IP-Adresse an Google übertragen. Mehr dazu in der <a href="../datenschutz/index.html#google-maps">Datenschutzerklärung</a>.</p>
+<button type="button" class="knopf" id="karte-laden">Karte laden</button>
+</div>
+<p class="klein-text"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bergstra%C3%9Fe%205%2C%2074399%20Walheim" target="_blank" rel="noopener">Route in Google Maps planen</a></p></div></div>
+</div></section>
 </main>
 <footer class="fuss"><div class="huelle">
 <div><h2>3Dprintedparts – Sascha Priwall</h2>
@@ -97,7 +96,7 @@
 <p class="klein-text">© 2026 3Dprintedparts – Sascha Priwall. Alle Rechte vorbehalten.</p>
 </div></footer>
 <script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
-<script src="../js/kontakt.js?v=37" defer></script>
+<script src="../js/kontakt.js?v=42" defer></script>
 <script src="../js/karte.js?v=37" defer></script>
 <script src="../js/consent.js?v=37" defer></script>
 </body>
