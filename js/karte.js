@@ -14,5 +14,6 @@
     box.appendChild(f);
   }
   knopf.addEventListener('click', laden);
+  try { var e0 = JSON.parse(localStorage.getItem('einwilligung-v2') || 'null'); if (e0 && e0.extern) { laden(); } } catch (x) { /* ohne gespeicherte Einwilligung: erst nach Klick */ }
   document.addEventListener('einwilligung-geaendert', function (e) { if (e.detail && e.detail.extern) { laden(); } });
 })();
