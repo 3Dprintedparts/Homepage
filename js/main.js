@@ -58,7 +58,7 @@
   zahlen.forEach(function (z) { z.textContent = '0'; io.observe(z); });
 })();
 
-// Hero: Das Drucken des Zahnrads läuft mit dem Scrollen (nur breite Bildschirme, nicht bei reduzierter Bewegung)
+// Hero: Das Drucken des Zahnrads läuft mit dem Scrollen (breit: Kopfbereich bleibt stehen, schmal: Druck folgt dem Scrollen; nicht bei reduzierter Bewegung)
 (function () {
   var hero = document.querySelector('.hero');
   var svg = hero && hero.querySelector('svg.bauteil');
@@ -71,32 +71,51 @@
   hinweis.textContent = 'Scrollen: Bauteil drucken ↓';
   huelle.appendChild(hinweis);
   var GESAMT = 30 * 500 + 350 + 800; // ms: 30 Schichten à 0,5 s plus Start und letzte Schicht
-  var aktiv = false;
+  var ruhig = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  var modus = 'aus'; // 'fest' (breit, Kopfbereich bleibt stehen), 'folge' (schmal, Druck folgt dem Scrollen) oder 'aus'
   var rahmen = false;
   function anims() {
     return document.getAnimations().filter(function (a) { return a.effect && a.effect.target && svg.contains(a.effect.target); });
   }
-  function setze() {
-    rahmen = false;
-    var weg = hero.offsetHeight - huelle.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
-    var p = weg > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / weg)) : 0;
+  function anwenden(p) {
     var t = p * GESAMT;
     anims().forEach(function (a) { a.pause(); a.currentTime = t; });
-    hinweis.classList.toggle('weg', p > 0.04);
   }
-  function anfrage() { if (!rahmen) { rahmen = true; requestAnimationFrame(setze); } }
-  function pruefen() {
-    if (mq.matches && !aktiv) {
-      aktiv = true; hero.classList.add('scroll-druck');
-      window.addEventListener('scroll', anfrage, { passive: true });
-      window.addEventListener('resize', anfrage);
-      anfrage();
-    } else if (!mq.matches && aktiv) {
-      aktiv = false; hero.classList.remove('scroll-druck');
-      window.removeEventListener('scroll', anfrage); window.removeEventListener('resize', anfrage);
-      anims().forEach(function (a) { a.play(); });
+  function setze() {
+    rahmen = false;
+    if (modus === 'fest') {
+      var weg = hero.offsetHeight - huelle.offsetHeight - parseFloat(getComputedStyle(hero).paddingTop);
+      var p = weg > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / weg)) : 0;
+      anwenden(p);
+      hinweis.classList.toggle('weg', p > 0.04);
+    } else if (modus === 'folge') {
+      // Schmaler Bildschirm: Fortschritt von ganz oben bis die Grafik im oberen Viertel des Bildschirms steht
+      var oben = svg.getBoundingClientRect().top + window.pageYOffset;
+      var ziel = oben - window.innerHeight * 0.25;
+      if (ziel < 40) { anwenden(1); return; }
+      anwenden(Math.min(1, Math.max(0, window.pageYOffset / ziel)));
     }
   }
-  if (mq.addEventListener) { mq.addEventListener('change', pruefen); }
+  function anfrage() { if (!rahmen) { rahmen = true; requestAnimationFrame(setze); } }
+  function neuerModus() {
+    if (!ruhig.matches) { return 'aus'; }
+    return mq.matches ? 'fest' : 'folge';
+  }
+  function pruefen() {
+    var neu = neuerModus();
+    if (neu === modus) { return; }
+    if (modus !== 'aus') {
+      window.removeEventListener('scroll', anfrage); window.removeEventListener('resize', anfrage);
+      hero.classList.remove('scroll-druck');
+    }
+    modus = neu;
+    if (modus === 'aus') { anims().forEach(function (a) { a.play(); }); return; }
+    if (modus === 'fest') { hero.classList.add('scroll-druck'); }
+    window.addEventListener('scroll', anfrage, { passive: true });
+    window.addEventListener('resize', anfrage);
+    anfrage();
+  }
+  if (mq.addEventListener) { mq.addEventListener('change', pruefen); ruhig.addEventListener('change', pruefen); }
+  window.addEventListener('load', anfrage);
   pruefen();
 })();
