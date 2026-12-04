@@ -261,7 +261,7 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .schritte { list-style: none; counter-reset: s; margin: 0; padding: 0 0 0 2rem; border-left: 2px solid var(--linie); }
 .schritte li { counter-increment: s; position: relative; padding-bottom: 2rem; }
 .schritte li:last-child { padding-bottom: 0; }
-.schritte li::before { content: ""; position: absolute; left: calc(-2rem - 13px); top: .55rem; width: 24px; height: 7px; background: var(--filament); }
+.schritte li::before { content: ""; position: absolute; left: calc(-2rem - 13px); top: .55rem; width: 24px; height: 7px; background: var(--akzent); }
 .schritte h3 { margin-bottom: .3rem; }
 .schritte h3::before { content: counter(s) ". "; color: var(--akzent); }
 .schritte p { color: var(--stahl); margin: 0; }
@@ -631,3 +631,13 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .deko-zwei::after { content: ""; position: absolute; display: none; pointer-events: none; background: var(--deko2) no-repeat right top / contain; opacity: .17; }
 @media (min-width: 1280px) { .deko-zwei::after { display: block; top: 2rem; right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 400px; height: 150px; } }
 .konto-band::before { background: url("../img/deko-tresor.svg?v=1") right 6% center / auto 88% no-repeat; }
+
+/* Ablauf: Texte erst beim Überfahren (nur mit Maus); auf Touch-Geräten immer sichtbar */
+@media (hover: hover) {
+  .schritte li { padding-bottom: .9rem; cursor: default; outline-offset: 4px; }
+  .schritte li:last-child { padding-bottom: 0; }
+  .schritte p { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-.4rem); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
+  .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { max-height: 8rem; opacity: 1; transform: none; }
+  .schritte li:hover h3, .schritte li:focus h3 { color: var(--akzent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
