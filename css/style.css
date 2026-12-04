@@ -696,3 +696,26 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .akkordeon .rolle-innen p { color: #e4e6e9; }
 .akkordeon .rolle-innen li { border-top-color: rgba(255,255,255,.16); color: #e4e6e9; }
 .akkordeon .rolle-innen .mehr { color: #fff; }
+
+/* Leistungen: die drei Piktogramme bilden die Auswahl (Scan → Konstruktion → 3D-Druck) */
+.js .akkordeon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; align-content: center; column-gap: .4rem; padding: 1.6rem 1.4rem 1.4rem; }
+.js .akkordeon .eintrag { display: contents; border: 0; }
+.js .akkordeon .eintrag > h3 { grid-row: 1; position: relative; display: block; flex: none; }
+.js .akkordeon [data-k="scan"] > h3 { grid-column: 1; }
+.js .akkordeon [data-k="konstruktion"] > h3 { grid-column: 2; }
+.js .akkordeon [data-k="druck"] > h3 { grid-column: 3; }
+.js .akkordeon [data-k="scan"] > h3::after, .akkordeon [data-k="konstruktion"] > h3::after { content: "→"; position: absolute; right: -.55rem; top: 5.6rem; color: rgba(255,255,255,.45); font-size: 1.5rem; line-height: 1; z-index: 1; pointer-events: none; }
+.js .akkordeon .eintrag > h3 > .kopf-e { display: block; flex: none; height: auto; text-align: center; padding: 1rem .3rem .9rem; padding-top: calc(clamp(110px, 14vw, 170px) + 1.6rem); background-repeat: no-repeat; background-position: center .9rem; background-size: auto clamp(110px, 14vw, 170px); border-bottom: 3px solid transparent; }
+.js .akkordeon .eintrag .kopf-e:hover { transform: none; }
+.js .akkordeon .eintrag .kopf-e .name { display: block; font-size: clamp(.95rem, 1.35vw, 1.25rem); }
+.js .akkordeon .eintrag .kopf-e .kurz, .akkordeon .eintrag .kopf-e .pfeil { display: none; }
+.js .akkordeon .eintrag.offen .kopf-e { border-bottom-color: #fff; }
+.js .akkordeon .eintrag.offen .kopf-e .name { color: #aab8ff; }
+.js .akkordeon [data-k="druck"] .kopf-e { background-image: url("../img/deko-stufe-druck-hell.svg?v=1"); }
+.js .akkordeon [data-k="scan"] .kopf-e { background-image: url("../img/deko-stufe-scan-hell.svg?v=1"); }
+.js .akkordeon [data-k="konstruktion"] .kopf-e { background-image: url("../img/deko-stufe-cad-hell.svg?v=1"); }
+.js .akkordeon .rolle { grid-row: 2; grid-column: 1 / -1; }
+.js .akkordeon .rolle-innen { padding-top: .2rem; }
+.js .akkordeon .eintrag.offen .rolle { margin-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 1.2rem; }
+
+.js .akkordeon .eintrag > h3 > .kopf-e { height: auto; }
