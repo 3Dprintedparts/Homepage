@@ -644,3 +644,11 @@ body:has(.konto-main) .konto-main { flex: 1; }
 }
 @media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 30rem; } }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
+
+/* Leistungen: kleine Skizze in der freien Fläche jeder Zeile (nur breite Bildschirme) */
+@media (min-width: 1280px) {
+  .akkordeon .kopf-e { background: no-repeat right 4.5rem top .6rem / auto calc(100% - 1.2rem); }
+  .akkordeon [data-k="druck"] .kopf-e { background-image: url("../img/deko-stufe-druck.svg?v=1"); }
+  .akkordeon [data-k="scan"] .kopf-e { background-image: url("../img/deko-stufe-scan.svg?v=1"); }
+  .akkordeon [data-k="konstruktion"] .kopf-e { background-image: url("../img/deko-stufe-cad.svg?v=1"); }
+}
