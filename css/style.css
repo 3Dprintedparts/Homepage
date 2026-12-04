@@ -1002,3 +1002,7 @@ html[data-theme="dunkel"] .formular input[type=file]:hover { border-color: #a9b8
 html[data-theme="dunkel"] .formular input[type=file]::file-selector-button { background: #4a5aa8; }
 html[data-theme="dunkel"] .formular input[type=file]::file-selector-button:hover { background: #5a6bbd; }
 html[data-theme="dunkel"] .formular .haken input { accent-color: #8d9ef0; }
+
+/* Blaue Linie oben statt links (wie beim Anfrage-Formular) */
+.kontakt-karte, .datei { border-left: 1px solid var(--linie); border-top: 4px solid var(--ultra); border-radius: 0 0 10px 10px; }
+html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { border-left-color: #3d444e; }
