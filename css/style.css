@@ -805,7 +805,6 @@ html[data-theme="dunkel"] .t-spur .bis { background: repeating-linear-gradient(1
 html[data-theme="dunkel"] .formular,
 html[data-theme="dunkel"] .artikel,
 html[data-theme="dunkel"] .auswahl,
-html[data-theme="dunkel"] .bewertungen-box,
 html[data-theme="dunkel"] .cookie-box,
 html[data-theme="dunkel"] .karte-box,
 html[data-theme="dunkel"] .konto-meldung,
@@ -830,7 +829,6 @@ html[data-theme="dunkel"] .nav .unter {
 html[data-theme="dunkel"] .formular,
 html[data-theme="dunkel"] .artikel,
 html[data-theme="dunkel"] .auswahl,
-html[data-theme="dunkel"] .bewertungen-box,
 html[data-theme="dunkel"] .karte-box,
 html[data-theme="dunkel"] .konto-meldung,
 html[data-theme="dunkel"] .tabelle-rahmen,
@@ -874,3 +872,8 @@ html[data-theme="dunkel"] .band.deko::before { filter: none; }
 .design-knopf { all: unset; box-sizing: border-box; cursor: pointer; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 1px solid var(--linie); border-radius: 50%; font-size: 1.2rem; line-height: 1; color: var(--tinte); flex: none; }
 .design-knopf:hover { border-color: var(--akzent); color: var(--akzent); }
 .design-knopf:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+/* Bewertungs-Widget im dunklen Design: Farben umkehren, Fotos und Logos zurückdrehen */
+html[data-theme="dunkel"] .bewertungen-box { background: transparent; }
+html[data-theme="dunkel"] .bewertungen-box.geladen { filter: invert(.92) hue-rotate(180deg); }
+html[data-theme="dunkel"] .bewertungen-box.geladen img, html[data-theme="dunkel"] .bewertungen-box.geladen svg image { filter: invert(1) hue-rotate(180deg); }
