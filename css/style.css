@@ -772,7 +772,7 @@ html[data-theme="dunkel"] {
 html[data-theme="dunkel"] body { background: #23272d; color: var(--tinte); }
 html[data-theme="dunkel"] .kopf,
 html[data-theme="dunkel"] .kopf { background: rgba(13,15,18,.96); border-bottom-color: #343a43; }
-html[data-theme="dunkel"] .kopf .logo img { background: #dfe3e9; border-radius: 4px; box-shadow: 0 0 0 5px #dfe3e9; }
+html[data-theme="dunkel"] .kopf .logo img { border-radius: 6px; filter: brightness(.9); }
 html[data-theme="dunkel"] .nav a.knopf,
 html[data-theme="dunkel"] .nav a.knopf:hover { color: #fff; }
 html[data-theme="dunkel"] .knopf:hover { background: #fff; border-color: #fff; color: #14171b; }
@@ -928,7 +928,7 @@ html[data-theme="dunkel"] .druck-anim, html[data-theme="dunkel"] .tabelle tr {
   background: #2c3139; color: #c9ced6; border-color: #3d444e; box-shadow: none;
 }
 html[data-theme="dunkel"] .karte, html[data-theme="dunkel"] .druck-anim { background: transparent; padding: 0; border-radius: 0; }
-html[data-theme="dunkel"] .karte svg, html[data-theme="dunkel"] .druck-anim svg { filter: invert(.88) hue-rotate(180deg); }
+html[data-theme="dunkel"] .karte svg { filter: invert(.88) hue-rotate(180deg); }
 html[data-theme="dunkel"] .tabelle tr { border-left-color: var(--ultra); }
 html[data-theme="dunkel"] .artikel.gewaehlt { border-color: #a9b8ff; }
 html[data-theme="dunkel"] .artikel .preis, html[data-theme="dunkel"] .artikel h3 { color: #dde1e7; }
@@ -956,8 +956,15 @@ html[data-theme="dunkel"] .nav a.knopf:hover, html[data-theme="dunkel"] .knopf:h
 html[data-theme="dunkel"] .summenleiste, html[data-theme="dunkel"] .summenleiste strong, html[data-theme="dunkel"] .summenleiste p { color: #d3d8df; }
 html[data-theme="dunkel"] .deko.band::before { opacity: .55; filter: none; }
 
-/* Wechsel zwischen offenen Dienstleistungen: sofort tauschen, Inhalt blendet ein */
-.akkordeon.wechsel .rolle, .akkordeon.wechsel .rolle-innen { transition: none !important; }
-@keyframes inhalt-ein { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
-.akkordeon.wechsel .eintrag.offen .rolle-innen { animation: inhalt-ein .35s ease both; }
-@media (prefers-reduced-motion: reduce) { .akkordeon.wechsel .eintrag.offen .rolle-innen { animation: none; } }
+/* Wechsel zwischen offenen Dienstleistungen: der alte Inhalt blendet aus, der neue gleichzeitig ein (Überblendung) */
+.akkordeon.wechsel .rolle { transition: none !important; }
+.akkordeon.wechsel .rolle-innen { transition: opacity .32s ease !important; transform: none !important; }
+.akkordeon.wechsel .eintrag.geht .rolle { grid-template-rows: 1fr !important; }
+.akkordeon.wechsel .eintrag.geht .rolle-innen { padding-bottom: 1.6rem !important; }
+.akkordeon.wechsel .eintrag.geht { pointer-events: none; }
+
+/* Druck-Animation im dunklen Design: eigene Farben statt Umkehrung */
+html[data-theme="dunkel"] .druck-anim svg rect[fill="#010080"] { fill: #4a5aa8; }
+html[data-theme="dunkel"] .druck-anim .duese [fill="#14171b"] { fill: #aab1bc; }
+html[data-theme="dunkel"] .druck-anim .duese [stroke="#14171b"] { stroke: #aab1bc; }
+html[data-theme="dunkel"] .druck-anim g[clip-path="url(#zahnrad)"] { filter: brightness(1.55) saturate(.85); }

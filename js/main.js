@@ -20,7 +20,11 @@
       // Wechsel von einer offenen Dienstleistung zur anderen: Inhalt direkt tauschen, ohne erst zu- und wieder aufzuklappen
       var wechsel = !war && Array.prototype.some.call(eintraege, function (x) { return x.classList.contains('offen'); });
       var liste = e.parentNode;
-      if (wechsel) { liste.classList.add('wechsel'); window.setTimeout(function () { liste.classList.remove('wechsel'); }, 60); }
+      if (wechsel) {
+        var alt = Array.prototype.filter.call(eintraege, function (x) { return x.classList.contains('offen'); })[0];
+        liste.classList.add('wechsel'); alt.classList.add('geht');
+        window.setTimeout(function () { liste.classList.remove('wechsel'); alt.classList.remove('geht'); }, 340);
+      }
       eintraege.forEach(function (x) {
         x.classList.remove('offen');
         x.querySelector('.kopf-e').setAttribute('aria-expanded', 'false');
