@@ -547,7 +547,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .kontakt-karte .daten dd { margin: 0 0 .75rem; }
 .kontakt-karte .daten a { overflow-wrap: normal; }
 .flaechen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; }
-.flaechen figure { margin: 0; }
-.flaechen img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--linie); background: var(--bett); }
-.flaechen figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.35; }
+.flaechen figure { margin: 0; background: #fff; border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 24px -18px rgba(1,0,128,.45); }
+.flaechen img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.flaechen figcaption { padding: .6rem .8rem .7rem; font-size: .9rem; font-weight: 600; line-height: 1.3; border-top: 1px solid var(--linie); }
 @media (max-width: 640px) { .flaechen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
