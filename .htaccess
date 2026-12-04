@@ -27,6 +27,7 @@ DirectoryIndex index.html
 # Browser-Cache für Dateien, die sich selten ändern
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType text/css "access plus 1 day"
@@ -48,4 +49,11 @@ DirectoryIndex index.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   # HSTS: Browser nutzen für 6 Monate nur noch HTTPS (ohne Unterdomains)
   Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
+</IfModule>
+
+# HTML-Seiten immer neu prüfen lassen, damit Änderungen sofort sichtbar sind
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
 </IfModule>
