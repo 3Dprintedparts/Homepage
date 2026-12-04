@@ -946,3 +946,11 @@ html[data-theme="dunkel"] .todo { background: #3a1a18; color: #ffd9d5; border-co
 html[data-theme="dunkel"] .cookie-knoepfe .hell-rand { background: #14171b; color: #a9b8ff; }
 html[data-theme="dunkel"] .korb-leiste .knopf, html[data-theme="dunkel"] .korb-leiste .knopf:hover { color: #14171b; background: #d3d8df; border-color: #d3d8df; }
 html[data-theme="dunkel"] .korb-leiste .knopf:hover { background: #fff; }
+
+/* Dunkles Design: auch Rest-Weiß abschwächen */
+html[data-theme="dunkel"] .nav .unter a { color: #c9ced6; }
+html[data-theme="dunkel"] .schritt .nr, html[data-theme="dunkel"] .knopf, html[data-theme="dunkel"] .nav a.knopf, html[data-theme="dunkel"] .nav a.knopf:hover,
+html[data-theme="dunkel"] .formular .knopf, html[data-theme="dunkel"] .konto-schmal .knopf, html[data-theme="dunkel"] .fl-chips button[aria-pressed=true],
+html[data-theme="dunkel"] .serien button[aria-pressed=true], html[data-theme="dunkel"] .serien.farben button.alle[aria-pressed=true] { color: #dfe3ea; }
+html[data-theme="dunkel"] .nav a.knopf:hover, html[data-theme="dunkel"] .knopf:hover { color: #14171b; }
+html[data-theme="dunkel"] .summenleiste, html[data-theme="dunkel"] .summenleiste strong, html[data-theme="dunkel"] .summenleiste p { color: #d3d8df; }
