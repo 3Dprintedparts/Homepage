@@ -595,3 +595,4 @@ main > section.abschnitt:not(.band):nth-of-type(even) { background: #e9ebef; }
 .band p { color: #e3e5fa; }
 .band .knopf:not(.hell) { color: var(--ultra); }
 .band .knopf:not(.hell):hover { color: var(--ultra); }
+.seitenkopf.filament::before { background-image: url("../img/hero-filament.svg"); }
