@@ -74,7 +74,7 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 
 /* Hero */
 .hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) 0; background-color: var(--bett); overflow: hidden; }
-.hero .huelle { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
+.hero .huelle { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
 .hero-text { padding-bottom: clamp(2rem, 5vw, 4.5rem); }
 .hero h1 { max-width: 14ch; }
 .fakten { display: grid; grid-template-columns: repeat(3, auto); gap: 0; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--tinte); max-width: 40rem; }
@@ -662,3 +662,14 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-band-scan { --deko: url("../img/deko-band-scan.svg?v=1"); }
 .dk-band-druck { --deko: url("../img/deko-band-druck.svg?v=1"); }
 @media (min-width: 1280px) { .deko.band.dk-band-scan::before, .deko.band.dk-band-druck::before { width: 300px; height: 352px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
+
+/* Druck-Animation auf der Bühne der Leistungen: startet neu, sobald sie sichtbar wird */
+.buehne figure.logo-figur svg.bauteil { width: 82%; height: auto; max-height: 92%; }
+.js .logo-figur .schicht { animation: none; opacity: 0; transform: scaleY(.15); }
+.js .logo-figur .duese { animation: none; transform: translateY(0); }
+.js .logo-figur.aktiv .schicht { animation: waechst calc(var(--t) * 1.6) ease-out forwards; animation-delay: calc(var(--i) * var(--t) + .35s); }
+.js .logo-figur.aktiv .duese { animation: hoch calc(var(--t) * 30) steps(30) .35s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .js .logo-figur .schicht, .js .logo-figur.aktiv .schicht { opacity: 1; transform: none; animation: none; }
+  .js .logo-figur .duese, .js .logo-figur.aktiv .duese { animation: none; transform: translateY(-300px); }
+}
