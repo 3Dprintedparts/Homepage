@@ -652,5 +652,5 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .akkordeon [data-k="scan"] .kopf-e { background-image: url("../img/deko-stufe-scan.svg?v=1"); }
   .akkordeon [data-k="konstruktion"] .kopf-e { background-image: url("../img/deko-stufe-cad.svg?v=1"); }
 }
-.buehne figure.logo-figur { display: grid; place-items: center; background: #fff; }
-.buehne figure.logo-figur img { width: 300px; max-width: 70%; height: auto; object-fit: contain; }
+.buehne figure.logo-figur { display: grid; place-items: center; background: var(--bett); }
+.buehne figure.logo-figur img { width: 340px; max-width: 70%; height: auto; object-fit: contain; }
