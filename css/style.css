@@ -626,3 +626,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .dz::after { display: block; top: 50%; transform: translateY(-50%); right: -110px; width: 200px; height: 120px; }
   .abschnitt { overflow-x: clip; }
 }
+
+.dk-temperatur { --deko2: url("../img/deko-temperatur.svg?v=1"); }
+.deko-zwei::after { content: ""; position: absolute; display: none; pointer-events: none; background: var(--deko2) no-repeat right top / contain; opacity: .17; }
+@media (min-width: 1280px) { .deko-zwei::after { display: block; top: 2rem; right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 400px; height: 150px; } }
