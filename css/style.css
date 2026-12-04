@@ -600,7 +600,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=3"); }
 .dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
 .dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
-.dk-band { --deko: url("../img/deko-band.svg?v=7"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=8"); }
 .dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
 .dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
 .dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
@@ -650,9 +650,9 @@ body:has(.konto-main) .konto-main { flex: 1; }
 /* Leistungen: kleine Skizze in der freien Fläche jeder Zeile (nur breite Bildschirme) */
 @media (min-width: 1280px) {
   .akkordeon .kopf-e { background: no-repeat right 4.5rem top .6rem / auto calc(100% - 1.2rem); }
-  .akkordeon [data-k="druck"] .kopf-e { background-image: url("../img/deko-stufe-druck.svg?v=1"); }
-  .akkordeon [data-k="scan"] .kopf-e { background-image: url("../img/deko-stufe-scan.svg?v=1"); }
-  .akkordeon [data-k="konstruktion"] .kopf-e { background-image: url("../img/deko-stufe-cad.svg?v=1"); }
+  .akkordeon [data-k="druck"] .kopf-e { background-image: url("../img/deko-stufe-druck-hell.svg?v=1"); }
+  .akkordeon [data-k="scan"] .kopf-e { background-image: url("../img/deko-stufe-scan-hell.svg?v=1"); }
+  .akkordeon [data-k="konstruktion"] .kopf-e { background-image: url("../img/deko-stufe-cad-hell.svg?v=1"); }
 }
 .buehne figure.logo-figur { display: grid; place-items: center; background: var(--bett); }
 .buehne figure.logo-figur img { width: 340px; max-width: 70%; height: auto; object-fit: contain; }
@@ -683,3 +683,16 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .js .akkordeon .eintrag > h3 { flex: 1 1 auto; display: flex; }
   .js .akkordeon .eintrag > h3 > .kopf-e { flex: 1 1 auto; height: auto; }
 }
+
+/* Leistungen-Auswahl dunkel */
+.akkordeon { background: var(--graphit); border-top: 0; padding: .4rem 1.8rem; color: #fff; }
+.akkordeon .eintrag { border-bottom-color: rgba(255,255,255,.16); }
+.akkordeon .eintrag:last-child { border-bottom: 0; }
+.akkordeon .kopf-e { color: #fff; }
+.akkordeon .kopf-e .kurz { color: #c3c8d0; }
+.akkordeon .kopf-e:hover .name { color: #aab8ff; }
+.akkordeon .kopf-e:focus-visible { outline-color: #aab8ff; }
+.akkordeon .pfeil { border-color: #fff; }
+.akkordeon .rolle-innen p { color: #e4e6e9; }
+.akkordeon .rolle-innen li { border-top-color: rgba(255,255,255,.16); color: #e4e6e9; }
+.akkordeon .rolle-innen .mehr { color: #fff; }
