@@ -954,3 +954,4 @@ html[data-theme="dunkel"] .formular .knopf, html[data-theme="dunkel"] .konto-sch
 html[data-theme="dunkel"] .serien button[aria-pressed=true], html[data-theme="dunkel"] .serien.farben button.alle[aria-pressed=true] { color: #dfe3ea; }
 html[data-theme="dunkel"] .nav a.knopf:hover, html[data-theme="dunkel"] .knopf:hover { color: #14171b; }
 html[data-theme="dunkel"] .summenleiste, html[data-theme="dunkel"] .summenleiste strong, html[data-theme="dunkel"] .summenleiste p { color: #d3d8df; }
+html[data-theme="dunkel"] .deko.band::before { opacity: .55; filter: none; }
