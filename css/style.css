@@ -586,3 +586,43 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .faq-titel:first-child { margin-top: 0; }
 .seitenkopf.filament::before { background-image: url("../img/hero-filament.svg?v=2"); }
 .seitenkopf.druck::before { background-image: url("../img/hero-druck.svg?v=1"); }
+
+/* Kopfgrafiken weiterer Seiten */
+.seitenkopf.scan::before { background-image: url("../img/hero-scan.svg?v=1"); }
+.seitenkopf.faq::before { background-image: url("../img/hero-faq.svg?v=1"); }
+.seitenkopf.kontakt::before { background-image: url("../img/hero-kontakt.svg?v=1"); }
+
+/* Hintergrundskizzen in den Abschnitten (nur auf breiten Bildschirmen, ohne Textüberlagerung) */
+.dk-leistungen { --deko: url("../img/deko-leistungen.svg?v=1"); }
+.dk-zugprobe { --deko: url("../img/deko-zugprobe.svg?v=1"); }
+.dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=1"); }
+.dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
+.dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=1"); }
+.dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
+.dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
+.dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
+.dk-gewinde { --deko: url("../img/deko-gewinde.svg?v=1"); }
+.dk-oberflaeche { --deko: url("../img/deko-oberflaeche.svg?v=1"); }
+.dk-lieferung { --deko: url("../img/deko-lieferung.svg?v=1"); }
+.dk-punktwolke { --deko: url("../img/deko-punktwolke.svg?v=1"); }
+.dk-messschieber { --deko: url("../img/deko-messschieber.svg?v=1"); }
+.dk-scan-druck { --deko: url("../img/deko-scan-druck.svg?v=1"); }
+.dk-skizze { --deko: url("../img/deko-skizze.svg?v=1"); }
+.dk-anpassung { --deko: url("../img/deko-anpassung.svg?v=1"); }
+.dk-bleistift { --deko: url("../img/deko-bleistift.svg?v=1"); }
+.deko { position: relative; overflow: hidden; }
+.deko > .huelle { position: relative; }
+.deko::before, .dz::after { content: ""; position: absolute; display: none; pointer-events: none; background: var(--deko) no-repeat center / contain; opacity: .17; }
+.dz { position: relative; }
+@media (min-width: 1280px) {
+  .deko::before { display: block; }
+  .deko-or::before { top: 1.5rem; right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 320px; height: 130px; background-position: right top; }
+  .deko-ul::before { bottom: 2rem; left: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 380px; height: 250px; background-position: left bottom; }
+  .deko.band::before { top: 50%; transform: translateY(-50%); right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 300px; height: 270px; background-position: right center; opacity: .1; }
+}
+@media (min-width: 1560px) {
+  .dz { overflow: visible; }
+  .dz::after { display: block; top: 50%; transform: translateY(-50%); right: -110px; width: 200px; height: 120px; }
+  .abschnitt { overflow-x: clip; }
+}
