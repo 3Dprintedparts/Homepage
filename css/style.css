@@ -895,3 +895,27 @@ html[data-theme="dunkel"] .band .knopf:not(.hell) { background: #d3d8df; border-
 html[data-theme="dunkel"] .band .knopf.hell { color: #d3d8df; border-color: #8a929d; }
 html[data-theme="dunkel"] .knopf { color: #eef0f6; }
 html[data-theme="dunkel"] .knopf.hell { color: #c9ced6; }
+
+/* Dunkles Design: Formulare, Kundenbereich und Karten ebenfalls dunkel (Produktkarten bleiben hell) */
+html[data-theme="dunkel"] .formular, html[data-theme="dunkel"] .kontakt-seite .formular, html[data-theme="dunkel"] .kontakt-karte,
+html[data-theme="dunkel"] .konto-schmal, html[data-theme="dunkel"] .datei, html[data-theme="dunkel"] .konto-leer,
+html[data-theme="dunkel"] .konto-meldung, html[data-theme="dunkel"] .tabelle-rahmen, html[data-theme="dunkel"] .auswahl,
+html[data-theme="dunkel"] .karte-box {
+  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3a414b; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #20242a; --papier: #1f2329;
+  background: #1f2329; color: #c9ced6; border-color: #3a414b;
+  box-shadow: none;
+}
+html[data-theme="dunkel"] .konto-schmal, html[data-theme="dunkel"] .kontakt-seite .formular, html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { border-top-color: var(--ultra); }
+html[data-theme="dunkel"] .formular input, html[data-theme="dunkel"] .formular select, html[data-theme="dunkel"] .formular textarea,
+html[data-theme="dunkel"] .konto-schmal input, html[data-theme="dunkel"] .kontakt-seite input, html[data-theme="dunkel"] .kontakt-seite select, html[data-theme="dunkel"] .kontakt-seite textarea {
+  background: #14171b; color: #e3e6ea; border-color: #4a525c;
+}
+html[data-theme="dunkel"] .formular input::placeholder, html[data-theme="dunkel"] .formular textarea::placeholder { color: #7d8691; }
+html[data-theme="dunkel"] .tabelle-konto th { background: #2a2f37; color: #d3d8df; }
+html[data-theme="dunkel"] .konto-band .krumen, html[data-theme="dunkel"] .krumen { color: var(--akzent); }
+html[data-theme="dunkel"] .konto-band { background: #1b1f25; border-bottom-color: #2a3038; }
+html[data-theme="dunkel"] .formular a, html[data-theme="dunkel"] .konto-schmal a, html[data-theme="dunkel"] .kontakt-karte a, html[data-theme="dunkel"] .datei a { color: #a9b8ff; }
+html[data-theme="dunkel"] .formular .knopf, html[data-theme="dunkel"] .konto-schmal .knopf { color: #eef0f6; }
+html[data-theme="dunkel"] .auswahl-liste .a-preis { color: #d3d8df; }
+.kopf .logo { flex: none; }
+.kopf .logo img { max-width: none; }
