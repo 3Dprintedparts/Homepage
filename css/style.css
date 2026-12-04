@@ -979,3 +979,7 @@ html[data-theme="dunkel"] .druck-anim svg { filter: none; }
 }
 .js .akkordeon:has(.eintrag.offen) .eintrag:not(.offen) .rolle-innen { padding-bottom: 1.6rem; transform: none; }
 .js .akkordeon .eintrag.offen .rolle { visibility: visible; }
+
+/* Dunkles Design: Referenzen-Hintergrund dunkler, Hover der hellen Knöpfe lesbar */
+html[data-theme="dunkel"] .abschnitt.bett { background: #23272d; }
+html[data-theme="dunkel"] .cookie-knoepfe .hell-rand:hover { background: #2c3139; color: #cfd8ff; border-color: #a9b8ff; }
