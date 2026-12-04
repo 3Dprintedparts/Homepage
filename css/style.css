@@ -612,7 +612,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-scan-druck { --deko: url("../img/deko-scan-druck.svg?v=1"); }
 .dk-skizze { --deko: url("../img/deko-skizze.svg?v=1"); }
 .dk-anpassung { --deko: url("../img/deko-anpassung.svg?v=1"); }
-.dk-bleistift { --deko: url("../img/deko-bleistift.svg?v=1"); }
+.dk-bleistift { --deko: url("../img/deko-bleistift.svg?v=2"); }
 .deko { position: relative; overflow: hidden; }
 .deko > .huelle { position: relative; }
 .deko::before, .dz::after { content: ""; position: absolute; display: none; pointer-events: none; background: var(--deko) no-repeat center / contain; opacity: .17; }
