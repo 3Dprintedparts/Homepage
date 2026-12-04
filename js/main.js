@@ -84,3 +84,19 @@
   new MutationObserver(anfrage).observe(fig, { attributes: true, attributeFilter: ['class'] });
   anfrage();
 })();
+
+// Ablauf: Höhe der Liste auf den höchsten aufgeklappten Zustand festlegen, damit nichts springt (bei jeder Breite/Zoomstufe)
+(function () {
+  var liste = document.querySelector('.schritte');
+  if (!liste || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) { return; }
+  function messen() {
+    liste.style.minHeight = '0px';
+    var h0 = liste.offsetHeight, max = 0;
+    liste.querySelectorAll('li p').forEach(function (p) { if (p.scrollHeight > max) { max = p.scrollHeight; } });
+    liste.style.minHeight = Math.ceil(h0 + max + 4) + 'px';
+  }
+  messen();
+  window.addEventListener('resize', messen);
+  window.addEventListener('load', messen);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(messen); }
+})();
