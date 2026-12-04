@@ -735,3 +735,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .js .akkordeon .buehne { aspect-ratio: 4 / 3; }
   .js .akkordeon { padding: 1.2rem 1rem; }
 }
+
+/* Druck-Animation neben "So läuft Ihr Auftrag ab" */
+.druck-anim { margin: 2.5rem 0 0; max-width: 28rem; }
+.druck-anim svg.bauteil { display: block; width: 100%; height: auto; max-height: none; }
