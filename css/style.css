@@ -413,6 +413,7 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 
 .bewertungen-box { margin-top: 1.5rem; padding: 1.5rem; background: #fff; border: 1px solid var(--linie); }
 .bewertungen-box .knopf { cursor: pointer; margin-top: .5rem; }
+.bewertungen-box.geladen { padding: 0; background: none; border: 0; }
 
 /* CAD-Linienzeichnung im Hero-Hintergrund */
 .hero { position: relative; }
