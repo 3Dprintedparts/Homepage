@@ -704,7 +704,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .js .akkordeon [data-k="scan"] > h3 { grid-column: 3; }
 .js .akkordeon [data-k="konstruktion"] > h3 { grid-column: 2; }
 .js .akkordeon [data-k="druck"] > h3 { grid-column: 1; }
-.js .akkordeon .eintrag > h3 > .kopf-e { display: block; flex: none; height: auto; text-align: center; padding: 1rem .3rem .9rem; padding-top: calc(clamp(150px, 19vw, 240px) + 1.6rem); background-repeat: no-repeat; background-position: center .9rem; background-size: auto clamp(150px, 19vw, 240px); border-bottom: 3px solid transparent; }
+.js .akkordeon .eintrag > h3 > .kopf-e { display: block; flex: none; height: auto; text-align: center; padding: 1rem .3rem .9rem; padding-top: calc(var(--sym) + 1.6rem); background-repeat: no-repeat; background-position: center .9rem; background-size: auto var(--sym); border-bottom: 3px solid transparent; }
 .js .akkordeon .eintrag .kopf-e:hover { transform: none; }
 .js .akkordeon .eintrag .kopf-e .name { display: block; font-size: clamp(.95rem, 1.35vw, 1.25rem); }
 .js .akkordeon .eintrag .kopf-e .kurz, .akkordeon .eintrag .kopf-e .pfeil { display: none; }
@@ -1044,4 +1044,11 @@ body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
 .js .akkordeon .eintrag .kopf-e:hover .name::after { border-color: #fff; }
 @keyframes pfeil-wippen { 0%, 100% { translate: 0 0; } 50% { translate: 0 .3rem; } }
 @media (prefers-reduced-motion: reduce) { .js .akkordeon .eintrag:not(.offen) .kopf-e .name::after { animation: none; } }
-.js .akkordeon:not(:has(.eintrag.offen)) { padding-bottom: max(1.4rem, calc(.356 * clamp(150px, 19vw, 240px) - 1.8rem - 3px)); }
+.js .akkordeon:not(:has(.eintrag.offen)) { padding-bottom: max(1.4rem, calc(.356 * var(--sym) - 1.8rem - 3px)); }
+
+/* Dienstleistungen: größere Symbole, dezenter Rahmen je Symbol, Zahnrad-Mittelpunkt mittig im Rahmen */
+.js .akkordeon { --sym: clamp(120px, 26vw, 340px); }
+.js .akkordeon:not(:has(.eintrag.offen)) { padding-bottom: 1.6rem; }
+.js .akkordeon .eintrag > h3 > .kopf-e { border: 1px solid rgba(255,255,255,.16); padding-bottom: max(.9rem, calc(.356 * var(--sym) - 1.7rem - .6rem)); transition: border-color .2s ease; }
+.js .akkordeon .eintrag > h3 > .kopf-e:hover { border-color: rgba(255,255,255,.4); }
+.js .akkordeon .eintrag.offen > h3 > .kopf-e { border-bottom: 3px solid #fff; padding-bottom: calc(max(.9rem, calc(.356 * var(--sym) - 1.7rem - .6rem)) - 2px); }
