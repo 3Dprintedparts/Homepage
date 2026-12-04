@@ -77,7 +77,41 @@ if ($anhaenge) { $zeilen .= "\nAnhänge: " . implode(', ', array_column($anhaeng
 $grenze = 'b' . bin2hex(random_bytes(12));
 // Name in Reply-To gegen Sonderzeichen absichern
 $kopf = "From: 3Dprintedparts Webseite <" . MAIL_VON . ">\r\nReply-To: $mail\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$grenze\"";
-$body = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($zeilen));
+// Gestaltete HTML-Mail (wie die Kundenbereich-Mails) mit Text-Alternative
+$e = fn (string $x): string => htmlspecialchars($x, ENT_QUOTES, 'UTF-8');
+$f = 'font-family:Arial,Helvetica,sans-serif;';
+$fakten = ['Name' => $name, 'E-Mail' => $mail, 'Telefon' => ($tel ?: '-'), 'Thema' => ($art ?: '-'), 'Material' => ($mat ?: 'noch offen'), 'Farbe' => ($farbe ?: '-')];
+$html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Neue Anfrage</title></head>'
+    . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
+    . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">'
+    . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="https://www.3dprintedparts.de/" style="text-decoration:none;"><img src="https://www.3dprintedparts.de/img/logo.png" width="90" alt="3Dprintedparts" style="display:block;border:0;"></a></td></tr>'
+    . '<tr><td style="padding:28px 28px 8px 28px;' . $f . 'color:#14171b;font-size:16px;line-height:1.55;">'
+    . '<h1 style="margin:0 0 6px 0;font-size:22px;line-height:1.25;color:#14171b;' . $f . '">Neue Anfrage über die Webseite</h1>'
+    . '<p style="margin:0 0 18px 0;font-size:14px;color:#565c64;">von ' . $e($name) . ($art !== '' ? ' · ' . $e($art) : '') . '</p>'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;border-top:1px solid #d5d8dc;">';
+foreach ($fakten as $k => $v) {
+    $wert = $k === 'E-Mail' ? '<a href="mailto:' . $e($v) . '" style="color:#010080;">' . $e($v) . '</a>' : $e($v);
+    $html .= '<tr><td style="padding:9px 0;border-bottom:1px solid #d5d8dc;width:110px;' . $f . 'font-size:14px;color:#565c64;">' . $e($k) . '</td><td style="padding:9px 0;border-bottom:1px solid #d5d8dc;' . $f . 'font-size:15px;color:#14171b;">' . $wert . '</td></tr>';
+}
+$html .= '</table><p style="margin:0 0 6px 0;font-size:14px;color:#565c64;">Nachricht</p>'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;background:#eceef1;border-left:4px solid #010080;"><tr><td style="padding:14px 16px;' . $f . 'font-size:15px;line-height:1.55;color:#14171b;">' . nl2br($e($text)) . '</td></tr></table>';
+if ($anhaenge) {
+    $html .= '<p style="margin:0 0 6px 0;font-size:14px;color:#565c64;">Anhänge (' . count($anhaenge) . ')</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;background:#eceef1;border-left:4px solid #565c64;">';
+    foreach ($anhaenge as [$fn, $inhalt]) {
+        $n = strlen($inhalt);
+        $gr = $n >= 1048576 ? number_format($n / 1048576, 1, ',', '.') . ' MB' : number_format(max(1, $n / 1024), 0, ',', '.') . ' KB';
+        $html .= '<tr><td style="padding:9px 14px;' . $f . 'font-size:15px;color:#14171b;">' . $e($fn) . ' <span style="color:#565c64;font-size:13px;">· ' . $gr . '</span></td></tr>';
+    }
+    $html .= '</table>';
+}
+$html .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 24px 0;"><tr><td style="background:#010080;border-radius:6px;"><a href="mailto:' . $e($mail) . '?subject=' . rawurlencode('Ihre Anfrage bei 3Dprintedparts') . '" style="display:inline-block;padding:13px 26px;' . $f . 'font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">Antworten</a></td></tr></table>'
+    . '</td></tr><tr><td style="background:#1c1f24;padding:16px 28px;' . $f . 'font-size:12px;line-height:1.6;color:#d6d9de;">Diese Nachricht kommt vom Anfrageformular auf www.3dprintedparts.de. Antworten geht direkt an den Absender.</td></tr>'
+    . '</table></td></tr></table></body></html>';
+$alt = 'a' . bin2hex(random_bytes(12));
+$body = "--$grenze\r\nContent-Type: multipart/alternative; boundary=\"$alt\"\r\n\r\n"
+    . "--$alt\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($zeilen))
+    . "--$alt\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
+    . "--$alt--\r\n";
 foreach ($anhaenge as [$fn, $inhalt]) {
     $body .= "--$grenze\r\nContent-Type: application/octet-stream; name=\"$fn\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$fn\"\r\n\r\n" . chunk_split(base64_encode($inhalt));
 }
