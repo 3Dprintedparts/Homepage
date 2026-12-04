@@ -753,3 +753,65 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .korb-leiste[hidden] { display: none; }
 .korb-text { font-weight: 650; }
 .korb-leiste .knopf { background: #fff; border-color: #fff; color: var(--graphit); }
+
+/* ===== Dunkles Design =====
+   Seite dunkel, Karten/Formulare/Tabellen bleiben als helle Flächen (lesbar, vertraut). */
+:root {
+  --bett: #20242a;
+  --papier: #262b32;
+  --tinte: #eef0f3;
+  --stahl: #b3bac3;
+  --linie: #353b44;
+  --akzent: #a9b8ff;
+  --akzent-dunkel: #d0d8ff;
+  --ultra: #2b2bd6;
+  --ultra-tief: #1d1daa;
+  --graphit: #0d0f12;
+  --graphit-tief: #08090b;
+}
+body { background: #171a1f; color: var(--tinte); }
+.kopf, .kopf { background: rgba(13,15,18,.96); border-bottom-color: #2a3038; }
+.kopf .logo img { background: #fff; padding: 4px 8px; border-radius: 8px; }
+.nav a.knopf, .nav a.knopf:hover { color: #fff; }
+.knopf:hover { background: #fff; border-color: #fff; color: #14171b; }
+.nav a.knopf:hover { color: #14171b; }
+.schichten { background-image: repeating-linear-gradient(to bottom, transparent 0 6px, rgba(255,255,255,.035) 6px 7px); }
+.mobil-bild.leer, .foto.leer::before, .buehne figure.leer { background-image: repeating-linear-gradient(to bottom, transparent 0 6px, rgba(255,255,255,.05) 6px 7px); }
+.hero, .seitenkopf { background-color: #1b1f25; }
+/* dunkle Linienzeichnungen als helle Linien */
+.hero::before, .seitenkopf::before, .deko::before, .deko-zwei::after, .dz::after, .konto-band::before { filter: invert(1); }
+.deko::before, .deko-zwei::after, .dz::after { opacity: .2; }
+.schritt .nr { background: var(--ultra); }
+.band { background: #0d0f12; }
+.zahlen { background: #0d0f12; }
+.akkordeon { background: #0d0f12; }
+.refs .ref-logo { background: #fff; padding: .35rem .6rem; border-radius: 6px; box-sizing: content-box; }
+.t-spur .leer { background: var(--bett); }
+.t-spur .bis { background: repeating-linear-gradient(135deg, rgba(32,36,42,.85) 0 2px, transparent 2px 5px); }
+
+/* helle Flächen */
+.formular, .artikel, .auswahl, .bewertungen-box, .cookie-box, .karte-box, .konto-meldung, .tabelle-rahmen, .konto-schmal,
+.datei, .konto-leer, .kontakt-seite .formular, .kontakt-karte, .fl-karte, .fl-name, .fl-text, .fl-box, .fl-chips button,
+.todo, .karte, .druck-anim, .nav .unter {
+  --tinte: #14171b; --stahl: #565c64; --linie: #bcc1c7; --akzent: #010080; --akzent-dunkel: #00004d; --bett: #cfd3d8; --papier: #fff;
+  color: #14171b;
+}
+.formular, .artikel, .auswahl, .bewertungen-box, .karte-box, .konto-meldung, .tabelle-rahmen, .konto-schmal, .datei, .konto-leer,
+.kontakt-seite .formular, .kontakt-karte, .fl-karte, .fl-name, .fl-text, .fl-box, .fl-chips button, .nav .unter { background: #fff; }
+.karte, .druck-anim { background: #dde0e4; padding: 1.2rem; border-radius: 10px; }
+.druck-anim { max-width: 28rem; }
+.nav .unter a { color: #14171b; }
+.nav .unter a:hover { color: #010080; }
+.todo { background: #fff4f3; color: #3a1210; }
+.tabelle-konto th { background: #cfd3d8; color: #14171b; }
+.konto-inhalt .tabelle-konto th { background: #0d0f12; color: #fff; }
+.werkzeuge input, .werkzeuge select, .artikel select { background: #fff; color: #14171b; }
+.serien button { background: #fff; color: #010080; }
+.serien button[aria-pressed=true] { background: #010080; color: #fff; }
+.serien.farben button.farbkasten.alle { background: #fff; color: #010080; }
+.serien.farben button.alle[aria-pressed=true] { background: #010080; color: #fff; }
+.artikel.gewaehlt { border-color: #010080; }
+.formular input, .formular select, .formular textarea { background: #fff; color: #14171b; }
+.fuss .klein-text, .fuss small { color: #9ea3aa; }
+.kopf-e:focus-visible { outline-color: #aab8ff; }
+.deko.band::before, .band.deko::before { filter: none; }
