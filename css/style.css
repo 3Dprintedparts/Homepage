@@ -258,7 +258,9 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .t-zeile.achse .t-spur { height: 1.2rem; background: none; border-top: 2px solid var(--tinte); }
 .t-zeile.achse .t-spur span { position: absolute; top: .15rem; font-size: .8rem; color: var(--stahl); transform: translateX(-50%); white-space: nowrap; }
 .t-zeile.achse .t-spur span:first-child { transform: none; }
-.schritte { list-style: none; counter-reset: s; margin: 0; padding: 0 0 0 2rem; border-left: 2px solid var(--linie); }
+.schritte { list-style: none; counter-reset: s; margin: 0; padding: 0 0 0 2rem; }
+.schritte li::before { z-index: 1; }
+.schritte li::after { content: ""; position: absolute; left: calc(-2rem - 2px); top: 0; bottom: 0; width: 2px; background: var(--linie); }
 .schritte li { counter-increment: s; position: relative; padding-bottom: 2rem; }
 .schritte li:last-child { padding-bottom: 0; }
 .schritte li::before { content: ""; position: absolute; left: calc(-2rem - 13px); top: .55rem; width: 24px; height: 7px; background: var(--akzent); }
@@ -635,14 +637,14 @@ body:has(.konto-main) .konto-main { flex: 1; }
 /* Ablauf: Texte erst beim Überfahren (nur mit Maus); auf Touch-Geräten immer sichtbar.
    Die Liste hat eine feste Mindesthöhe, in der ein aufgeklappter Text Platz hat: der Abschnitt wird nie höher. */
 @media (hover: hover) {
-  .schritte { min-height: 26rem; }
+  .schritte { min-height: 24rem; }
   .schritte li { padding-bottom: .55rem; outline-offset: 4px; }
   .schritte li:last-child { padding-bottom: 0; }
   .schritte p { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-.4rem); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
   .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { max-height: 8rem; opacity: 1; transform: none; }
   .schritte li:hover h3, .schritte li:focus h3 { color: var(--akzent); }
 }
-@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 30rem; } }
+@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 28rem; } }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
 
 /* Leistungen: kleine Skizze in der freien Fläche jeder Zeile (nur breite Bildschirme) */
