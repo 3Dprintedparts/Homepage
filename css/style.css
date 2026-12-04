@@ -1052,3 +1052,10 @@ body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
 .js .akkordeon .eintrag > h3 > .kopf-e { border: 1px solid rgba(255,255,255,.16); padding-bottom: max(.9rem, calc(.356 * var(--sym) - 1.7rem - .6rem)); transition: border-color .2s ease; }
 .js .akkordeon .eintrag > h3 > .kopf-e:hover { border-color: rgba(255,255,255,.4); }
 .js .akkordeon .eintrag.offen > h3 > .kopf-e { border-bottom: 3px solid #fff; padding-bottom: calc(max(.9rem, calc(.356 * var(--sym) - 1.7rem - .6rem)) - 2px); }
+
+/* Dienstleistungen: drei getrennte Kacheln, Inhalt als eigene Fläche darunter */
+.js .akkordeon, .js .akkordeon:not(:has(.eintrag.offen)) { background: transparent; padding: 0; column-gap: 1.2rem; }
+.js .akkordeon .eintrag > h3 > .kopf-e { background-color: var(--graphit); }
+.js .akkordeon .eintrag.offen .rolle,
+.js .akkordeon:has(.eintrag.offen) .eintrag:not(.offen) .rolle { margin-top: 1.2rem; padding: 1.6rem 2rem 0; border: 0; border-top: 0; }
+.js .akkordeon .eintrag.offen .rolle { background: var(--graphit); }
