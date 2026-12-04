@@ -919,3 +919,30 @@ html[data-theme="dunkel"] .formular .knopf, html[data-theme="dunkel"] .konto-sch
 html[data-theme="dunkel"] .auswahl-liste .a-preis { color: #d3d8df; }
 .kopf .logo { flex: none; }
 .kopf .logo img { max-width: none; }
+
+/* Dunkles Design: auch die restlichen hellen Flächen */
+html[data-theme="dunkel"] .artikel, html[data-theme="dunkel"] .fl-karte, html[data-theme="dunkel"] .fl-name, html[data-theme="dunkel"] .fl-text,
+html[data-theme="dunkel"] .fl-box, html[data-theme="dunkel"] .fl-chips button, html[data-theme="dunkel"] .cookie-box, html[data-theme="dunkel"] .karte,
+html[data-theme="dunkel"] .druck-anim, html[data-theme="dunkel"] .tabelle tr {
+  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3a414b; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #20242a; --papier: #1f2329;
+  background: #1f2329; color: #c9ced6; border-color: #3a414b; box-shadow: none;
+}
+html[data-theme="dunkel"] .karte, html[data-theme="dunkel"] .druck-anim { background: transparent; padding: 0; border-radius: 0; }
+html[data-theme="dunkel"] .karte svg, html[data-theme="dunkel"] .druck-anim svg { filter: invert(.88) hue-rotate(180deg); }
+html[data-theme="dunkel"] .tabelle tr { border-left-color: var(--ultra); }
+html[data-theme="dunkel"] .artikel.gewaehlt { border-color: #a9b8ff; }
+html[data-theme="dunkel"] .artikel .preis, html[data-theme="dunkel"] .artikel h3 { color: #dde1e7; }
+html[data-theme="dunkel"] .werkzeuge input, html[data-theme="dunkel"] .werkzeuge select, html[data-theme="dunkel"] .artikel select,
+html[data-theme="dunkel"] .fl-chips button { background: #14171b; color: #e3e6ea; border-color: #4a525c; }
+html[data-theme="dunkel"] .fl-chips button[aria-pressed=true], html[data-theme="dunkel"] .fl-chips button.aktiv { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
+html[data-theme="dunkel"] .serien button { background: #14171b; color: #a9b8ff; border-color: #a9b8ff; }
+html[data-theme="dunkel"] .serien button[aria-pressed=true] { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
+html[data-theme="dunkel"] .serien.farben button.farbkasten.alle { background: #14171b; color: #a9b8ff; border-color: #a9b8ff; }
+html[data-theme="dunkel"] .serien.farben button.alle[aria-pressed=true] { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
+html[data-theme="dunkel"] .serien.farben button.farbkasten:not(.alle)[aria-pressed=true] { border-color: #a9b8ff; outline-color: #14171b; box-shadow: 0 0 0 2px #a9b8ff; }
+html[data-theme="dunkel"] .z-knopf, html[data-theme="dunkel"] .zaehler { background: #14171b; color: #dde1e7; border-color: #4a525c; }
+html[data-theme="dunkel"] .z-knopf:hover:not(:disabled) { background: #2a2f37; }
+html[data-theme="dunkel"] .todo { background: #3a1a18; color: #ffd9d5; border-color: #b3261e; }
+html[data-theme="dunkel"] .cookie-knoepfe .hell-rand { background: #14171b; color: #a9b8ff; }
+html[data-theme="dunkel"] .korb-leiste .knopf, html[data-theme="dunkel"] .korb-leiste .knopf:hover { color: #14171b; background: #d3d8df; border-color: #d3d8df; }
+html[data-theme="dunkel"] .korb-leiste .knopf:hover { background: #fff; }
