@@ -633,13 +633,14 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .konto-band::before { background: url("../img/deko-tresor.svg?v=1") right 6% center / auto 88% no-repeat; }
 
 /* Ablauf: Texte erst beim Überfahren (nur mit Maus); auf Touch-Geräten immer sichtbar.
-   Jeder Schritt reserviert den Platz für seinen Text, damit nichts springt. */
+   Die Liste hat eine feste Mindesthöhe, in der ein aufgeklappter Text Platz hat: der Abschnitt wird nie höher. */
 @media (hover: hover) {
-  .schritte li { display: grid; grid-template-rows: auto 3.6rem; align-content: start; padding-bottom: .5rem; outline-offset: 4px; }
+  .schritte { min-height: 19.5rem; }
+  .schritte li { padding-bottom: .55rem; outline-offset: 4px; }
   .schritte li:last-child { padding-bottom: 0; }
-  .schritte p { opacity: 0; transform: translateY(-.4rem); transition: opacity .3s ease, transform .3s ease; }
-  .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { opacity: 1; transform: none; }
+  .schritte p { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-.4rem); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
+  .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { max-height: 8rem; opacity: 1; transform: none; }
   .schritte li:hover h3, .schritte li:focus h3 { color: var(--akzent); }
 }
-@media (hover: hover) and (max-width: 1000px) { .schritte li { grid-template-rows: auto 5rem; } }
+@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 23rem; } }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
