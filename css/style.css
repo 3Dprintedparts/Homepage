@@ -634,18 +634,18 @@ body:has(.konto-main) .konto-main { flex: 1; }
 @media (min-width: 1280px) { .deko-zwei::after { display: block; top: 2rem; right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 400px; height: 150px; } }
 .konto-band::before { background: url("../img/deko-tresor.svg?v=1") right 6% center / auto 88% no-repeat; }
 
-/* Ablauf: Texte erst beim Überfahren (nur mit Maus); auf Touch-Geräten immer sichtbar.
-   Die Liste hat eine feste Mindesthöhe, in der ein aufgeklappter Text Platz hat: der Abschnitt wird nie höher. */
-@media (hover: hover) {
-  .schritte { min-height: 18rem; }
-  .schritte li { padding-bottom: .55rem; outline-offset: 4px; }
-  .schritte li:last-child { padding-bottom: 0; }
-  .schritte p { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-.4rem); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
-  .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { max-height: 8rem; opacity: 1; transform: none; }
+/* Ablauf: Schritte mit festem Abstand, der Text erscheint beim Überfahren rechts neben dem Schritt (nur Maus, ab 700 px Breite).
+   Der Text liegt außerhalb des Layouts, der Abschnitt ändert seine Höhe nie. */
+@media (hover: hover) and (min-width: 700px) {
+  .schritte li { padding-bottom: 0; height: 4.6rem; display: flex; align-items: center; outline-offset: 4px; }
+  .schritte li:last-child { height: 3rem; }
+  .schritte li::before { top: 50%; margin-top: -3.5px; }
+  .schritte h3 { margin: 0; flex: 0 0 17rem; }
+  .schritte p { position: absolute; left: 17.5rem; right: 0; top: 50%; opacity: 0; transform: translate(-.6rem, -50%); transition: opacity .3s ease, transform .3s ease; pointer-events: none; font-size: .95rem; line-height: 1.45; }
+  .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { opacity: 1; transform: translate(0, -50%); }
   .schritte li:hover h3, .schritte li:focus h3 { color: var(--akzent); }
 }
-@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 18.5rem; } }
-@media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
+@media (hover: hover) and (min-width: 700px) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
 
 /* Leistungen: kleine Skizze in der freien Fläche jeder Zeile (nur breite Bildschirme) */
 @media (min-width: 1280px) {
