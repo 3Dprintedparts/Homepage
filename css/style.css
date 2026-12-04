@@ -1018,3 +1018,11 @@ html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { bor
 .datei-auswahl .d-weg:hover { background: var(--bett); }
 .datei-meldung { color: #b3261e; margin: .4rem 0 0; }
 html[data-theme="dunkel"] .datei-meldung, html[data-theme="dunkel"] .datei-auswahl .d-gr.zu-gross { color: #ff9b94; }
+
+/* Dunkles Design: Karten wie im hellen (obere Ecken eckig) */
+html[data-theme="dunkel"] .kontakt-seite .formular, html[data-theme="dunkel"] .konto-schmal { border-radius: 0 0 12px 12px; }
+html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { border-radius: 0 0 10px 10px; }
+html[data-theme="dunkel"] .karte-box, html[data-theme="dunkel"] .formular.bestell, html[data-theme="dunkel"] .auswahl,
+html[data-theme="dunkel"] .druck-anim, html[data-theme="dunkel"] .refs .ref-logo, html[data-theme="dunkel"] .kopf .logo img { border-radius: 0; }
+html[data-theme="dunkel"] .fl-karte, html[data-theme="dunkel"] .fl-box { border-radius: 12px; }
+html[data-theme="dunkel"] .fl-name, html[data-theme="dunkel"] .fl-text { border-radius: 0; }
