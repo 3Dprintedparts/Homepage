@@ -1026,3 +1026,5 @@ html[data-theme="dunkel"] .karte-box, html[data-theme="dunkel"] .formular.bestel
 html[data-theme="dunkel"] .druck-anim, html[data-theme="dunkel"] .refs .ref-logo, html[data-theme="dunkel"] .kopf .logo img { border-radius: 0; }
 html[data-theme="dunkel"] .fl-karte, html[data-theme="dunkel"] .fl-box { border-radius: 12px; }
 html[data-theme="dunkel"] .fl-name, html[data-theme="dunkel"] .fl-text { border-radius: 0; }
+html[data-theme="dunkel"] .a-weg, html[data-theme="dunkel"] .formular button.a-weg { color: #a9b8ff; }
+html[data-theme="dunkel"] .a-weg:hover { color: #fff; }
