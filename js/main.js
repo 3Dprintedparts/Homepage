@@ -21,11 +21,12 @@
         x.classList.remove('offen');
         x.querySelector('.kopf-e').setAttribute('aria-expanded', 'false');
       });
+      var zeige = war ? 'logo' : e.getAttribute('data-k');
       if (!war) {
         e.classList.add('offen');
         k.setAttribute('aria-expanded', 'true');
-        figuren.forEach(function (f) { f.classList.toggle('aktiv', f.getAttribute('data-k') === e.getAttribute('data-k')); });
       }
+      figuren.forEach(function (f) { f.classList.toggle('aktiv', f.getAttribute('data-k') === zeige); });
     });
   });
 })();
