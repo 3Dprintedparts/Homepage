@@ -6,7 +6,7 @@ Kontakt: kontakt@3dprintedparts.de · Tel. +49 7143 959011 · Bergstraße 5, 743
 
 ## Leistungen
 
-- [3D-Druck](https://www.3dprintedparts.de/3d-druck/): FDM-Druck in PLA, PETG, ABS, PA6, ASA, TPU und Carbonfaser-Varianten, Toleranzen ca. ±0,1 bis ±0,2 mm
+- [3D-Druck](https://www.3dprintedparts.de/3d-druck/): FDM-Druck in PLA, PETG, ABS, PA6, ASA, TPU und Carbonfaser-Varianten, Toleranzen nach DIN ISO 2768-1, Klasse m
 - [3D-Scan und Reverse Engineering](https://www.3dprintedparts.de/3d-scan/): Digitalisierung kleiner und mittlerer Bauteile
 - [CAD-Konstruktion](https://www.3dprintedparts.de/cad-konstruktion/): druckgerechtes Konstruieren und Datenoptimierung für FDM
 
