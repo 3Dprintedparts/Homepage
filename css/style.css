@@ -1059,3 +1059,10 @@ body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
 .js .akkordeon .eintrag.offen .rolle,
 .js .akkordeon:has(.eintrag.offen) .eintrag:not(.offen) .rolle { margin-top: 1.2rem; padding: 1.6rem 2rem 0; border: 0; border-top: 0; }
 .js .akkordeon .eintrag.offen .rolle { background: var(--graphit); }
+
+/* Kacheln: sanft heranzoomen beim Darüberfahren */
+.js .akkordeon .eintrag > h3 > .kopf-e { transition: border-color .2s ease, transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) {
+  .js .akkordeon .eintrag > h3 > .kopf-e:hover { transform: scale(1.035); box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); position: relative; z-index: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .js .akkordeon .eintrag > h3 > .kopf-e:hover { transform: none; } }
