@@ -23,3 +23,17 @@
     zeige(); kopf.appendChild(b);
   });
 })();
+
+// WhatsApp-Knopf (reiner Link, es wird nichts geladen, bevor man ihn anklickt)
+(function () {
+  if (/^\/(konto|api|konfig)\b/.test(location.pathname)) { return; }
+  document.addEventListener('DOMContentLoaded', function () {
+    var a = document.createElement('a');
+    a.className = 'wa-knopf';
+    a.href = 'https://wa.me/4916092280502?text=' + encodeURIComponent('Hallo, ich habe eine Anfrage zu 3D-Druck, Konstruktion oder 3D-Scan.');
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'Per WhatsApp schreiben (öffnet WhatsApp)');
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.93 9.93 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.1 8.1 0 1 1 7.04 3.88Zm4.45-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.1 3.64.57.25 1.02.4 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg><span>WhatsApp</span>';
+    document.body.appendChild(a);
+  });
+})();

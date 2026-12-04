@@ -1028,3 +1028,11 @@ html[data-theme="dunkel"] .fl-karte, html[data-theme="dunkel"] .fl-box { border-
 html[data-theme="dunkel"] .fl-name, html[data-theme="dunkel"] .fl-text { border-radius: 0; }
 html[data-theme="dunkel"] .a-weg, html[data-theme="dunkel"] .formular button.a-weg { color: #a9b8ff; }
 html[data-theme="dunkel"] .a-weg:hover { color: #fff; }
+
+/* WhatsApp-Knopf */
+.wa-knopf { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 30; display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem .7rem .9rem; background: #1f9d57; color: #fff; font: 700 .98rem/1 var(--text); text-decoration: none; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.55); transition: background .15s, transform .15s; }
+.wa-knopf:hover { background: #17824a; transform: translateY(-2px); }
+.wa-knopf:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #1f9d57; }
+body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
+@media (max-width: 560px) { .wa-knopf span { display: none; } .wa-knopf { padding: .8rem; } }
+@media print { .wa-knopf { display: none; } }
