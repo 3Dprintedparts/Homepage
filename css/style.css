@@ -584,15 +584,4 @@ body:has(.konto-main) .konto-main { flex: 1; }
 @media (max-width: 640px) { .refs li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .15rem 1rem; } .ref-logo { width: 6.5rem; height: 2.25rem; grid-row: 1 / span 2; } .refs li span { grid-column: 2; } }
 .faq-titel { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 2.5rem 0 1rem; }
 .faq-titel:first-child { margin-top: 0; }
-
-/* Hintergründe der Bereiche (Variante B): Weiß und helles Grau im Wechsel, Anfrage-Band in Markenblau */
-.hero, .seitenkopf { background-color: #fff; }
-main > section.abschnitt:not(.band) { background: #fff; }
-main > section.abschnitt:not(.band):nth-of-type(even) { background: #e9ebef; }
-.start main > section.abschnitt:not(.band):nth-of-type(even) { background: #fff; }
-.start main > section.abschnitt:not(.band):nth-of-type(odd) { background: #e9ebef; }
-.band { background: var(--ultra); }
-.band p { color: #e3e5fa; }
-.band .knopf:not(.hell) { color: var(--ultra); }
-.band .knopf:not(.hell):hover { color: var(--ultra); }
 .seitenkopf.filament::before { background-image: url("../img/hero-filament.svg"); }
