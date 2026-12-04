@@ -757,21 +757,21 @@ body:has(.konto-main) .konto-main { flex: 1; }
 /* ===== Dunkles Design (umschaltbar, Standard) ===== */
 
 html[data-theme="dunkel"] {
-  --bett: #20242a;
-  --papier: #262b32;
+  --bett: #292d34;
+  --papier: #2c3139;
   --tinte: #eef0f3;
   --stahl: #b3bac3;
-  --linie: #353b44;
+  --linie: #3d444e;
   --akzent: #a9b8ff;
   --akzent-dunkel: #d0d8ff;
   --ultra: #4a5aa8;
   --ultra-tief: #38467f;
-  --graphit: #0d0f12;
+  --graphit: #1c1f24;
   --graphit-tief: #08090b;
 }
-html[data-theme="dunkel"] body { background: #171a1f; color: var(--tinte); }
+html[data-theme="dunkel"] body { background: #23272d; color: var(--tinte); }
 html[data-theme="dunkel"] .kopf,
-html[data-theme="dunkel"] .kopf { background: rgba(13,15,18,.96); border-bottom-color: #2a3038; }
+html[data-theme="dunkel"] .kopf { background: rgba(13,15,18,.96); border-bottom-color: #343a43; }
 html[data-theme="dunkel"] .kopf .logo img { background: #dfe3e9; border-radius: 4px; box-shadow: 0 0 0 5px #dfe3e9; }
 html[data-theme="dunkel"] .nav a.knopf,
 html[data-theme="dunkel"] .nav a.knopf:hover { color: #fff; }
@@ -782,7 +782,7 @@ html[data-theme="dunkel"] .mobil-bild.leer,
 html[data-theme="dunkel"] .foto.leer::before,
 html[data-theme="dunkel"] .buehne figure.leer { background-image: repeating-linear-gradient(to bottom, transparent 0 6px, rgba(255,255,255,.05) 6px 7px); }
 html[data-theme="dunkel"] .hero,
-html[data-theme="dunkel"] .seitenkopf { background-color: #1b1f25; }
+html[data-theme="dunkel"] .seitenkopf { background-color: #262a31; }
 
 html[data-theme="dunkel"] .hero::before,
 html[data-theme="dunkel"] .seitenkopf::before,
@@ -794,9 +794,9 @@ html[data-theme="dunkel"] .deko::before,
 html[data-theme="dunkel"] .deko-zwei::after,
 html[data-theme="dunkel"] .dz::after { opacity: .2; }
 html[data-theme="dunkel"] .schritt .nr { background: var(--ultra); }
-html[data-theme="dunkel"] .band { background: #0d0f12; }
-html[data-theme="dunkel"] .zahlen { background: #0d0f12; }
-html[data-theme="dunkel"] .akkordeon { background: #0d0f12; }
+html[data-theme="dunkel"] .band { background: #1c1f24; }
+html[data-theme="dunkel"] .zahlen { background: #1c1f24; }
+html[data-theme="dunkel"] .akkordeon { background: #1c1f24; }
 html[data-theme="dunkel"] .refs .ref-logo { background: #fff; padding: .35rem .6rem; border-radius: 6px; box-sizing: content-box; }
 html[data-theme="dunkel"] .t-spur .leer { background: var(--bett); }
 html[data-theme="dunkel"] .t-spur .bis { background: repeating-linear-gradient(135deg, rgba(32,36,42,.85) 0 2px, transparent 2px 5px); }
@@ -844,12 +844,12 @@ html[data-theme="dunkel"] .fl-chips button,
 html[data-theme="dunkel"] .karte,
 html[data-theme="dunkel"] .druck-anim { background: #dde0e4; padding: 1.2rem; border-radius: 10px; }
 html[data-theme="dunkel"] .druck-anim { max-width: 28rem; }
-html[data-theme="dunkel"] .nav .unter { background: #0d0f12; border-color: #2a3038; box-shadow: 0 14px 28px -16px rgba(0,0,0,.7); }
+html[data-theme="dunkel"] .nav .unter { background: #1c1f24; border-color: #343a43; box-shadow: 0 14px 28px -16px rgba(0,0,0,.7); }
 html[data-theme="dunkel"] .nav .unter a { color: #eef0f3; }
 html[data-theme="dunkel"] .nav .unter a:hover { color: #a9b8ff; }
 html[data-theme="dunkel"] .todo { background: #fff4f3; color: #3a1210; }
 html[data-theme="dunkel"] .tabelle-konto th { background: #cfd3d8; color: #14171b; }
-html[data-theme="dunkel"] .konto-inhalt .tabelle-konto th { background: #0d0f12; color: #fff; }
+html[data-theme="dunkel"] .konto-inhalt .tabelle-konto th { background: #1c1f24; color: #fff; }
 html[data-theme="dunkel"] .werkzeuge input,
 html[data-theme="dunkel"] .werkzeuge select,
 html[data-theme="dunkel"] .artikel select { background: #fff; color: #14171b; }
@@ -901,19 +901,19 @@ html[data-theme="dunkel"] .formular, html[data-theme="dunkel"] .kontakt-seite .f
 html[data-theme="dunkel"] .konto-schmal, html[data-theme="dunkel"] .datei, html[data-theme="dunkel"] .konto-leer,
 html[data-theme="dunkel"] .konto-meldung, html[data-theme="dunkel"] .tabelle-rahmen, html[data-theme="dunkel"] .auswahl,
 html[data-theme="dunkel"] .karte-box {
-  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3a414b; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #20242a; --papier: #1f2329;
-  background: #1f2329; color: #c9ced6; border-color: #3a414b;
+  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3d444e; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #292d34; --papier: #2c3139;
+  background: #2c3139; color: #c9ced6; border-color: #3d444e;
   box-shadow: none;
 }
 html[data-theme="dunkel"] .konto-schmal, html[data-theme="dunkel"] .kontakt-seite .formular, html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { border-top-color: var(--ultra); }
 html[data-theme="dunkel"] .formular input, html[data-theme="dunkel"] .formular select, html[data-theme="dunkel"] .formular textarea,
 html[data-theme="dunkel"] .konto-schmal input, html[data-theme="dunkel"] .kontakt-seite input, html[data-theme="dunkel"] .kontakt-seite select, html[data-theme="dunkel"] .kontakt-seite textarea {
-  background: #14171b; color: #e3e6ea; border-color: #4a525c;
+  background: #1c1f24; color: #e3e6ea; border-color: #4a525c;
 }
 html[data-theme="dunkel"] .formular input::placeholder, html[data-theme="dunkel"] .formular textarea::placeholder { color: #7d8691; }
-html[data-theme="dunkel"] .tabelle-konto th { background: #2a2f37; color: #d3d8df; }
+html[data-theme="dunkel"] .tabelle-konto th { background: #343a43; color: #d3d8df; }
 html[data-theme="dunkel"] .konto-band .krumen, html[data-theme="dunkel"] .krumen { color: var(--akzent); }
-html[data-theme="dunkel"] .konto-band { background: #1b1f25; border-bottom-color: #2a3038; }
+html[data-theme="dunkel"] .konto-band { background: #262a31; border-bottom-color: #343a43; }
 html[data-theme="dunkel"] .formular a, html[data-theme="dunkel"] .konto-schmal a, html[data-theme="dunkel"] .kontakt-karte a, html[data-theme="dunkel"] .datei a { color: #a9b8ff; }
 html[data-theme="dunkel"] .formular .knopf, html[data-theme="dunkel"] .konto-schmal .knopf { color: #eef0f6; }
 html[data-theme="dunkel"] .auswahl-liste .a-preis { color: #d3d8df; }
@@ -924,8 +924,8 @@ html[data-theme="dunkel"] .auswahl-liste .a-preis { color: #d3d8df; }
 html[data-theme="dunkel"] .artikel, html[data-theme="dunkel"] .fl-karte, html[data-theme="dunkel"] .fl-name, html[data-theme="dunkel"] .fl-text,
 html[data-theme="dunkel"] .fl-box, html[data-theme="dunkel"] .fl-chips button, html[data-theme="dunkel"] .cookie-box, html[data-theme="dunkel"] .karte,
 html[data-theme="dunkel"] .druck-anim, html[data-theme="dunkel"] .tabelle tr {
-  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3a414b; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #20242a; --papier: #1f2329;
-  background: #1f2329; color: #c9ced6; border-color: #3a414b; box-shadow: none;
+  --tinte: #c9ced6; --stahl: #98a1ad; --linie: #3d444e; --akzent: #a9b8ff; --akzent-dunkel: #d0d8ff; --bett: #292d34; --papier: #2c3139;
+  background: #2c3139; color: #c9ced6; border-color: #3d444e; box-shadow: none;
 }
 html[data-theme="dunkel"] .karte, html[data-theme="dunkel"] .druck-anim { background: transparent; padding: 0; border-radius: 0; }
 html[data-theme="dunkel"] .karte svg, html[data-theme="dunkel"] .druck-anim svg { filter: invert(.88) hue-rotate(180deg); }
@@ -933,17 +933,17 @@ html[data-theme="dunkel"] .tabelle tr { border-left-color: var(--ultra); }
 html[data-theme="dunkel"] .artikel.gewaehlt { border-color: #a9b8ff; }
 html[data-theme="dunkel"] .artikel .preis, html[data-theme="dunkel"] .artikel h3 { color: #dde1e7; }
 html[data-theme="dunkel"] .werkzeuge input, html[data-theme="dunkel"] .werkzeuge select, html[data-theme="dunkel"] .artikel select,
-html[data-theme="dunkel"] .fl-chips button { background: #14171b; color: #e3e6ea; border-color: #4a525c; }
+html[data-theme="dunkel"] .fl-chips button { background: #1c1f24; color: #e3e6ea; border-color: #4a525c; }
 html[data-theme="dunkel"] .fl-chips button[aria-pressed=true], html[data-theme="dunkel"] .fl-chips button.aktiv { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
-html[data-theme="dunkel"] .serien button { background: #14171b; color: #a9b8ff; border-color: #a9b8ff; }
+html[data-theme="dunkel"] .serien button { background: #1c1f24; color: #a9b8ff; border-color: #a9b8ff; }
 html[data-theme="dunkel"] .serien button[aria-pressed=true] { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
-html[data-theme="dunkel"] .serien.farben button.farbkasten.alle { background: #14171b; color: #a9b8ff; border-color: #a9b8ff; }
+html[data-theme="dunkel"] .serien.farben button.farbkasten.alle { background: #1c1f24; color: #a9b8ff; border-color: #a9b8ff; }
 html[data-theme="dunkel"] .serien.farben button.alle[aria-pressed=true] { background: var(--ultra); border-color: var(--ultra); color: #eef0f6; }
 html[data-theme="dunkel"] .serien.farben button.farbkasten:not(.alle)[aria-pressed=true] { border-color: #a9b8ff; outline-color: #14171b; box-shadow: 0 0 0 2px #a9b8ff; }
-html[data-theme="dunkel"] .z-knopf, html[data-theme="dunkel"] .zaehler { background: #14171b; color: #dde1e7; border-color: #4a525c; }
-html[data-theme="dunkel"] .z-knopf:hover:not(:disabled) { background: #2a2f37; }
+html[data-theme="dunkel"] .z-knopf, html[data-theme="dunkel"] .zaehler { background: #1c1f24; color: #dde1e7; border-color: #4a525c; }
+html[data-theme="dunkel"] .z-knopf:hover:not(:disabled) { background: #343a43; }
 html[data-theme="dunkel"] .todo { background: #3a1a18; color: #ffd9d5; border-color: #b3261e; }
-html[data-theme="dunkel"] .cookie-knoepfe .hell-rand { background: #14171b; color: #a9b8ff; }
+html[data-theme="dunkel"] .cookie-knoepfe .hell-rand { background: #1c1f24; color: #a9b8ff; }
 html[data-theme="dunkel"] .korb-leiste .knopf, html[data-theme="dunkel"] .korb-leiste .knopf:hover { color: #14171b; background: #d3d8df; border-color: #d3d8df; }
 html[data-theme="dunkel"] .korb-leiste .knopf:hover { background: #fff; }
 
