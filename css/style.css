@@ -667,8 +667,8 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .buehne figure.logo-figur svg.bauteil { width: 82%; height: auto; max-height: 92%; }
 .js .logo-figur .schicht { animation: none; opacity: 0; transform: scaleY(.15); }
 .js .logo-figur .duese { animation: none; transform: translateY(0); }
-.js .logo-figur.aktiv .schicht { animation: waechst calc(var(--t) * 1.6) ease-out forwards; animation-delay: calc(var(--i) * var(--t) + .35s); }
-.js .logo-figur.aktiv .duese { animation: hoch calc(var(--t) * 30) steps(30) .35s forwards; }
+.js .logo-figur.aktiv .schicht { animation: waechst calc(var(--t) * 1.6) ease-out forwards paused; animation-delay: calc(var(--i) * var(--t) + .35s); }
+.js .logo-figur.aktiv .duese { animation: hoch calc(var(--t) * 30) steps(30) .35s forwards paused; }
 @media (prefers-reduced-motion: reduce) {
   .js .logo-figur .schicht, .js .logo-figur.aktiv .schicht { opacity: 1; transform: none; animation: none; }
   .js .logo-figur .duese, .js .logo-figur.aktiv .duese { animation: none; transform: translateY(-300px); }

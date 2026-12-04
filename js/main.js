@@ -58,3 +58,29 @@
   }, { threshold: 0.6 });
   zahlen.forEach(function (z) { z.textContent = '0'; io.observe(z); });
 })();
+
+// Leistungen-Bühne: Das Drucken des Zahnrads füllt sich mit dem Scrollen (nicht bei reduzierter Bewegung)
+(function () {
+  var fig = document.querySelector('.buehne figure.logo-figur');
+  var buehne = document.querySelector('.buehne');
+  if (!fig || !buehne || !window.matchMedia || !document.documentElement.classList.contains('js')) { return; }
+  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) { return; }
+  var GESAMT = 30 * 500 + 350 + 800; // ms
+  var rahmen = false;
+  function setze() {
+    rahmen = false;
+    var r = buehne.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var von = vh * 0.9, bis = 120;
+    var p = Math.min(1, Math.max(0, (von - r.top) / (von - bis)));
+    document.getAnimations().forEach(function (a) {
+      if (a.effect && a.effect.target && fig.contains(a.effect.target)) { a.pause(); a.currentTime = p * GESAMT; }
+    });
+  }
+  function anfrage() { if (!rahmen) { rahmen = true; requestAnimationFrame(setze); } }
+  window.addEventListener('scroll', anfrage, { passive: true });
+  window.addEventListener('resize', anfrage);
+  window.addEventListener('load', anfrage);
+  new MutationObserver(anfrage).observe(fig, { attributes: true, attributeFilter: ['class'] });
+  anfrage();
+})();
