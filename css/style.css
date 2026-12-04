@@ -1036,3 +1036,12 @@ html[data-theme="dunkel"] .a-weg:hover { color: #fff; }
 body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
 @media (max-width: 560px) { .wa-knopf span { display: none; } .wa-knopf { padding: .8rem; } }
 @media print { .wa-knopf { display: none; } }
+
+/* Dienstleistungen: Pfeile als Klick-Einladung, Zahnrad-Mittelpunkte mittig in der grauen Fläche */
+.js .akkordeon .eintrag .kopf-e .name::after { content: ""; display: block; width: .7rem; height: .7rem; margin: .55rem auto 0; border-right: 2px solid #aab8ff; border-bottom: 2px solid #aab8ff; transform: rotate(45deg); transition: transform .35s ease; }
+.js .akkordeon .eintrag.offen .kopf-e .name::after { transform: translateY(.3rem) rotate(-135deg); }
+.js .akkordeon .eintrag:not(.offen) .kopf-e .name::after { animation: pfeil-wippen 2.2s ease-in-out infinite; }
+.js .akkordeon .eintrag .kopf-e:hover .name::after { border-color: #fff; }
+@keyframes pfeil-wippen { 0%, 100% { translate: 0 0; } 50% { translate: 0 .3rem; } }
+@media (prefers-reduced-motion: reduce) { .js .akkordeon .eintrag:not(.offen) .kopf-e .name::after { animation: none; } }
+.js .akkordeon:not(:has(.eintrag.offen)) { padding-bottom: max(1.4rem, calc(.356 * clamp(150px, 19vw, 240px) - 1.8rem - 3px)); }
