@@ -546,3 +546,8 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .kontakt-karte .daten dt { font-size: .85rem; }
 .kontakt-karte .daten dd { margin: 0 0 .75rem; }
 .kontakt-karte .daten a { overflow-wrap: normal; }
+.flaechen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; }
+.flaechen figure { margin: 0; }
+.flaechen img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--linie); background: var(--bett); }
+.flaechen figcaption { margin-top: .4rem; font-size: .9rem; line-height: 1.35; }
+@media (max-width: 640px) { .flaechen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
