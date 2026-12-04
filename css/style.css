@@ -587,10 +587,10 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .faq-titel { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 2.5rem 0 1rem; }
 .faq-titel:first-child { margin-top: 0; }
 .seitenkopf.filament::before { background-image: url("../img/hero-filament.svg?v=2"); }
-.seitenkopf.druck::before { background-image: url("../img/hero-druck.svg?v=1"); }
+.seitenkopf.druck::before { background-image: url("../img/hero-druck.svg?v=2"); }
 
 /* Kopfgrafiken weiterer Seiten */
-.seitenkopf.scan::before { background-image: url("../img/hero-scan.svg?v=1"); }
+.seitenkopf.scan::before { background-image: url("../img/hero-scan.svg?v=2"); }
 .seitenkopf.faq::before { background-image: url("../img/hero-faq.svg?v=1"); }
 .seitenkopf.kontakt::before { background-image: url("../img/hero-kontakt.svg?v=1"); }
 
@@ -656,3 +656,4 @@ body:has(.konto-main) .konto-main { flex: 1; }
 }
 .buehne figure.logo-figur { display: grid; place-items: center; background: var(--bett); }
 .buehne figure.logo-figur img { width: 340px; max-width: 70%; height: auto; object-fit: contain; }
+.seitenkopf.cad::before { background-image: url("../img/hero-konstruktion.svg?v=1"); }
