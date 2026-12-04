@@ -598,7 +598,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=1"); }
 .dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
 .dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
-.dk-band { --deko: url("../img/deko-band.svg?v=1"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=3"); }
 .dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
 .dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
 .dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
@@ -619,7 +619,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .deko::before { display: block; }
   .deko-or::before { top: 1.5rem; right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 320px; height: 130px; background-position: right top; }
   .deko-ul::before { bottom: 2rem; left: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 380px; height: 250px; background-position: left bottom; }
-  .deko.band::before { top: 50%; transform: translateY(-50%); right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 300px; height: 270px; background-position: right center; opacity: .1; }
+  .deko.band::before { top: 50%; transform: translateY(-50%); right: calc((100% - min(100% - 3rem, var(--breite))) / 2); width: 520px; height: 260px; background-position: right center; opacity: .42; }
 }
 @media (min-width: 1560px) {
   .dz { overflow: visible; }
