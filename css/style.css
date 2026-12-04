@@ -963,11 +963,9 @@ html[data-theme="dunkel"] .deko.band::before { opacity: .55; filter: none; }
 .akkordeon.wechsel .eintrag.geht .rolle-innen { padding-bottom: 1.6rem !important; }
 .akkordeon.wechsel .eintrag.geht { pointer-events: none; }
 
-/* Druck-Animation im dunklen Design: eigene Farben statt Umkehrung */
-html[data-theme="dunkel"] .druck-anim svg rect[fill="#010080"] { fill: #4a5aa8; }
-html[data-theme="dunkel"] .druck-anim .duese [fill="#14171b"] { fill: #aab1bc; }
-html[data-theme="dunkel"] .druck-anim .duese [stroke="#14171b"] { stroke: #aab1bc; }
-html[data-theme="dunkel"] .druck-anim g[clip-path="url(#zahnrad)"] { filter: brightness(1.55) saturate(.85); }
+/* Druck-Animation im dunklen Design: Original-Farben auf grauer Fläche */
+html[data-theme="dunkel"] .druck-anim { background: #c9ced6; border-radius: 6px; padding: 1rem 1.2rem 0; }
+html[data-theme="dunkel"] .druck-anim svg { filter: none; }
 
 /* Filament-Karten: Warenkorb-Knopf immer auf gleicher Höhe, nur Symbol */
 .artikel { grid-template-rows: auto 1fr auto auto; align-content: stretch; }
