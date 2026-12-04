@@ -585,3 +585,4 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .faq-titel { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 2.5rem 0 1rem; }
 .faq-titel:first-child { margin-top: 0; }
 .seitenkopf.filament::before { background-image: url("../img/hero-filament.svg?v=2"); }
+.seitenkopf.druck::before { background-image: url("../img/hero-druck.svg?v=1"); }
