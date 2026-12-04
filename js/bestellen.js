@@ -164,6 +164,13 @@
     sortierung.addEventListener('change', sortiere);
 
     hinweis.hidden = true;
+    try {
+      var alt = JSON.parse(sessionStorage.getItem('warenkorb-filament') || '{}');
+      karten.forEach(function (k) {
+        var n = parseInt(alt[k._p.nr], 10) || 0;
+        if (n > 0 && k._sel.options.length > n) { k._sel.value = String(n); }
+      });
+    } catch (e) {}
     sortiere(); filtere(); rechne();
   }
 
@@ -190,20 +197,33 @@
     info.appendChild(el('p', 'preis', verfuegbar ? euro(p.preis) + ' je Rolle (' + [p.gewicht, p.durchmesser].filter(Boolean).join(', ') + ')' : 'Derzeit nicht vorrätig'));
     if (verfuegbar && p.bestand <= 3) { info.appendChild(el('p', 'ral', 'Nur noch ' + p.bestand + ' auf Lager')); }
 
-    var label = el('label', 'menge');
-    label.appendChild(el('span', '', 'Menge'));
+    // Menge bleibt als verstecktes Feld erhalten (wird mit dem Formular gesendet), bedient wird über den Warenkorb
     var sel = document.createElement('select');
     sel.setAttribute('name', 'menge[' + p.nr + ']');
     sel.setAttribute('form', 'bestellform');
+    sel.hidden = true; sel.setAttribute('aria-hidden', 'true'); sel.tabIndex = -1;
     var max = verfuegbar ? Math.min(p.bestand, MAX_JE_ARTIKEL) : 0;
     for (var i = 0; i <= max; i++) { var o = document.createElement('option'); o.value = i; o.textContent = i; sel.appendChild(o); }
     sel.disabled = !verfuegbar;
-    sel.addEventListener('change', rechne);
+    function setze(n) { n = Math.max(0, Math.min(max, n)); sel.value = String(n); rechne(); }
+
+    var label = el('div', 'menge warenkorb-knoepfe');
+    var hinein = el('button', 'knopf klein in-korb', 'In den Warenkorb'); hinein.type = 'button';
+    hinein.setAttribute('aria-label', titel(p) + ' in den Warenkorb legen');
+    hinein.addEventListener('click', function () { setze((parseInt(sel.value, 10) || 0) + 1); });
+    var zaehler = el('div', 'zaehler'); zaehler.hidden = true;
+    var minus = el('button', 'z-knopf', '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Eine Rolle weniger');
+    var anzahl = el('span', 'z-anzahl', '0'); anzahl.setAttribute('aria-live', 'polite');
+    var plus = el('button', 'z-knopf', '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Eine Rolle mehr');
+    minus.addEventListener('click', function () { setze((parseInt(sel.value, 10) || 0) - 1); });
+    plus.addEventListener('click', function () { setze((parseInt(sel.value, 10) || 0) + 1); });
+    zaehler.appendChild(minus); zaehler.appendChild(anzahl); zaehler.appendChild(plus);
     label.appendChild(sel);
+    if (verfuegbar) { label.appendChild(hinein); label.appendChild(zaehler); }
 
     var zw = el('p', 'zwischen'); zw.setAttribute('aria-live', 'polite');
     li.appendChild(bild); li.appendChild(info); li.appendChild(label); li.appendChild(zw);
-    li._p = p; li._sel = sel; li._zw = zw;
+    li._p = p; li._sel = sel; li._zw = zw; li._hinein = hinein; li._zaehler = zaehler; li._anzahl = anzahl; li._plus = plus;
     karten.push(li);
     return li;
   }
@@ -244,6 +264,11 @@
       kopie.forEach(function (k) { g.ul.appendChild(k); });
     });
   }
+  var korbLeiste = el('div', 'korb-leiste'); korbLeiste.hidden = true;
+  var korbText = el('span', 'korb-text', '');
+  var korbLink = el('a', 'knopf klein', 'Zur Bestellung'); korbLink.href = '#bestellung';
+  korbLeiste.appendChild(korbText); korbLeiste.appendChild(korbLink);
+  document.body.appendChild(korbLeiste);
   function rechne() {
     var rollen = 0, summe = 0, gewaehlt = [];
     karten.forEach(function (k) {
@@ -251,17 +276,29 @@
       rollen += m; summe += m * k._p.preis;
       k.classList.toggle('gewaehlt', m > 0);
       k._zw.textContent = m > 0 ? 'Zwischensumme: ' + euro(m * k._p.preis) : '';
+      if (k._zaehler) {
+        k._hinein.hidden = m > 0; k._zaehler.hidden = m === 0; k._anzahl.textContent = String(m);
+        k._plus.disabled = m >= k._sel.options.length - 1;
+      }
       if (m > 0) { gewaehlt.push({ k: k, m: m }); }
     });
     document.getElementById('s-rollen').textContent = rollen + (rollen === 1 ? ' Rolle' : ' Rollen');
     document.getElementById('s-summe').textContent = euro(summe);
     leiste.hidden = rollen === 0;
+    if (korbLeiste) {
+      korbLeiste.hidden = rollen === 0;
+      korbText.textContent = 'Warenkorb: ' + rollen + (rollen === 1 ? ' Rolle' : ' Rollen') + ' · ' + euro(summe);
+    }
+    try {
+      var stand = {}; gewaehlt.forEach(function (g) { stand[g.k._p.nr] = g.m; });
+      sessionStorage.setItem('warenkorb-filament', JSON.stringify(stand));
+    } catch (e) {}
     document.getElementById('absenden').disabled = rollen === 0;
 
     // Übersicht der Auswahl direkt über dem Formular
     auswahlBox.textContent = '';
     if (!gewaehlt.length) {
-      auswahlBox.appendChild(el('p', 'klein-text', 'Noch nichts ausgewählt. Wählen Sie oben bei den Artikeln die Menge.'));
+      auswahlBox.appendChild(el('p', 'klein-text', 'Der Warenkorb ist leer. Legen Sie oben Filamente in den Warenkorb.'));
       return;
     }
     var ul = el('ul', 'auswahl-liste');

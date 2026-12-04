@@ -739,3 +739,17 @@ body:has(.konto-main) .konto-main { flex: 1; }
 /* Druck-Animation neben "So läuft Ihr Auftrag ab" */
 .druck-anim { margin: 2.5rem 0 0; max-width: 28rem; }
 .druck-anim svg.bauteil { display: block; width: 100%; height: auto; max-height: none; }
+
+/* Warenkorb Filament */
+.warenkorb-knoepfe { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+.artikel .in-korb { white-space: nowrap; }
+.zaehler { display: inline-flex; align-items: center; border: 1px solid var(--tinte); background: #fff; }
+.z-knopf { all: unset; box-sizing: border-box; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; cursor: pointer; font: 700 1.25rem/1 var(--kopf); color: var(--tinte); }
+.z-knopf:hover:not(:disabled) { background: var(--bett); }
+.z-knopf:disabled { opacity: .35; cursor: default; }
+.z-knopf:focus-visible { outline: 3px solid var(--akzent); outline-offset: -3px; }
+.z-anzahl { min-width: 2rem; text-align: center; font-weight: 650; }
+.korb-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: center; align-items: center; gap: 1.2rem; padding: .7rem 1rem; background: var(--graphit); color: #fff; box-shadow: 0 -4px 18px rgba(0,0,0,.2); }
+.korb-leiste[hidden] { display: none; }
+.korb-text { font-weight: 650; }
+.korb-leiste .knopf { background: #fff; border-color: #fff; color: var(--graphit); }
