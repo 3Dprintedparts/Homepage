@@ -138,7 +138,7 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 
 /* Referenzen */
 .refs { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--tinte); }
-.refs li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--linie); break-inside: avoid; }
+.refs li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 1.25rem 3.5rem; padding: .85rem 0; border-bottom: 1px solid var(--linie); break-inside: avoid; }
 .refs strong { font-family: var(--kopf); font-size: 1.15rem; }
 .refs span { color: var(--stahl); }
 
