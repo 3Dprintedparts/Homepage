@@ -551,13 +551,31 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .fl-karte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fl-name { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: #fff; border-top: 1px solid var(--linie); padding: .45rem .75rem; font-size: .9rem; font-weight: 600; }
 .fl-name i { float: right; font-style: normal; font-weight: 400; color: var(--stahl); }
-.fl-text { position: absolute; inset: 0; z-index: 3; background: #fff; padding: .8rem; font-size: .85rem; line-height: 1.45; transform: translateY(101%); transition: transform .25s ease; }
-.fl-text b { display: block; margin-bottom: .3rem; font-size: .95rem; }
-.fl-karte:hover .fl-text, .fl-karte:focus-visible .fl-text, .fl-karte.an .fl-text { transform: translateY(0); }
+.fl-text { display: none; }
+@media (hover: hover) {
+  .fl-text { display: block; position: absolute; inset: 0; z-index: 3; background: #fff; padding: .8rem; font-size: .85rem; line-height: 1.45; transform: translateY(101%); transition: transform .25s ease; pointer-events: none; }
+  .fl-text b { display: block; margin-bottom: .3rem; font-size: .95rem; }
+  .fl-karte:hover .fl-text, .fl-karte:focus-visible .fl-text { transform: translateY(0); }
+}
 .fl-wechsel img { opacity: 0; animation: fl-blende 9s infinite; }
 .fl-wechsel img:nth-child(2) { animation-delay: 3s; }
 .fl-wechsel img:nth-child(3) { animation-delay: 6s; }
 @keyframes fl-blende { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fl-wechsel img { animation: none; } .fl-wechsel img:first-child { opacity: 1; } .fl-text { transition: none; } }
-.fl-hinweis { display: none; margin: .75rem 0 0; }
-@media (max-width: 520px) { .fl-karten { gap: .5rem; } .fl-text { display: none; } .fl-karte.an { border-color: var(--ultra); box-shadow: 0 0 0 2px var(--ultra); } .fl-name { padding: .35rem .5rem; font-size: .8rem; } .fl-hinweis { display: block; min-height: 4.5em; } }
+@media (max-width: 520px) { .fl-karten { gap: .5rem; } .fl-name { padding: .35rem .5rem; font-size: .8rem; } }
+.fl-box { border: 0; border-radius: 12px; padding: 0; width: min(94vw, 40rem); max-height: 94vh; background: #fff; color: var(--tinte); overflow: auto; }
+.fl-box::backdrop { background: rgba(10, 12, 30, .72); }
+.fl-buehne { position: relative; background: var(--bett); }
+.fl-buehne img { display: block; width: 100%; max-height: 66vh; object-fit: contain; }
+.fl-zu, .fl-vor, .fl-zur { position: absolute; width: 2.6rem; height: 2.6rem; border: 1px solid var(--linie); border-radius: 50%; background: rgba(255,255,255,.92); color: var(--tinte); font-size: 1.3rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.fl-zu { top: .6rem; right: .6rem; }
+.fl-vor, .fl-zur { top: 50%; transform: translateY(-50%); }
+.fl-vor { right: .6rem; }
+.fl-zur { left: .6rem; }
+.fl-zu:hover, .fl-vor:hover, .fl-zur:hover { border-color: var(--ultra); }
+.fl-unter { padding: .9rem 1.1rem 1.1rem; }
+.fl-unter h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.fl-unter p { margin: 0; }
+.fl-chips { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .75rem; }
+.fl-chips button { font: inherit; font-size: .9rem; font-weight: 600; color: var(--tinte); background: #fff; border: 1px solid var(--linie); border-radius: 8px; padding: .35rem .8rem; cursor: pointer; }
+.fl-chips button[aria-pressed="true"] { background: #e8e8f6; border-color: var(--ultra); color: var(--ultra); }
