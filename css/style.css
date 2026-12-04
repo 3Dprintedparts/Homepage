@@ -704,7 +704,6 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .js .akkordeon [data-k="scan"] > h3 { grid-column: 1; }
 .js .akkordeon [data-k="konstruktion"] > h3 { grid-column: 2; }
 .js .akkordeon [data-k="druck"] > h3 { grid-column: 3; }
-.js .akkordeon [data-k="scan"] > h3::after, .akkordeon [data-k="konstruktion"] > h3::after { content: "→"; position: absolute; right: -.55rem; top: 5.6rem; color: rgba(255,255,255,.45); font-size: 1.5rem; line-height: 1; z-index: 1; pointer-events: none; }
 .js .akkordeon .eintrag > h3 > .kopf-e { display: block; flex: none; height: auto; text-align: center; padding: 1rem .3rem .9rem; padding-top: calc(clamp(110px, 14vw, 170px) + 1.6rem); background-repeat: no-repeat; background-position: center .9rem; background-size: auto clamp(110px, 14vw, 170px); border-bottom: 3px solid transparent; }
 .js .akkordeon .eintrag .kopf-e:hover { transform: none; }
 .js .akkordeon .eintrag .kopf-e .name { display: block; font-size: clamp(.95rem, 1.35vw, 1.25rem); }
