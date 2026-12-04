@@ -1,46 +1,18 @@
 (function () {
-  var w = document.querySelector('.fl-wahl');
-  if (!w) return;
-  var panels = [].slice.call(w.querySelectorAll('.fl-panel'));
-  var tabs = document.createElement('div');
-  tabs.className = 'fl-tabs';
-  tabs.setAttribute('role', 'group');
-  tabs.setAttribute('aria-label', 'Fläche wählen');
-  var btns = panels.map(function (p, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = p.getAttribute('data-name');
-    b.setAttribute('aria-controls', p.id);
-    b.addEventListener('click', function () { zeige(i); });
-    tabs.appendChild(b);
-    return b;
-  });
-  w.insertBefore(tabs, w.firstChild);
-
-  var bild = w.querySelector('.fl-bild.mehrere');
-  var figs = bild ? [].slice.call(bild.querySelectorAll('figure')) : [];
-  if (bild) {
-    bild.classList.add('js-an');
-    var chips = document.createElement('div');
-    chips.className = 'fl-chips';
-    var cb = figs.map(function (f, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = f.querySelector('figcaption').textContent;
-      b.addEventListener('click', function () { variante(i); });
-      chips.appendChild(b);
-      return b;
+  var k = [].slice.call(document.querySelectorAll('.fl-karte'));
+  var hinweis = document.querySelector('.fl-hinweis');
+  var schmal = window.matchMedia('(max-width: 520px)');
+  function text(c) { var t = c.querySelector('.fl-text'), h = t && t.querySelector('b'); return t ? t.textContent.slice(h ? h.textContent.length : 0) : ''; }
+  function zeige(c) {
+    var an = c.classList.contains('an');
+    k.forEach(function (x) { x.classList.remove('an'); });
+    if (!an) c.classList.add('an');
+    if (hinweis) hinweis.textContent = (!an && schmal.matches) ? text(c) : '';
+  }
+  k.forEach(function (c) {
+    c.addEventListener('click', function () { zeige(c); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeige(c); }
     });
-    bild.parentNode.querySelector('.fl-text').appendChild(chips);
-  }
-  function variante(n) {
-    figs.forEach(function (f, i) { f.hidden = i !== n; });
-    cb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
-  }
-  function zeige(n) {
-    panels.forEach(function (p, i) { p.hidden = i !== n; });
-    btns.forEach(function (b, i) { b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
-  }
-  if (bild) variante(0);
-  zeige(0);
+  });
 })();

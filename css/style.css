@@ -546,24 +546,18 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .kontakt-karte .daten dt { font-size: .85rem; }
 .kontakt-karte .daten dd { margin: 0 0 .75rem; }
 .kontakt-karte .daten a { overflow-wrap: normal; }
-.fl-wahl { margin-top: 1.25rem; max-width: 40rem; }
-.fl-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
-.fl-tabs button, .fl-chips button { font: inherit; font-size: .95rem; font-weight: 600; color: var(--tinte); background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: .5rem 1rem; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
-.fl-tabs button:hover, .fl-chips button:hover { border-color: var(--ultra); }
-.fl-tabs button[aria-selected="true"] { background: var(--ultra); border-color: var(--ultra); color: #fff; }
-.fl-panel { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: .9rem; margin-bottom: .75rem; }
-.fl-bild { margin: 0; border-radius: 8px; overflow: hidden; background: var(--bett); }
-.fl-bild figure { margin: 0; }
-.fl-bild img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-.fl-bild figcaption { display: none; }
-.fl-text p { margin: 0 0 .6rem; }
-.fl-text p:last-child { margin-bottom: 0; }
-.fl-chips { display: flex; gap: .4rem; flex-wrap: wrap; }
-.fl-chips button { font-size: .85rem; padding: .3rem .7rem; border-radius: 8px; }
-.fl-chips button[aria-pressed="true"] { background: #e8e8f6; border-color: var(--ultra); color: var(--ultra); }
-.js .fl-panel[hidden], .js .fl-bild figure[hidden] { display: none; }
-.fl-bild:not(.mehrere) figcaption { display: none; }
-.fl-bild.mehrere:not(.js-an) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.fl-bild.mehrere:not(.js-an) figcaption { display: block; font-size: .7rem; padding: .2rem .3rem; background: #fff; }
-@media (max-width: 640px) { .fl-panel { grid-template-columns: 7.5rem minmax(0, 1fr); gap: .9rem; padding: .7rem; align-items: start; } }
-@media (max-width: 420px) { .fl-tabs { gap: .35rem; } .fl-tabs button { padding: .45rem .7rem; font-size: .9rem; } }
+.fl-karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; max-width: 40rem; }
+.fl-karte { position: relative; margin: 0; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; cursor: pointer; box-shadow: 0 12px 24px -18px rgba(1,0,128,.45); }
+.fl-karte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fl-name { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: #fff; border-top: 1px solid var(--linie); padding: .45rem .75rem; font-size: .9rem; font-weight: 600; }
+.fl-name i { float: right; font-style: normal; font-weight: 400; color: var(--stahl); }
+.fl-text { position: absolute; inset: 0; z-index: 3; background: #fff; padding: .8rem; font-size: .85rem; line-height: 1.45; transform: translateY(101%); transition: transform .25s ease; }
+.fl-text b { display: block; margin-bottom: .3rem; font-size: .95rem; }
+.fl-karte:hover .fl-text, .fl-karte:focus-visible .fl-text, .fl-karte.an .fl-text { transform: translateY(0); }
+.fl-wechsel img { opacity: 0; animation: fl-blende 9s infinite; }
+.fl-wechsel img:nth-child(2) { animation-delay: 3s; }
+.fl-wechsel img:nth-child(3) { animation-delay: 6s; }
+@keyframes fl-blende { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fl-wechsel img { animation: none; } .fl-wechsel img:first-child { opacity: 1; } .fl-text { transition: none; } }
+.fl-hinweis { display: none; margin: .75rem 0 0; }
+@media (max-width: 520px) { .fl-karten { gap: .5rem; } .fl-text { display: none; } .fl-karte.an { border-color: var(--ultra); box-shadow: 0 0 0 2px var(--ultra); } .fl-name { padding: .35rem .5rem; font-size: .8rem; } .fl-hinweis { display: block; min-height: 4.5em; } }
