@@ -16,7 +16,7 @@ Kontakt: kontakt@3dprintedparts.de · Tel. +49 7143 959011 · Bergstraße 5, 743
 
 ## Wissen und Kontakt
 
-- [FAQ](https://www.3dprintedparts.de/faq/): Werkstoffe, Bauraum, Toleranzen, Dateiformate, Lieferzeit, Mehrfarbdruck, Festigkeit, Abholung
+- [FAQ](https://www.3dprintedparts.de/faq/): Anfrage und Ablauf, Kosten, 3D-Druck (Werkstoffe, Bauraum, Toleranzen, Mehrfarbdruck), 3D-Scan, Reverse Engineering, CAD-Konstruktion, Abholung
 - [Kontakt und Angebot anfragen](https://www.3dprintedparts.de/kontakt/)
 - [Startseite mit Werkstoff-Übersicht und Referenzen](https://www.3dprintedparts.de/)
 
