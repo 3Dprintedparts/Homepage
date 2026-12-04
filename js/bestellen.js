@@ -208,7 +208,9 @@
     function setze(n) { n = Math.max(0, Math.min(max, n)); sel.value = String(n); rechne(); }
 
     var label = el('div', 'menge warenkorb-knoepfe');
-    var hinein = el('button', 'knopf klein in-korb', 'In den Warenkorb'); hinein.type = 'button';
+    var hinein = el('button', 'knopf klein in-korb'); hinein.type = 'button';
+    hinein.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L21 7H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>';
+    hinein.title = 'In den Warenkorb';
     hinein.setAttribute('aria-label', titel(p) + ' in den Warenkorb legen');
     hinein.addEventListener('click', function () { setze((parseInt(sel.value, 10) || 0) + 1); });
     var zaehler = el('div', 'zaehler'); zaehler.hidden = true;

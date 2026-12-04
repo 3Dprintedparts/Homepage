@@ -968,3 +968,7 @@ html[data-theme="dunkel"] .druck-anim svg rect[fill="#010080"] { fill: #4a5aa8; 
 html[data-theme="dunkel"] .druck-anim .duese [fill="#14171b"] { fill: #aab1bc; }
 html[data-theme="dunkel"] .druck-anim .duese [stroke="#14171b"] { stroke: #aab1bc; }
 html[data-theme="dunkel"] .druck-anim g[clip-path="url(#zahnrad)"] { filter: brightness(1.55) saturate(.85); }
+
+/* Filament-Karten: Warenkorb-Knopf immer auf gleicher Höhe, nur Symbol */
+.artikel { grid-template-rows: auto 1fr auto auto; align-content: stretch; }
+.artikel .in-korb { padding: .5rem .9rem; display: inline-flex; align-items: center; justify-content: center; }
