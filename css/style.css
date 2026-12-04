@@ -659,3 +659,6 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .seitenkopf.cad::before { background-image: url("../img/hero-konstruktion.svg?v=2"); }
 .dk-band-cad { --deko: url("../img/deko-band-cad.svg?v=2"); }
 @media (min-width: 1280px) { .deko.band.dk-band-cad::before { width: 320px; height: 348px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
+.dk-band-scan { --deko: url("../img/deko-band-scan.svg?v=1"); }
+.dk-band-druck { --deko: url("../img/deko-band-druck.svg?v=1"); }
+@media (min-width: 1280px) { .deko.band.dk-band-scan::before, .deko.band.dk-band-druck::before { width: 300px; height: 352px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
