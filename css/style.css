@@ -988,3 +988,17 @@ html[data-theme="dunkel"] .cookie-knoepfe .hell-rand:hover { background: #2c3139
 .artikel .spule.foto img { aspect-ratio: auto; background: transparent; }
 html[data-theme="dunkel"] .gruppe .artikel { padding: .8rem; }
 html[data-theme="dunkel"] .gruppen-kopf::before { color: #a9b8ff; }
+
+/* Formular: ruhigere Dateiauswahl, Häkchen, Hinweistext */
+.formular input[type=file] { padding: .55rem; border: 2px dashed #8b9097; border-radius: 10px; background: transparent; cursor: pointer; color: var(--stahl); font-size: .95rem; }
+.formular input[type=file]:hover { border-color: #010080; }
+.formular input[type=file]::file-selector-button { font: inherit; font-weight: 650; background: #010080; color: #fff; border: 0; border-radius: 8px; padding: .5rem 1rem; margin-right: .9rem; cursor: pointer; }
+.formular input[type=file]::file-selector-button:hover { background: #00004d; }
+.formular .haken input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: #010080; }
+.formular .knopf { border-radius: 10px; }
+.formular .hinweis, .kontakt-seite .formular .hinweis { text-align: center; max-width: none; margin: 1rem auto 0; text-wrap: balance; }
+html[data-theme="dunkel"] .formular input[type=file] { border-color: #5b6471; }
+html[data-theme="dunkel"] .formular input[type=file]:hover { border-color: #a9b8ff; }
+html[data-theme="dunkel"] .formular input[type=file]::file-selector-button { background: #4a5aa8; }
+html[data-theme="dunkel"] .formular input[type=file]::file-selector-button:hover { background: #5a6bbd; }
+html[data-theme="dunkel"] .formular .haken input { accent-color: #8d9ef0; }
