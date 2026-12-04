@@ -1,0 +1,39 @@
+# Überträgt die Website per SFTP zu STRATO.
+# Start: GitHub, Reiter "Actions", "Auf STRATO hochladen", "Run workflow".
+# Löscht auf dem Server nichts. Dateien, die nur auf dem Server liegen
+# (konfig/db.php, konfig/konto.php, konfig/kundendateien/...), bleiben unberührt.
+name: Auf STRATO hochladen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Per SFTP hochladen
+        env:
+          SFTP_HOST: ${{ secrets.STRATO_HOST }}
+          SFTP_USER: ${{ secrets.STRATO_USER }}
+          SFTP_PASS: ${{ secrets.STRATO_PASSWORT }}
+          SFTP_ZIEL: ${{ secrets.STRATO_ZIELORDNER }}
+        run: |
+          set -e
+          ZIEL="${SFTP_ZIEL:-/}"
+          lftp -u "$SFTP_USER","$SFTP_PASS" "sftp://$SFTP_HOST" <<LFTP
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:timeout 30
+          mirror -R --verbose --parallel=3 \
+            --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .gitignore \
+            --exclude-glob LIES-MICH.md --exclude-glob VORSCHAU-NUR-LOKAL.txt \
+            --exclude-glob konfig/db.php --exclude-glob konfig/konto.php \
+            --exclude-glob konfig/kundendateien/ --exclude-glob konto/diagnose.php \
+            ./ "$ZIEL"
+          bye
+          LFTP
