@@ -673,3 +673,13 @@ body:has(.konto-main) .konto-main { flex: 1; }
   .js .logo-figur .schicht, .js .logo-figur.aktiv .schicht { opacity: 1; transform: none; animation: none; }
   .js .logo-figur .duese, .js .logo-figur.aktiv .duese { animation: none; transform: translateY(-300px); }
 }
+
+/* Leistungen: Zeilen so hoch wie die Bühne, Bühne bleibt stehen */
+@media (min-width: 1000px) {
+  .js .leistungen-wrap { align-items: stretch; }
+  .js .buehne { align-self: start; }
+  .js .akkordeon { display: flex; flex-direction: column; }
+  .js .akkordeon .eintrag { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .js .akkordeon .eintrag > h3 { flex: 1 1 auto; display: flex; }
+  .js .akkordeon .eintrag > h3 > .kopf-e { flex: 1 1 auto; height: auto; }
+}
