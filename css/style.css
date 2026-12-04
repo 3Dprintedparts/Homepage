@@ -955,3 +955,9 @@ html[data-theme="dunkel"] .serien button[aria-pressed=true], html[data-theme="du
 html[data-theme="dunkel"] .nav a.knopf:hover, html[data-theme="dunkel"] .knopf:hover { color: #14171b; }
 html[data-theme="dunkel"] .summenleiste, html[data-theme="dunkel"] .summenleiste strong, html[data-theme="dunkel"] .summenleiste p { color: #d3d8df; }
 html[data-theme="dunkel"] .deko.band::before { opacity: .55; filter: none; }
+
+/* Wechsel zwischen offenen Dienstleistungen: sofort tauschen, Inhalt blendet ein */
+.akkordeon.wechsel .rolle, .akkordeon.wechsel .rolle-innen { transition: none !important; }
+@keyframes inhalt-ein { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
+.akkordeon.wechsel .eintrag.offen .rolle-innen { animation: inhalt-ein .35s ease both; }
+@media (prefers-reduced-motion: reduce) { .akkordeon.wechsel .eintrag.offen .rolle-innen { animation: none; } }

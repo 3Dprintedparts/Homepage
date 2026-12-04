@@ -17,6 +17,10 @@
     var k = e.querySelector('.kopf-e');
     k.addEventListener('click', function () {
       var war = e.classList.contains('offen');
+      // Wechsel von einer offenen Dienstleistung zur anderen: Inhalt direkt tauschen, ohne erst zu- und wieder aufzuklappen
+      var wechsel = !war && Array.prototype.some.call(eintraege, function (x) { return x.classList.contains('offen'); });
+      var liste = e.parentNode;
+      if (wechsel) { liste.classList.add('wechsel'); window.setTimeout(function () { liste.classList.remove('wechsel'); }, 60); }
       eintraege.forEach(function (x) {
         x.classList.remove('offen');
         x.querySelector('.kopf-e').setAttribute('aria-expanded', 'false');
