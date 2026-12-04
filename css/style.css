@@ -1006,3 +1006,15 @@ html[data-theme="dunkel"] .formular .haken input { accent-color: #8d9ef0; }
 /* Blaue Linie oben statt links (wie beim Anfrage-Formular) */
 .kontakt-karte, .datei { border-left: 1px solid var(--linie); border-top: 4px solid var(--ultra); border-radius: 0 0 10px 10px; }
 html[data-theme="dunkel"] .kontakt-karte, html[data-theme="dunkel"] .datei { border-left-color: #3d444e; }
+
+/* Liste der gewählten Dateien */
+.datei-auswahl { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.datei-auswahl:empty { display: none; }
+.datei-auswahl li { display: flex; align-items: center; gap: .8rem; padding: .45rem .5rem .45rem .8rem; border: 1px solid var(--linie); border-radius: 8px; font-size: .95rem; }
+.datei-auswahl .d-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.datei-auswahl .d-gr { flex: none; color: var(--stahl); font-size: .9rem; }
+.datei-auswahl .d-gr.zu-gross { color: #b3261e; font-weight: 700; }
+.datei-auswahl .d-weg { flex: none; width: 1.9rem; height: 1.9rem; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.datei-auswahl .d-weg:hover { background: var(--bett); }
+.datei-meldung { color: #b3261e; margin: .4rem 0 0; }
+html[data-theme="dunkel"] .datei-meldung, html[data-theme="dunkel"] .datei-auswahl .d-gr.zu-gross { color: #ff9b94; }
