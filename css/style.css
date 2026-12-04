@@ -718,3 +718,20 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .js .akkordeon .eintrag.offen .rolle { margin-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.16); padding-top: 1.2rem; }
 
 .js .akkordeon .eintrag > h3 > .kopf-e { height: auto; }
+
+/* Leistungen: volle Breite, Bild im aufgeklappten Bereich, Animation wenn nichts offen ist */
+.js .leistungen-wrap { display: block; }
+.js .akkordeon { align-content: start; padding: 1.8rem 2rem 1.6rem; column-gap: 1rem; }
+.js .akkordeon .rolle { align-self: start; }
+.js .akkordeon .mobil-bild { display: block; margin: 0; grid-column: 2; grid-row: 1 / span 8; align-self: start; }
+.js .akkordeon .rolle-innen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.js .akkordeon .rolle-innen > *:not(.mobil-bild) { grid-column: 1; }
+.js .akkordeon .rolle-innen ul { width: 100%; }
+.js .akkordeon .buehne { grid-row: 2; grid-column: 1 / -1; position: relative; top: auto; width: 100%; aspect-ratio: 16 / 6; max-height: 21rem; margin-top: 1.2rem; display: block; }
+.js .akkordeon:has(.eintrag.offen) .buehne { display: none; }
+@media (max-width: 900px) {
+  .js .akkordeon .rolle-innen { grid-template-columns: 1fr; }
+  .js .akkordeon .mobil-bild { grid-column: 1; grid-row: auto; order: 5; margin: 1rem 0; }
+  .js .akkordeon .buehne { aspect-ratio: 4 / 3; }
+  .js .akkordeon { padding: 1.2rem 1rem; }
+}
