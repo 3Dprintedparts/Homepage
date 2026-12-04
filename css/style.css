@@ -598,7 +598,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=3"); }
 .dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
 .dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
-.dk-band { --deko: url("../img/deko-band.svg?v=5"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=7"); }
 .dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
 .dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
 .dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
