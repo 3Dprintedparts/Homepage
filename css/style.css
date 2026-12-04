@@ -635,12 +635,12 @@ body:has(.konto-main) .konto-main { flex: 1; }
 /* Ablauf: Texte erst beim Überfahren (nur mit Maus); auf Touch-Geräten immer sichtbar.
    Die Liste hat eine feste Mindesthöhe, in der ein aufgeklappter Text Platz hat: der Abschnitt wird nie höher. */
 @media (hover: hover) {
-  .schritte { min-height: 19.5rem; }
+  .schritte { min-height: 26rem; }
   .schritte li { padding-bottom: .55rem; outline-offset: 4px; }
   .schritte li:last-child { padding-bottom: 0; }
   .schritte p { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-.4rem); transition: max-height .35s ease, opacity .3s ease, transform .3s ease; }
   .schritte li:hover p, .schritte li:focus-within p, .schritte li:focus p { max-height: 8rem; opacity: 1; transform: none; }
   .schritte li:hover h3, .schritte li:focus h3 { color: var(--akzent); }
 }
-@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 23rem; } }
+@media (hover: hover) and (max-width: 1000px) { .schritte { min-height: 30rem; } }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .schritte p { transition: none; } }
