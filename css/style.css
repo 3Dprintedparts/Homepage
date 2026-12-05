@@ -600,7 +600,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=3"); }
 .dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
 .dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
-.dk-band { --deko: url("../img/deko-band.svg?v=9"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=10"); }
 .dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
 .dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
 .dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
@@ -660,7 +660,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-band-cad { --deko: url("../img/deko-band-cad.svg?v=2"); }
 @media (min-width: 1280px) { .deko.band.dk-band-cad::before { width: 320px; height: 348px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
 .dk-band-scan { --deko: url("../img/deko-band-scan.svg?v=1"); }
-.dk-band-druck { --deko: url("../img/deko-band-druck.svg?v=1"); }
+.dk-band-druck { --deko: url("../img/deko-band-druck.svg?v=2"); }
 @media (min-width: 1280px) { .deko.band.dk-band-scan::before, .deko.band.dk-band-druck::before { width: 300px; height: 352px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
 
 /* Druck-Animation auf der Bühne der Leistungen: startet neu, sobald sie sichtbar wird */
