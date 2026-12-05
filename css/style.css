@@ -985,7 +985,7 @@ html[data-theme="dunkel"] .abschnitt.bett { background: #23272d; }
 html[data-theme="dunkel"] .cookie-knoepfe .hell-rand:hover { background: #2c3139; color: #cfd8ff; border-color: #a9b8ff; }
 
 /* Filament-Karten: Fotos ohne graue Ränder, gleiche Abstände in beiden Designs */
-.artikel .spule.foto img { aspect-ratio: auto; background: transparent; }
+.artikel .spule.foto img { aspect-ratio: 1; height: auto; object-fit: contain; background: #fff; }
 html[data-theme="dunkel"] .gruppe .artikel { padding: .8rem; }
 html[data-theme="dunkel"] .gruppen-kopf::before { color: #a9b8ff; }
 
