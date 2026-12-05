@@ -1066,3 +1066,8 @@ body:has(.korb-leiste:not([hidden])) .wa-knopf { bottom: 5rem; }
   .js .akkordeon .eintrag > h3 > .kopf-e:hover { transform: scale(1.035); box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); position: relative; z-index: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .js .akkordeon .eintrag > h3 > .kopf-e:hover { transform: none; } }
+
+/* Kacheln: immer gleich hoch, die gewählte zoomt heran */
+.js .akkordeon .eintrag > h3 > .kopf-e { height: 100%; box-sizing: border-box; }
+.js .akkordeon .eintrag.offen > h3 > .kopf-e, .js .akkordeon .eintrag.offen > h3 > .kopf-e:hover { transform: scale(1.04); position: relative; z-index: 2; box-shadow: 0 14px 30px -14px rgba(0,0,0,.7); }
+@media (prefers-reduced-motion: reduce) { .js .akkordeon .eintrag.offen > h3 > .kopf-e { transform: none; } }
