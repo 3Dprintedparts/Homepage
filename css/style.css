@@ -1297,3 +1297,8 @@ html[data-theme="dunkel"] .refs strong { color: #14171b; }
 html[data-theme="dunkel"] .refs span { color: #565c64; }
 html[data-theme="dunkel"] .refs { padding-inline: 1.1rem; }
 @media (min-width: 641px) { html[data-theme="dunkel"] .refs li { gap: 1.25rem 1.6rem; } }
+/* Referenzliste im dunklen Design: gedämpfter Grund, weiße Logo-Flächen verschmelzen per Multiplikation */
+html[data-theme="dunkel"] .refs { background: #b9bfc9; }
+html[data-theme="dunkel"] .refs li { border-bottom-color: #a3aab5; }
+html[data-theme="dunkel"] .refs .ref-logo { mix-blend-mode: multiply; }
+html[data-theme="dunkel"] .refs span { color: #3d444e; }
