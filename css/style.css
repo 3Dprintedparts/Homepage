@@ -1277,4 +1277,4 @@ html[data-theme="dunkel"] .karte-de .kg { fill: rgba(255,255,255,.1); }
 html[data-theme="dunkel"] .karte-de .kpuls { stroke: #aab4ff; }
 @keyframes kpuls { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .karte-de .mp, .karte-de .lz, .karte-de .ki { transition: none; } .karte-de .kpuls { animation: none; opacity: 0; } }
-.mobil-bild.breit img { aspect-ratio: 1200 / 672; }
+.mobil-bild.breit img { aspect-ratio: 1200 / 840; }
