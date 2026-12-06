@@ -1282,3 +1282,8 @@ html[data-theme="dunkel"] .karte-de .kpuls { stroke: #aab4ff; }
 .mobil-bild.regal .sf { fill: var(--f); transition: fill .4s; }
 .mobil-bild.regal .sp { transition: transform .25s; transform-box: fill-box; transform-origin: 50% 90%; }
 @media (hover: hover) { .mobil-bild.regal .sp:hover { transform: translateY(-4px); } }
+
+.mobil-bild.regal a { cursor: pointer; }
+.mobil-bild.regal a text { transition: fill .2s; }
+@media (hover: hover) { .mobil-bild.regal a:hover text:nth-of-type(2), .mobil-bild.regal a:hover text:first-of-type { fill: #f2c431; } }
+.mobil-bild.regal a:focus-visible { outline: 3px solid #f2c431; outline-offset: -3px; }
