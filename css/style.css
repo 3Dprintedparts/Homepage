@@ -1258,3 +1258,4 @@ html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
 @media (min-width: 1061px) { #referenzen .zwei { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); } }
 .karte-de svg { max-width: none; }
 .karte-de .kh { paint-order: stroke; stroke: var(--bett); stroke-width: 5px; stroke-linejoin: round; }
+html[data-theme="dunkel"] .karte-de .kogo { filter: invert(1) hue-rotate(180deg) saturate(1.6); }
