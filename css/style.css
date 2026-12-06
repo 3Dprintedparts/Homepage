@@ -1261,3 +1261,17 @@ html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
 html[data-theme="dunkel"] .karte-de .kogo { filter: invert(1) hue-rotate(180deg) saturate(1.6); }
 .karte-de .kwm { fill: var(--akzent); font-family: var(--kopf); font-weight: 800; letter-spacing: -.01em; }
 html[data-theme="dunkel"] .karte-de .kwm { fill: #aab4ff; }
+.karte-de .lupe { cursor: pointer; outline: none; }
+.karte-de .lz { transform-origin: 195px 570px; transform: scale(.18); opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.karte-de .lupe:hover .lz, .karte-de .lupe:focus .lz { transform: scale(1); opacity: 1; pointer-events: auto; }
+.karte-de .lk { transition: opacity .25s; }
+.karte-de .lupe:hover .lk, .karte-de .lupe:focus .lk { opacity: 0; pointer-events: none; }
+.karte-de .lupe:focus-visible .lk { opacity: 1; }
+.karte-de .kv, .karte-de .ki { transition: opacity .4s; }
+.karte-de .kv { opacity: 0; }
+.karte-de .lupe:hover ~ .kv, .karte-de .lupe:focus ~ .kv { opacity: .55; }
+.karte-de .lupe:hover ~ .ki, .karte-de .lupe:focus ~ .ki { opacity: 0; }
+.karte-de .kpuls { stroke: #010080; transform-origin: 195px 570px; animation: kpuls 2.4s ease-out infinite; }
+html[data-theme="dunkel"] .karte-de .kpuls { stroke: #aab4ff; }
+@keyframes kpuls { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .karte-de .lz { transition: none; } .karte-de .kpuls { animation: none; opacity: 0; } }
