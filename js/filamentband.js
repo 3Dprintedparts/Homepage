@@ -10,12 +10,26 @@
     return t || [p.typ, p.farbe].filter(Boolean).join(' ') || p.nr;
   }
   function farbe(hex) { return /^#[0-9a-f]{3,8}$/i.test(hex || '') ? hex : '#c9ccd6'; }
+  // Virtuelles Regal auf der Startseite: Farben der lieferbaren Rollen
+  function regalFuellen(lager) {
+    var regal = document.getElementById('regal');
+    if (!regal) { return; }
+    var spulen = regal.querySelectorAll('.sp'), benutzt = {}, farben = [];
+    lager.slice().sort(function (a, b) { return (parseInt(b.bestand, 10) || 0) - (parseInt(a.bestand, 10) || 0); }).forEach(function (p) {
+      var f = /^#[0-9a-f]{3,8}$/i.test(p.farbwert || '') ? p.farbwert.toLowerCase() : '';
+      if (f && !benutzt[f] && farben.length < spulen.length) { benutzt[f] = 1; farben.push(f); }
+    });
+    // helle und dunkle Farben abwechselnd verteilen, damit das Regal ausgewogen wirkt
+    for (var i = 0; i < farben.length; i++) { spulen[i].style.setProperty('--f', farben[i]); }
+    regal.setAttribute('aria-label', 'Virtuelles Filament-Regal mit Spulen aus dem aktuellen Sortiment');
+  }
   fetch('/api/filament-bestand.php?liste', { headers: { Accept: 'application/json' } })
     .then(function (r) { if (!r.ok) { throw new Error('HTTP'); } return r.json(); })
     .then(function (d) {
       if (!d || d.ok !== true || !Array.isArray(d.filamente)) { throw new Error('Format'); }
       var lager = d.filamente.filter(function (p) { return p && p.nr && (parseInt(p.bestand, 10) || 0) > 0 && Number(p.preis) > 0; });
       if (!lager.length) { return; }
+      regalFuellen(lager);
       var min = Math.min.apply(null, lager.map(function (p) { return Number(p.preis); }));
       if (zusatz) { zusatz.textContent = ' · ab ' + euro(min) + ' je Rolle'; }
       // verschiedene Typen mischen, Artikel mit Foto zuerst
