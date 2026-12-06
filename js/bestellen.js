@@ -269,8 +269,24 @@
   var korbLeiste = el('div', 'korb-leiste'); korbLeiste.hidden = true;
   var korbText = el('span', 'korb-text', '');
   var korbLink = el('a', 'knopf klein', 'Zur Bestellung'); korbLink.href = '#bestellung';
-  korbLeiste.appendChild(korbText); korbLeiste.appendChild(korbLink);
+  var korbListe = el('div', 'korb-liste'); korbListe.hidden = true;
+  korbListe.setAttribute('aria-label', 'Gewählte Filamente');
+  korbLeiste.appendChild(korbText); korbLeiste.appendChild(korbListe); korbLeiste.appendChild(korbLink);
   document.body.appendChild(korbLeiste);
+  // Bei mehreren Filamenten läuft die Liste automatisch durch; per Wischen oder Scrollen geht es auch von Hand
+  var korbIdx = 0, korbPause = false;
+  var reduziert = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { korbListe.addEventListener(ev, function () { korbPause = true; }, { passive: true }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { korbListe.addEventListener(ev, function () { korbPause = false; }); });
+  korbListe.addEventListener('touchend', function () { window.setTimeout(function () { korbPause = false; }, 4000); }, { passive: true });
+  window.setInterval(function () {
+    var n = korbListe.children.length;
+    if (korbListe.hidden || n < 2 || korbPause || reduziert) { return; }
+    var h = korbListe.firstChild.offsetHeight || 1;
+    korbIdx = Math.round(korbListe.scrollTop / h) + 1;
+    if (korbIdx >= n) { korbIdx = 0; }
+    korbListe.scrollTo({ top: korbIdx * h, behavior: 'smooth' });
+  }, 2600);
   function rechne() {
     var rollen = 0, summe = 0, gewaehlt = [];
     karten.forEach(function (k) {
@@ -290,6 +306,10 @@
     if (korbLeiste) {
       korbLeiste.hidden = rollen === 0;
       korbText.textContent = 'Warenkorb: ' + rollen + (rollen === 1 ? ' Rolle' : ' Rollen') + ' · ' + euro(summe);
+      korbListe.textContent = '';
+      gewaehlt.forEach(function (g) { korbListe.appendChild(el('span', 'korb-pos', g.m + ' × ' + titel(g.k._p) + ' · ' + euro(g.m * g.k._p.preis))); });
+      korbListe.hidden = gewaehlt.length < 2;
+      korbListe.scrollTop = 0;
     }
     try {
       var stand = {}; gewaehlt.forEach(function (g) { stand[g.k._p.nr] = g.m; });

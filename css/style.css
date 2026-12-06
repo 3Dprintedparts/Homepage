@@ -1205,3 +1205,12 @@ html[data-theme="dunkel"] .mobil-bild.piktogramm img { filter: invert(1) brightn
 .hero-buehne .hp::before { content: ""; display: block; width: 100%; aspect-ratio: 152 / 236; background: var(--bild) center / contain no-repeat; opacity: .34; }
 .hero-buehne .hp-t { margin-top: .35rem; font: 600 clamp(.72rem, .95vw, 1rem) / 1.2 var(--kopf); color: var(--tinte); opacity: .6; text-align: center; white-space: nowrap; }
 @media (max-width: 560px) { .hero-buehne .hp-t { display: none; } }
+/* Warenkorb-Leiste: mehrere Filamente laufen zeilenweise durch */
+.korb-liste { height: 1.6rem; max-width: min(24rem, 40vw); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; border-left: 1px solid rgba(255,255,255,.25); padding-left: 1.2rem; }
+.korb-liste::-webkit-scrollbar { display: none; }
+.korb-liste[hidden] { display: none; }
+.korb-pos { display: block; height: 1.6rem; line-height: 1.6rem; scroll-snap-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .95rem; }
+@media (max-width: 700px) {
+  .korb-leiste { flex-wrap: wrap; row-gap: .3rem; }
+  .korb-liste { order: -1; flex-basis: 100%; max-width: none; border-left: 0; padding-left: 0; text-align: center; }
+}
