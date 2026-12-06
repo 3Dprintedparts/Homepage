@@ -1258,7 +1258,8 @@ html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
 @media (min-width: 1061px) { #referenzen .zwei { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); } }
 .karte-de svg { max-width: none; }
 .karte-de .kh { paint-order: stroke; stroke: var(--bett); stroke-width: 5px; stroke-linejoin: round; }
-html[data-theme="dunkel"] .karte-de .kogo { filter: invert(1) hue-rotate(180deg) saturate(1.6); }
+.karte-de .kogo-grund { display: none; }
+html[data-theme="dunkel"] .karte-de .kogo-grund { display: block; fill: #e3e6eb; }
 .karte-de .kwm { fill: var(--akzent); font-family: var(--kopf); font-weight: 800; letter-spacing: -.01em; }
 html[data-theme="dunkel"] .karte-de .kwm { fill: #aab4ff; }
 .karte-de .mp { transform-origin: 915px 740px; transform: translate(-168px, 0) scale(1); transition: transform .7s cubic-bezier(.3,.7,.2,1); }
@@ -1287,3 +1288,13 @@ html[data-theme="dunkel"] .karte-de .kpuls { stroke: #aab4ff; }
 .mobil-bild.regal a text { transition: fill .2s; }
 @media (hover: hover) { .mobil-bild.regal a:hover text:nth-of-type(2), .mobil-bild.regal a:hover text:first-of-type { fill: #f2c431; } }
 .mobil-bild.regal a:focus-visible { outline: 3px solid #f2c431; outline-offset: -3px; }
+
+/* Dunkles Design: Referenzliste auf hellem Grund, damit die Kundenlogos nicht als Kästen erscheinen */
+html[data-theme="dunkel"] .refs { background: #fff; border-top: 0; border-radius: 10px; padding: .4rem 1.4rem; }
+html[data-theme="dunkel"] .refs li { border-bottom-color: #dfe2e7; }
+html[data-theme="dunkel"] .refs li:last-child { border-bottom: 0; }
+html[data-theme="dunkel"] .refs .ref-logo { background: transparent; padding: 0; border-radius: 0; box-sizing: border-box; }
+html[data-theme="dunkel"] .refs strong { color: #14171b; }
+html[data-theme="dunkel"] .refs span { color: #565c64; }
+html[data-theme="dunkel"] .refs { padding-inline: 1.1rem; }
+@media (min-width: 641px) { html[data-theme="dunkel"] .refs li { gap: 1.25rem 1.6rem; } }
