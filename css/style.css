@@ -1174,3 +1174,24 @@ html[data-theme="dunkel"] .sb-mehr { background: #4a5aa8; color: #fff; }
 }
 .sb-mehr img { height: 3.1rem; width: auto; flex: none; }
 .sb-mehr { gap: .7rem; }
+
+/* Leistungen: vierte Kachel Filament-Shop */
+.js .akkordeon { grid-template-columns: repeat(4, minmax(0, 1fr)); --sym: clamp(100px, 19vw, 260px); }
+.js .akkordeon [data-k="filament"] > h3 { grid-column: 4; }
+.js .akkordeon [data-k="filament"] .kopf-e { background-image: url("../img/deko-stufe-filament-hell.svg?v=1"); }
+.js .akkordeon .eintrag .kopf-e .name { font-size: clamp(.9rem, 1.15vw, 1.2rem); }
+.mobil-bild.piktogramm { display: grid; place-items: center; aspect-ratio: 4 / 3; background-color: var(--bett); background-image: repeating-linear-gradient(to bottom, transparent 0 6px, rgba(20,23,27,.07) 6px 7px); }
+.mobil-bild.piktogramm img { width: auto; height: 82%; aspect-ratio: auto; object-fit: contain; }
+html[data-theme="dunkel"] .mobil-bild.piktogramm { background-image: repeating-linear-gradient(to bottom, transparent 0 6px, rgba(255,255,255,.05) 6px 7px); }
+html[data-theme="dunkel"] .mobil-bild.piktogramm img { filter: invert(1) brightness(.88); }
+.dk-band-filament { --deko: url("../img/deko-band-filament.svg?v=1"); }
+@media (min-width: 1280px) { .deko.band.dk-band-filament::before { width: 300px; height: 352px; right: calc(((100% - min(100% - 3rem, var(--breite))) / 2) + 60px); } }
+@media (max-width: 700px) {
+  .js .akkordeon { grid-template-columns: repeat(2, minmax(0, 1fr)); --sym: clamp(100px, 32vw, 150px); row-gap: .8rem; column-gap: .8rem; }
+  .js .akkordeon [data-k="druck"] > h3 { grid-column: 1; grid-row: 1; }
+  .js .akkordeon [data-k="konstruktion"] > h3 { grid-column: 2; grid-row: 1; }
+  .js .akkordeon [data-k="scan"] > h3 { grid-column: 1; grid-row: 2; }
+  .js .akkordeon [data-k="filament"] > h3 { grid-column: 2; grid-row: 2; }
+  .js .akkordeon .rolle { grid-row: 3; }
+  .js .akkordeon .eintrag .kopf-e .name { font-size: 1rem; }
+}
