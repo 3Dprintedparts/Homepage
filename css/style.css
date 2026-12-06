@@ -1259,3 +1259,5 @@ html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
 .karte-de svg { max-width: none; }
 .karte-de .kh { paint-order: stroke; stroke: var(--bett); stroke-width: 5px; stroke-linejoin: round; }
 html[data-theme="dunkel"] .karte-de .kogo { filter: invert(1) hue-rotate(180deg) saturate(1.6); }
+.karte-de .kwm { fill: var(--akzent); font-family: var(--kopf); font-weight: 800; letter-spacing: -.01em; }
+html[data-theme="dunkel"] .karte-de .kwm { fill: #aab4ff; }
