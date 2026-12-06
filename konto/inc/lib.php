@@ -198,7 +198,7 @@ function mail_vorlage(array $d): array {
     $h = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . h((string) $d['titel']) . '</title></head>'
         . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
         . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">'
-        . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="' . h(SEITE) . '/" style="text-decoration:none;"><img src="' . h(SEITE) . '/img/logo.png" width="90" alt="3Dprintedparts" style="display:block;border:0;color:#010080;' . $f . 'font-size:20px;font-weight:bold;"></a></td></tr>'
+        . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="' . h(SEITE) . '/" style="text-decoration:none;"><img src="' . h(SEITE) . '/img/logo.png?v=4" width="150" alt="3Dprintedparts" style="display:block;border:0;color:#010080;' . $f . 'font-size:20px;font-weight:bold;"></a></td></tr>'
         . '<tr><td style="padding:28px 28px 8px 28px;' . $f . 'color:#14171b;font-size:16px;line-height:1.55;">'
         . '<h1 style="margin:0 0 18px 0;font-size:22px;line-height:1.25;color:#14171b;' . $f . '">' . h((string) $d['titel']) . '</h1>'
         . '<p style="margin:0 0 16px 0;">' . h((string) $d['anrede']) . ',</p>';
@@ -231,7 +231,7 @@ function seite_kopf(string $titel, ?array $k, string $klasse = ''): void {
         . '<meta name="robots" content="noindex, nofollow"><title>' . h($titel) . ' – Kundenbereich 3Dprintedparts</title>'
         . '<link rel="icon" href="/favicon.png"><script src="/js/design.js?v=2"></script>
 <link rel="stylesheet" href="/css/style.css?v=' . (int) @filemtime(dirname(__DIR__, 2) . '/css/style.css') . '"></head><body>'
-        . '<header class="kopf"><div class="huelle"><a class="logo" href="/" aria-label="Zur Startseite"><img src="/img/logo.png" alt="3Dprintedparts" width="74" height="42"></a>'
+        . '<header class="kopf"><div class="huelle"><a class="logo" href="/" aria-label="Zur Startseite"><img src="/img/logo.png?v=4" alt="3Dprintedparts" width="185" height="67"></a>'
         . '<nav class="nav konto-nav" aria-label="Kundenbereich">';
     if ($k) {
         echo '<a href="/konto/dateien.php">Meine Dateien</a>';
