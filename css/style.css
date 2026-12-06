@@ -1287,3 +1287,11 @@ html[data-theme="dunkel"] .karte-de .kpuls { stroke: #aab4ff; }
 .mobil-bild.regal a text { transition: fill .2s; }
 @media (hover: hover) { .mobil-bild.regal a:hover text:nth-of-type(2), .mobil-bild.regal a:hover text:first-of-type { fill: #f2c431; } }
 .mobil-bild.regal a:focus-visible { outline: 3px solid #f2c431; outline-offset: -3px; }
+
+/* Druck-Animation im dunklen Design: Fläche transparent, Farben dem dunklen Hintergrund angepasst */
+html[data-theme="dunkel"] .druck-anim { background: transparent; padding: 0; border-radius: 0; }
+html[data-theme="dunkel"] .druck-anim svg rect[fill="#010080"] { fill: #5560f2; }
+html[data-theme="dunkel"] .druck-anim svg rect[fill="#2323b0"] { fill: #4a55e6; }
+html[data-theme="dunkel"] .druck-anim svg rect[fill="#1a1a9c"] { fill: #3b45d2; }
+html[data-theme="dunkel"] .druck-anim svg [fill="#14171b"] { fill: #dfe3e9; }
+html[data-theme="dunkel"] .druck-anim svg rect[fill="#1fa75a"] { fill: #35c777; }
