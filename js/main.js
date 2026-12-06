@@ -92,3 +92,14 @@
   new MutationObserver(anfrage).observe(fig, { attributes: true, attributeFilter: ['class'] });
   anfrage();
 })();
+
+/* Deutschlandkarte: Lupe über Walheim; beim Zeigen schrumpft die Karte und die Lupe fährt nach links aus */
+(function () {
+  var f = document.querySelector('.karte-de'), ic = f && f.querySelector('.lk');
+  if (!ic) return;
+  ic.addEventListener('mouseenter', function () { f.classList.add('offen'); });
+  f.addEventListener('mouseleave', function () { f.classList.remove('offen'); });
+  ic.addEventListener('click', function () { f.classList.toggle('offen'); });
+  ic.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('offen'); } });
+  f.addEventListener('click', function (e) { if (!ic.contains(e.target) && !e.target.closest('.lz')) f.classList.remove('offen'); });
+})();
