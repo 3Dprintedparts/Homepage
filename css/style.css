@@ -1235,3 +1235,26 @@ html[data-theme="dunkel"] .mobil-bild.piktogramm img { filter: invert(1) brightn
   .dk-band .huelle > p { max-width: calc(100% - min(724px, 58vw) - 1.5rem); }
   .dk-band .huelle > h2 { max-width: calc(100% - min(724px, 58vw) - 1.5rem); }
 }
+/* Referenzen-Karte: Deutschland aus Punkten mit Lupe auf den Umkreis um Walheim */
+.karte-de svg { max-width: 42rem; font-family: system-ui, "Segoe UI", Arial, sans-serif; }
+.karte-de .kp { stroke: #2a2f55; opacity: .5; }
+.karte-de .ko { fill: #010080; }
+.karte-de .kt { fill: #14171b; }
+.karte-de .kb { font-weight: 700; }
+.karte-de .kz { fill: #565c64; font-family: ui-monospace, Consolas, monospace; }
+.karte-de .kl { fill: #e6e9ee; }
+.karte-de .kr { stroke: #8a909a; }
+.karte-de .kw { fill: #f2b705; stroke: #010080; }
+.karte-de .kn { stroke: #010080; }
+html[data-theme="dunkel"] .karte-de svg { filter: none; }
+html[data-theme="dunkel"] .karte-de .kp { stroke: #aab8ff; opacity: .4; }
+html[data-theme="dunkel"] .karte-de .ko { fill: #aab8ff; }
+html[data-theme="dunkel"] .karte-de .kt { fill: #d3d8df; }
+html[data-theme="dunkel"] .karte-de .kz { fill: #98a1ad; }
+html[data-theme="dunkel"] .karte-de .kl { fill: #1c1f24; }
+html[data-theme="dunkel"] .karte-de .kr { stroke: #5b626c; }
+html[data-theme="dunkel"] .karte-de .kw { stroke: #aab8ff; }
+html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
+@media (min-width: 1061px) { #referenzen .zwei { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); } }
+.karte-de svg { max-width: none; }
+.karte-de .kh { paint-order: stroke; stroke: var(--bett); stroke-width: 5px; stroke-linejoin: round; }
