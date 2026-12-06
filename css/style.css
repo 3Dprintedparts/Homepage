@@ -1156,3 +1156,19 @@ html[data-theme="dunkel"] .sb-mehr { background: #4a5aa8; color: #fff; }
   .sb-reihe > * { flex: 0 0 11rem; }
   .sb-reihe > .sb-mehr { flex-basis: 6.5rem; }
 }
+/* Navigation: Knopf nie umbrechen, bei knapper Breite enger setzen */
+.nav a.knopf { white-space: nowrap; }
+@media (min-width: 1061px) and (max-width: 1420px) {
+  .kopf .huelle { gap: 1.2rem; }
+  .nav { gap: 1.1rem; }
+}
+@media (min-width: 1061px) and (max-width: 1300px) { .nav a.tel { display: none; } }
+@media (max-width: 1240px) {
+  .menue-knopf { display: block; }
+  .tel { display: none; }
+  .js .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--papier); border-bottom: 1px solid var(--linie); padding: 1rem 1.5rem 1.5rem; flex-direction: column; align-items: stretch; gap: .2rem; }
+  .js .nav.offen { display: flex; }
+  .nav .unter { position: static; display: block; border: 0; box-shadow: none; padding: 0 0 0 1rem; }
+  .nav { flex-wrap: wrap; }
+  .nav a.shop-link { align-self: flex-start; }
+}
