@@ -1302,3 +1302,6 @@ html[data-theme="dunkel"] .refs { background: #b9bfc9; }
 html[data-theme="dunkel"] .refs li { border-bottom-color: #a3aab5; }
 html[data-theme="dunkel"] .refs .ref-logo { mix-blend-mode: multiply; }
 html[data-theme="dunkel"] .refs span { color: #3d444e; }
+/* Referenzen im dunklen Design: jede Zeile ein eigenes Feld */
+html[data-theme="dunkel"] .refs { background: transparent; padding: 0; border-radius: 0; display: grid; gap: .6rem; }
+html[data-theme="dunkel"] .refs li { background: #b9bfc9; border: 0; border-radius: 10px; padding: .8rem 1.1rem; }
