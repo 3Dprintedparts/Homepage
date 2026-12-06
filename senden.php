@@ -84,7 +84,7 @@ $fakten = ['Name' => $name, 'E-Mail' => $mail, 'Telefon' => ($tel ?: '-'), 'Them
 $html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Neue Anfrage</title></head>'
     . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
     . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">'
-    . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="https://www.3dprintedparts.de/" style="text-decoration:none;"><img src="https://www.3dprintedparts.de/img/logo.png?v=4" width="150" alt="3Dprintedparts" style="display:block;border:0;"></a></td></tr>'
+    . '<tr><td style="background:#ffffff;padding:20px 28px;border-bottom:4px solid #010080;"><a href="https://www.3dprintedparts.de/" style="text-decoration:none;"><img src="https://www.3dprintedparts.de/img/logo.png?v=5" width="150" alt="3Dprintedparts" style="display:block;border:0;"></a></td></tr>'
     . '<tr><td style="padding:28px 28px 8px 28px;' . $f . 'color:#14171b;font-size:16px;line-height:1.55;">'
     . '<h1 style="margin:0 0 6px 0;font-size:22px;line-height:1.25;color:#14171b;' . $f . '">Neue Anfrage über die Webseite</h1>'
     . '<p style="margin:0 0 18px 0;font-size:14px;color:#565c64;">von ' . $e($name) . ($art !== '' ? ' · ' . $e($art) : '') . '</p>'
