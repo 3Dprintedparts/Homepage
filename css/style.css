@@ -1265,8 +1265,9 @@ html[data-theme="dunkel"] .karte-de .kwm { fill: #aab4ff; }
 .karte-de.offen .mp { transform: translate(0, 0) scale(.82); }
 .karte-de .lz { transform: translate(var(--dx), var(--dy)) scale(.12); opacity: 0; pointer-events: none; transition: transform .8s cubic-bezier(.3,.7,.2,1), opacity .3s .1s; }
 .karte-de.offen .lz { transform: translate(0, 0) scale(1); opacity: 1; pointer-events: auto; }
-.karte-de .lk { cursor: pointer; outline: none; transition: opacity .25s; }
-.karte-de.offen .lk { opacity: 0; pointer-events: none; }
+.karte-de .lk { cursor: pointer; outline: none; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+.karte-de.offen .lk { transform: translate(var(--mx), var(--my)) scale(.82); }
+.karte-de.offen .lk .kpuls { animation: none; opacity: 0; }
 .karte-de .lk:focus-visible .kn { stroke-width: 8; }
 .karte-de .kg { fill: rgba(255,255,255,.3); }
 html[data-theme="dunkel"] .karte-de .kg { fill: rgba(255,255,255,.1); }
