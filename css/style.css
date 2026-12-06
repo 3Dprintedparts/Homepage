@@ -1172,3 +1172,5 @@ html[data-theme="dunkel"] .sb-mehr { background: #4a5aa8; color: #fff; }
   .nav { flex-wrap: wrap; }
   .nav a.shop-link { align-self: flex-start; }
 }
+.sb-mehr img { height: 3.1rem; width: auto; flex: none; }
+.sb-mehr { gap: .7rem; }
