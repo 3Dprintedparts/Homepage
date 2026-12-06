@@ -600,7 +600,7 @@ body:has(.konto-main) .konto-main { flex: 1; }
 .dk-ablauf { --deko: url("../img/deko-ablauf.svg?v=3"); }
 .dk-toleranz { --deko: url("../img/deko-toleranz.svg?v=1"); }
 .dk-sterne { --deko: url("../img/deko-sterne.svg?v=1"); }
-.dk-band { --deko: url("../img/deko-band.svg?v=10"); }
+.dk-band { --deko: url("../img/deko-band.svg?v=11"); }
 .dk-datei { --deko: url("../img/deko-datei.svg?v=1"); }
 .dk-spule { --deko: url("../img/deko-spule.svg?v=1"); }
 .dk-quader { --deko: url("../img/deko-quader.svg?v=1"); }
@@ -1227,4 +1227,11 @@ html[data-theme="dunkel"] .mobil-bild.piktogramm img { filter: invert(1) brightn
   .hero-buehne { gap: .6rem .5rem; }
   .hero-buehne span.hp { width: clamp(64px, 20vw, 90px); }
   .hero-buehne .hp-t { font-size: .62rem; }
+}
+/* Band unten auf der Startseite: vierte Station Filament-Shop, Grafik entsprechend breiter */
+.deko.band.dk-band::before { width: 724px; }
+@media (min-width: 1280px) {
+  .deko.band.dk-band::before { width: min(724px, 58vw); height: calc(min(724px, 58vw) * .359); }
+  .dk-band .huelle > p { max-width: calc(100% - min(724px, 58vw) - 1.5rem); }
+  .dk-band .huelle > h2 { max-width: calc(100% - min(724px, 58vw) - 1.5rem); }
 }
