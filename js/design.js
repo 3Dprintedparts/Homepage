@@ -1,18 +1,8 @@
-// Hell/Dunkel: Standard nach Systemeinstellung des Besuchers, die Wahl wird im Browser gemerkt (nur diese Einstellung, keine Daten an Dritte)
+// Hell/Dunkel: Standard hell, die Wahl wird im Browser gemerkt (nur diese Einstellung, keine Daten an Dritte)
 (function () {
-  var wurzel = document.documentElement, wahl = 'hell', mq = null, gespeichert = '';
-  try { mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.matches) { wahl = 'dunkel'; } } catch (e) {}
-  try { gespeichert = localStorage.getItem('design') || ''; } catch (e) {}
-  if (gespeichert === 'hell' || gespeichert === 'dunkel') { wahl = gespeichert; }
+  var wurzel = document.documentElement, wahl = 'hell';
+  try { if (localStorage.getItem('design') === 'dunkel') { wahl = 'dunkel'; } } catch (e) {}
   wurzel.setAttribute('data-theme', wahl);
-  // ohne eigene Wahl folgt die Seite einer Änderung der Systemeinstellung
-  if (mq && !gespeichert && mq.addEventListener) {
-    mq.addEventListener('change', function (e) {
-      try { if (localStorage.getItem('design')) { return; } } catch (x) {}
-      wurzel.setAttribute('data-theme', e.matches ? 'dunkel' : 'hell');
-      var k = document.querySelector('.design-knopf'); if (k) { k.dispatchEvent(new Event('stand')); }
-    });
-  }
   document.addEventListener('DOMContentLoaded', function () {
     // Farbfilter: dunkles Logo im dunklen Design in hellem Ultramarin statt als Negativ
     var f = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -35,7 +25,6 @@
       try { localStorage.setItem('design', neu); } catch (e) {}
       zeige();
     });
-    b.addEventListener('stand', zeige);
     zeige(); kopf.appendChild(b);
   });
 })();
