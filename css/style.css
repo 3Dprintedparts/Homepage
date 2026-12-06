@@ -1101,3 +1101,36 @@ html[data-theme="dunkel"] .hero-buehne .hero-logo { filter: invert(1) hue-rotate
   .hero-buehne .hp { animation: none; opacity: .34; }
   .hero-buehne .hero-logo { animation: none; }
 }
+
+/* Filament-Shop hervorgehoben: Knopf im Kopf und Band unter dem Header */
+.nav a.shop-link { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--akzent); color: var(--akzent); padding: .4rem .8rem; font-weight: 600; white-space: nowrap; }
+.nav a.shop-link:hover { background: var(--akzent); color: var(--papier); }
+html[data-theme="dunkel"] .nav a.shop-link:hover { color: #14171b; }
+.shopband { display: none; background: var(--bett); border-bottom: 1px solid var(--linie); padding-block: .9rem 1rem; }
+.shopband.bereit { display: block; }
+.sb-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+.sb-kopf h2 { font-size: 1.15rem; margin: 0; }
+.sb-kopf h2 span { font-weight: 500; opacity: .8; }
+.sb-kopf a { color: var(--akzent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sb-kopf a:hover { text-decoration: underline; }
+.sb-reihe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(7rem, .6fr); gap: .7rem; }
+.sb-karte { display: flex; flex-direction: column; gap: .15rem; padding: .6rem; background: var(--papier); border: 1px solid var(--linie); color: var(--tinte); text-decoration: none; transition: border-color .2s, transform .25s; }
+.sb-karte:hover { border-color: var(--akzent); transform: translateY(-2px); }
+.sb-bild { display: block; aspect-ratio: 16 / 9; background: #fff; margin-bottom: .35rem; overflow: hidden; display: grid; place-items: center; }
+.sb-bild img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sb-bild.spule::after { content: ""; width: 2.6rem; aspect-ratio: 1; border-radius: 50%; border: .5rem solid var(--f); box-sizing: border-box; }
+.sb-name { font-weight: 600; font-size: .92rem; line-height: 1.25; }
+.sb-preis { font-size: .88rem; opacity: .75; }
+.sb-mehr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; background: var(--akzent); color: var(--papier); font-weight: 650; text-decoration: none; padding: .6rem; text-align: center; }
+.sb-mehr:hover { filter: brightness(1.08); }
+html[data-theme="dunkel"] .shopband { background: #1c1f24; border-bottom-color: #3d444e; }
+html[data-theme="dunkel"] .sb-karte { background: #2c3139; border-color: #3d444e; }
+html[data-theme="dunkel"] .sb-karte:hover { border-color: #aab8ff; }
+html[data-theme="dunkel"] .sb-mehr { background: #4a5aa8; color: #fff; }
+@media (max-width: 760px) {
+  .sb-reihe { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .4rem; margin-inline: -.2rem; }
+  .sb-reihe > * { flex: 0 0 8.5rem; scroll-snap-align: start; }
+  .sb-reihe > .sb-mehr { flex-basis: 6.5rem; }
+}
+.nav a.shop-link svg { flex: none; width: 1rem; height: 1rem; max-width: none; }
+.sb-bild { aspect-ratio: 21 / 9; }
