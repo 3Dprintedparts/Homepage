@@ -772,7 +772,7 @@ html[data-theme="dunkel"] {
 html[data-theme="dunkel"] body { background: #23272d; color: var(--tinte); }
 html[data-theme="dunkel"] .kopf,
 html[data-theme="dunkel"] .kopf { background: rgba(13,15,18,.96); border-bottom-color: #343a43; }
-html[data-theme="dunkel"] .kopf .logo img { background: #e3e6eb; padding: .25rem .6rem; border-radius: 8px; box-sizing: content-box; }
+html[data-theme="dunkel"] .kopf .logo img { filter: url(#logo-hell); }
 html[data-theme="dunkel"] .nav a.knopf,
 html[data-theme="dunkel"] .nav a.knopf:hover { color: #fff; }
 html[data-theme="dunkel"] .knopf:hover { background: #fff; border-color: #fff; color: #14171b; }
@@ -1089,7 +1089,7 @@ html[data-theme="dunkel"] .hero-buehne .hp-cad { --bild: url("../img/deko-stufe-
 html[data-theme="dunkel"] .hero-buehne .hp-scan { --bild: url("../img/deko-stufe-scan-hell.svg?v=1"); }
 html[data-theme="dunkel"] .hero-buehne .hp-filament { --bild: url("../img/deko-stufe-filament-hell.svg?v=1"); }
 .hero-buehne .hero-logo { position: absolute; left: 50%; top: 49%; width: min(86%, 500px); height: auto; transform: translate(-50%, -50%); animation: logo-ein 1s cubic-bezier(.2,.8,.2,1) 3.7s both; }
-html[data-theme="dunkel"] .hero-buehne .hero-logo { background: #e3e6eb; padding: 1.1rem 1.6rem; border-radius: 14px; box-sizing: border-box; }
+html[data-theme="dunkel"] .hero-buehne .hero-logo { filter: url(#logo-hell); }
 @keyframes hp-ein { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
 @keyframes hp-atmen { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 @keyframes logo-ein { from { opacity: 0; transform: translate(-50%, -50%) scale(.5); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
@@ -1258,8 +1258,7 @@ html[data-theme="dunkel"] .karte-de .kn { stroke: #aab8ff; }
 @media (min-width: 1061px) { #referenzen .zwei { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); } }
 .karte-de svg { max-width: none; }
 .karte-de .kh { paint-order: stroke; stroke: var(--bett); stroke-width: 5px; stroke-linejoin: round; }
-.karte-de .kogo-grund { display: none; }
-html[data-theme="dunkel"] .karte-de .kogo-grund { display: block; fill: #e3e6eb; }
+html[data-theme="dunkel"] .karte-de .kogo { filter: url(#logo-hell); }
 .karte-de .kwm { fill: var(--akzent); font-family: var(--kopf); font-weight: 800; letter-spacing: -.01em; }
 html[data-theme="dunkel"] .karte-de .kwm { fill: #aab4ff; }
 .karte-de .mp { transform-origin: 915px 740px; transform: translate(-168px, 0) scale(1); transition: transform .7s cubic-bezier(.3,.7,.2,1); }

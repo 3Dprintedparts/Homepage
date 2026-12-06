@@ -14,6 +14,11 @@
     });
   }
   document.addEventListener('DOMContentLoaded', function () {
+    // Farbfilter: dunkles Logo im dunklen Design in hellem Ultramarin statt als Negativ
+    var f = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    f.setAttribute('width', '0'); f.setAttribute('height', '0'); f.setAttribute('aria-hidden', 'true'); f.style.position = 'absolute';
+    f.innerHTML = '<filter id="logo-hell" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .62  0 0 0 0 .69  0 0 0 0 .96  0 0 0 1 0"/></filter>';
+    document.body.appendChild(f);
     var kopf = document.querySelector('.kopf .huelle');
     if (!kopf) { return; }
     var b = document.createElement('button');
