@@ -46,6 +46,7 @@ $tel  = kopf(feld('telefon', 40));
 $art  = kopf(feld('leistung', 40));
 $mat  = kopf(feld('material', 40));
 $farbe = kopf(feld('farbe', 60));
+$knr  = kopf(feld('kundennummer', 40));
 $text = feld('nachricht', 5000);
 if ($name === '' || $text === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL)) {
     seite('Angaben fehlen', 'Bitte tragen Sie Name, eine gültige E-Mail-Adresse und Ihre Nachricht ein.', 422);
@@ -72,7 +73,7 @@ if (!empty($_FILES['dateien']['name'][0])) {
 
 // Mail aufbauen
 $betreff = 'Anfrage über die Webseite: ' . ($art !== '' ? $art : 'allgemein') . ' (' . $name . ')';
-$zeilen = "Neue Anfrage über www.3dprintedparts.de\n\nName: $name\nE-Mail: $mail\nTelefon: " . ($tel ?: '-') . "\nThema: " . ($art ?: '-') . "\nMaterial: " . ($mat ?: 'noch offen') . "\nFarbe: " . ($farbe ?: '-') . "\n\n$text\n";
+$zeilen = "Neue Anfrage über www.3dprintedparts.de\n\nName: $name\nE-Mail: $mail\nTelefon: " . ($tel ?: '-') . "\nKundennummer: " . ($knr ?: '-') . "\nThema: " . ($art ?: '-') . "\nMaterial: " . ($mat ?: 'noch offen') . "\nFarbe: " . ($farbe ?: '-') . "\n\n$text\n";
 if ($anhaenge) { $zeilen .= "\nAnhänge: " . implode(', ', array_column($anhaenge, 0)) . "\n"; }
 $grenze = 'b' . bin2hex(random_bytes(12));
 // Name in Reply-To gegen Sonderzeichen absichern
@@ -80,7 +81,7 @@ $kopf = "From: 3Dprintedparts Webseite <" . MAIL_VON . ">\r\nReply-To: $mail\r\n
 // Gestaltete HTML-Mail (wie die Kundenbereich-Mails) mit Text-Alternative
 $e = fn (string $x): string => htmlspecialchars($x, ENT_QUOTES, 'UTF-8');
 $f = 'font-family:Arial,Helvetica,sans-serif;';
-$fakten = ['Name' => $name, 'E-Mail' => $mail, 'Telefon' => ($tel ?: '-'), 'Thema' => ($art ?: '-'), 'Material' => ($mat ?: 'noch offen'), 'Farbe' => ($farbe ?: '-')];
+$fakten = ['Name' => $name, 'E-Mail' => $mail, 'Telefon' => ($tel ?: '-'), 'Kundennummer' => ($knr ?: '-'), 'Thema' => ($art ?: '-'), 'Material' => ($mat ?: 'noch offen'), 'Farbe' => ($farbe ?: '-')];
 $html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Neue Anfrage</title></head>'
     . '<body style="margin:0;padding:0;background:#dde0e4;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#dde0e4;"><tr><td align="center" style="padding:24px 12px;">'
     . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">'
