@@ -179,7 +179,7 @@ p { margin: 0 0 1rem; max-width: 66ch; }
 .daten dd { margin: 0; font-weight: 600; }
 .formular { border: 1px solid var(--linie); padding: 1.5rem; background: #fff; }
 .formular label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
-.formular input[type=text], .formular input[type=email], .formular input[type=tel], .formular input[type=password], .formular select, .formular textarea, .formular input[type=file] { width: 100%; font: inherit; padding: .65rem .75rem; border: 1px solid #8b9097; background: #fff; color: inherit; border-radius: 0; }
+.formular input[type=text], .formular input[type=email], .formular input[type=tel], .formular input[type=number], .formular input[type=password], .formular select, .formular textarea, .formular input[type=file] { width: 100%; font: inherit; padding: .65rem .75rem; border: 1px solid #8b9097; background: #fff; color: inherit; border-radius: 0; }
 .formular textarea { resize: vertical; }
 .formular input:focus-visible, .formular select:focus-visible, .formular textarea:focus-visible { outline: 3px solid #010080; outline-offset: 2px; }
 .formular .haken { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; margin: 1.2rem 0; }
