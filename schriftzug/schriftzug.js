@@ -1,4 +1,4 @@
-// Schriftzugdesigner: dreht einen extrudierten Schriftzug (Einzelbuchstaben) in einer 3D-Vorschau und übergibt den Entwurf ans Kontaktformular.
+// 3D-Schriftzug-Konfigurator: dreht einen extrudierten Schriftzug (Einzelbuchstaben) in einer 3D-Vorschau und übergibt den Entwurf ans Kontaktformular.
 (function () {
   'use strict';
   var SCHRIFTEN = [

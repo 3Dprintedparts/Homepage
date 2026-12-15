@@ -1,4 +1,4 @@
-// STL-Erzeugung für den Schriftzugdesigner: Buchstabenumrisse aus der Schriftdatei (JSON) werden flach in der x/y-Ebene
+// STL-Erzeugung für den 3D-Schriftzug-Konfigurator: Buchstabenumrisse aus der Schriftdatei (JSON) werden flach in der x/y-Ebene
 // ausgeformt (Dicke in z). Die Flächen entstehen per Trapezzerlegung (Sweep), damit auch Umrisse mit Löchern und
 // überlappende Konturen (Nonzero-Regel) sauber gefüllt werden. Ausgabe: binäre STL in Millimetern.
 (function (root) {

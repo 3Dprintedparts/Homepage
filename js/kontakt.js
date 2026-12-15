@@ -18,7 +18,7 @@
   }
   if (/[?&]thema=zugang(&|$)/.test(location.search)) { art.value = ZUGANG; }
 
-  // Entwurf aus dem Schriftzugdesigner (?schriftzug=1&text=...): Thema, Material, Farbe und Nachricht vorbelegen
+  // Entwurf aus dem 3D-Schriftzug-Konfigurator (?schriftzug=1&text=...): Thema, Material, Farbe und Nachricht vorbelegen
   (function () {
     if (!/[?&]schriftzug=1(&|$)/.test(location.search)) { return; }
     var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 80); };
@@ -27,11 +27,11 @@
     if (mat) { for (var i = 0; i < mat.options.length; i++) { if (mat.options[i].text === g('material')) { mat.selectedIndex = i; } } }
     if (farbe) { farbe.value = g('farbe'); }
     if (text && !text.value) {
-      text.value = 'Anfrage aus dem Schriftzugdesigner (freistehende 3D-gedruckte Buchstaben)\n\n' +
+      text.value = 'Anfrage aus dem 3D-Schriftzug-Konfigurator (freistehende 3D-gedruckte Buchstaben)\n\n' +
         'Text: ' + g('text') + '\nSchrift: ' + g('schrift') + '\nBuchstabenhöhe: ' + g('hoehe') + ' cm\nDicke: ' + g('dicke') + ' mm\n' +
         'Gesamtbreite ca.: ' + g('breite') + ' cm\nMaterial: ' + g('material') + '\nFarbe: ' + g('farbe') + '\nStückzahl: ' + g('menge') + '\n\nWeitere Wünsche: ';
     }
-    // die im Schriftzugdesigner erzeugte STL-Datei automatisch anhängen
+    // die im 3D-Schriftzug-Konfigurator erzeugte STL-Datei automatisch anhängen
     try {
       var roh = sessionStorage.getItem('sz-stl'), eingabe = document.getElementById('f-dat');
       if (roh && eingabe && typeof DataTransfer !== 'undefined') {
