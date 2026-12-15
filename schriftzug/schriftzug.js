@@ -17,7 +17,9 @@
   ];
   var el = function (id) { return document.getElementById(id); };
   var canvas = el('sz-canvas'); if (!canvas) { return; }
-  var ctx = canvas.getContext('2d');
+  var gl = null, ctx = null;
+  try { gl = canvas.getContext('webgl', { antialias: true, alpha: false }) || canvas.getContext('experimental-webgl', { antialias: true, alpha: false }); } catch (x) { gl = null; }
+  if (!gl) { ctx = canvas.getContext('2d'); }
   var eingabe = el('sz-text'), hoehe = el('sz-hoehe'), dicke = el('sz-dicke'), material = el('sz-material'), menge = el('sz-menge');
   var hoeheOut = el('sz-hoehe-out'), dickeOut = el('sz-dicke-out');
   var schriftBox = el('sz-schriften'), farbBox = el('sz-farben'), farbName = el('sz-farbname'), masseBox = el('sz-masse'), anfrage = el('sz-anfrage');
@@ -42,8 +44,21 @@
     var breite = m.measureText(text()).width;
     return { cap: cap, breite: breite, f: 200 };
   }
+  var DATEI = { anton: 'anton', archivo: 'archivo-black', montserrat: 'montserrat-black', roboto: 'roboto-black', fira: 'fira-black', bitter: 'bitter-black', crimson: 'crimson-bold', comic: 'comic-bold' };
+  var fontDaten = {};
+  function fontJson(sch) {
+    if (!fontDaten[sch.id]) {
+      fontDaten[sch.id] = { p: fetch('fonts/' + DATEI[sch.id] + '.json').then(function (r) { return r.json(); }).then(function (j) { fontDaten[sch.id].j = j; return j; }) };
+    }
+    return fontDaten[sch.id].p;
+  }
   function masse() {
-    var m = messen(), cm = +hoehe.value;
+    var cm = +hoehe.value, fd = fontDaten[zustand.schrift.id], t = text();
+    if (fd && fd.j) {
+      var x = 0; for (var i = 0; i < t.length; i++) { var g = fd.j.g[t[i]] || fd.j.g[' ']; x += g ? g[0] : fd.j.upm * 0.3; }
+      return { breiteCm: x * cm / fd.j.cap, hoeheCm: cm, dickeMm: +dicke.value };
+    }
+    var m = messen();
     return { breiteCm: m.breite * cm / m.cap, hoeheCm: cm, dickeMm: +dicke.value };
   }
   function zahl(v, n) { return v.toFixed(n).replace('.', ','); }
@@ -56,7 +71,6 @@
     anfrage.href = anfrageLink(m);
   }
 
-  var DATEI = { anton: 'anton', archivo: 'archivo-black', montserrat: 'montserrat-black', roboto: 'roboto-black', fira: 'fira-black', bitter: 'bitter-black', crimson: 'crimson-bold', comic: 'comic-bold' };
   var stlText = function (t) { return (t || 'Schriftzug').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'Schriftzug'; };
   // STL erzeugen und für das Kontaktformular zwischenspeichern, dann weiter zur Anfrage
   anfrage.addEventListener('click', function (e) {
@@ -65,7 +79,7 @@
     var ziel = anfrage.href, m = masse(), t = text();
     try { sessionStorage.removeItem('sz-stl'); } catch (x) { /* ignorieren */ }
     anfrage.classList.add('laeuft');
-    fetch('fonts/' + DATEI[zustand.schrift.id] + '.json').then(function (r) { return r.json(); }).then(function (font) {
+    fontJson(zustand.schrift).then(function (font) {
       var netz = window.SZ_STL.erzeugeNetz(font, t, m.hoeheCm * 10, m.dickeMm);
       var bytes = new Uint8Array(window.SZ_STL.binaerSTL(netz.dreiecke)), bin = '';
       for (var i = 0; i < bytes.length; i += 8192) { bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); }
@@ -87,7 +101,7 @@
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
 
-  function zeichne() {
+  function zeichne2d() {
     groesse();
     var W = canvas.width, H = canvas.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -135,6 +149,134 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
 
+  // ---------- Echte 3D-Darstellung (WebGL) mit dem gleichen Netz wie die STL-Datei ----------
+  var M4 = {
+    persp: function (fov, a, n, f) { var t = 1 / Math.tan(fov / 2), r = 1 / (n - f); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (n + f) * r, -1, 0, 0, 2 * n * f * r, 0]; },
+    blick: function (e, c, u) {
+      var z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]], l = Math.hypot(z[0], z[1], z[2]); z = [z[0] / l, z[1] / l, z[2] / l];
+      var x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]]; l = Math.hypot(x[0], x[1], x[2]); x = [x[0] / l, x[1] / l, x[2] / l];
+      var y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1];
+    },
+    mal: function (a, b) { var o = new Array(16); for (var c = 0; c < 4; c++) { for (var r = 0; r < 4; r++) { o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; } } return o; }
+  };
+  var G = null, netz = null;
+
+  function shader(typ, quelle) {
+    var sh = gl.createShader(typ); gl.shaderSource(sh, quelle); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(sh)); }
+    return sh;
+  }
+  function programm(vs, fs) {
+    var pr = gl.createProgram(); gl.attachShader(pr, shader(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(pr)); }
+    return pr;
+  }
+  function glStart() {
+    var vsL = 'attribute vec3 aP;attribute vec3 aN;uniform mat4 uVP;uniform vec3 uS;uniform vec3 uC;varying vec3 vN;varying vec3 vW;' +
+      'void main(){vec3 w=(aP-uC)*uS;vW=w;vN=aN;gl_Position=uVP*vec4(w,1.0);}';
+    var fsL = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform vec3 uCol;uniform vec3 uCam;varying vec3 vN;varying vec3 vW;' +
+      'void main(){vec3 N=normalize(vN);if(!gl_FrontFacing){N=-N;}vec3 V=normalize(uCam-vW);' +
+      'vec3 L1=normalize(vec3(.45,.85,.55));vec3 L2=normalize(vec3(-.8,.25,.45));vec3 L3=normalize(vec3(.2,.3,-.9));' +
+      'float hemi=.5+.5*N.y;vec3 amb=mix(vec3(.26,.27,.3),vec3(.6,.63,.68),hemi);' +
+      'float d1=max(dot(N,L1),0.);float d2=max(dot(N,L2),0.);float d3=max(dot(N,L3),0.);' +
+      'vec3 lit=amb+vec3(.95,.93,.9)*d1*.78+vec3(.5,.58,.75)*d2*.38+vec3(.4)*d3*.25;' +
+      'vec3 c=uCol*lit;' +
+      'vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.),48.)*.38;float fr=pow(1.-max(dot(N,V),0.),3.)*.14;' +
+      'c+=vec3(sp)+vec3(.55,.62,.75)*fr;gl_FragColor=vec4(pow(c,vec3(.95)),1.);}';
+    var vsB = 'attribute vec2 aP;uniform mat4 uVP;uniform float uR;varying vec2 vP;void main(){vP=aP*uR;gl_Position=uVP*vec4(vP.x,0.,vP.y,1.);}';
+    var fsB = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vP;uniform vec2 uHalf;uniform float uSoft;uniform float uStep;uniform float uR;uniform vec3 uBg;uniform vec3 uCam;' +
+      'void main(){vec3 base=vec3(.24,.27,.32);' +
+      'vec2 g=abs(fract(vP/uStep-.5)-.5)*uStep;float w=uStep*.012+length(uCam-vec3(vP.x,0.,vP.y))*.0006;float line=1.-smoothstep(w*.5,w,min(g.x,g.y));' +
+      'base+=vec3(.05)*line;' +
+      'vec2 q=abs(vP-vec2(0.,uSoft*.15))-uHalf;float dd=length(max(q,0.));float sh=1.-smoothstep(0.,uSoft,dd);base*=1.-.62*sh*sh;' +
+      'float far=smoothstep(uR*.18,uR*.98,length(vP));gl_FragColor=vec4(mix(base,uBg,far),1.);}';
+    var pl = programm(vsL, fsL), pb = programm(vsB, fsB);
+    var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
+    G = { pl: pl, pb: pb, quad: quad, buf: gl.createBuffer(),
+      ul: { vp: gl.getUniformLocation(pl, 'uVP'), s: gl.getUniformLocation(pl, 'uS'), c: gl.getUniformLocation(pl, 'uC'), col: gl.getUniformLocation(pl, 'uCol'), cam: gl.getUniformLocation(pl, 'uCam') },
+      ub: { vp: gl.getUniformLocation(pb, 'uVP'), r: gl.getUniformLocation(pb, 'uR'), half: gl.getUniformLocation(pb, 'uHalf'), soft: gl.getUniformLocation(pb, 'uSoft'), step: gl.getUniformLocation(pb, 'uStep'), bg: gl.getUniformLocation(pb, 'uBg'), cam: gl.getUniformLocation(pb, 'uCam') } };
+  }
+
+  // Netz bei Text-/Schriftwechsel (Höhe 100 mm, Dicke 10 mm; später nur skaliert) mit geglätteten Seitenwänden
+  function netzBauen(font, t) {
+    var r = window.SZ_STL.erzeugeNetz(font, t, 100, 10), d = r.dreiecke, n = d.length / 9, fn = new Float32Array(n * 3), karte = {};
+    function key(i) { return Math.round(d[i] * 400) + ',' + Math.round(d[i + 1] * 400) + ',' + Math.round(d[i + 2] * 400); }
+    var keys = new Array(n * 3);
+    for (var f = 0; f < n; f++) {
+      var b = f * 9, ux = d[b + 3] - d[b], uy = d[b + 4] - d[b + 1], uz = d[b + 5] - d[b + 2], vx = d[b + 6] - d[b], vy = d[b + 7] - d[b + 1], vz = d[b + 8] - d[b + 2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz) || 1;
+      fn[f * 3] = nx / l; fn[f * 3 + 1] = ny / l; fn[f * 3 + 2] = nz / l;
+      for (var k = 0; k < 3; k++) { var kk = key(b + k * 3); keys[f * 3 + k] = kk; (karte[kk] = karte[kk] || []).push(f); }
+    }
+    var out = new Float32Array(n * 3 * 6), minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    for (var f2 = 0; f2 < n; f2++) {
+      for (var k2 = 0; k2 < 3; k2++) {
+        var lst = karte[keys[f2 * 3 + k2]], sx = 0, sy = 0, sz = 0, ox = fn[f2 * 3], oy = fn[f2 * 3 + 1], oz = fn[f2 * 3 + 2];
+        for (var q = 0; q < lst.length; q++) { var g = lst[q], dt = fn[g * 3] * ox + fn[g * 3 + 1] * oy + fn[g * 3 + 2] * oz; if (dt > 0.77) { sx += fn[g * 3]; sy += fn[g * 3 + 1]; sz += fn[g * 3 + 2]; } }
+        var ln = Math.hypot(sx, sy, sz) || 1, o = (f2 * 3 + k2) * 6, px = d[f2 * 9 + k2 * 3], py = d[f2 * 9 + k2 * 3 + 1];
+        out[o] = px; out[o + 1] = py; out[o + 2] = d[f2 * 9 + k2 * 3 + 2]; out[o + 3] = sx / ln; out[o + 4] = sy / ln; out[o + 5] = sz / ln;
+        if (px < minx) { minx = px; } if (px > maxx) { maxx = px; } if (py < miny) { miny = py; } if (py > maxy) { maxy = py; }
+      }
+    }
+    return { daten: out, anzahl: n * 3, minx: minx, maxx: maxx, miny: miny, maxy: maxy };
+  }
+  function netzPruefen() {
+    var fd = fontDaten[zustand.schrift.id], t = text();
+    if (!fd || !fd.j) { return false; }
+    var k = zustand.schrift.id + '|' + t;
+    if (!netz || netz.key !== k) {
+      netz = netzBauen(fd.j, t); netz.key = k;
+      gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, netz.daten, gl.STATIC_DRAW);
+    }
+    return true;
+  }
+
+  function zeichneGL() {
+    groesse();
+    var W = canvas.width, H = canvas.height;
+    gl.viewport(0, 0, W, H);
+    var bg = [.2, .23, .27];
+    gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!G) { glStart(); }
+    if (!netzPruefen()) { return; }
+    var hMm = +hoehe.value * 10, dMm = +dicke.value, sk = hMm / 100, sz = dMm / 10;
+    var breite = (netz.maxx - netz.minx) * sk, hoch = (netz.maxy - netz.miny) * sk;
+    var cx = (netz.minx + netz.maxx) / 2, cy = netz.miny, cz = 5;
+    var fov = 0.55, asp = W / H, tn = Math.tan(fov / 2);
+    var dist = Math.max((hoch * 0.5) / tn, (breite * 0.5) / (tn * asp)) * 1.05 + breite * 0.12 + dMm * 1.2 + 10;
+    var yaw = ansicht.yaw, pit = ansicht.pitch, tgt = [0, hoch * 0.38, 0];
+    var eye = [tgt[0] + dist * Math.sin(yaw) * Math.cos(pit), tgt[1] + dist * Math.sin(pit), tgt[2] + dist * Math.cos(yaw) * Math.cos(pit)];
+    var vp = M4.mal(M4.persp(fov, asp, dist * 0.05, dist * 12), M4.blick(eye, tgt, [0, 1, 0]));
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+
+    // Boden mit weichem Schatten und Raster
+    var R = Math.max(breite, hoch) * 4 + 400;
+    gl.useProgram(G.pb);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.quad);
+    var aP = gl.getAttribLocation(G.pb, 'aP'); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 8, 0);
+    gl.uniformMatrix4fv(G.ub.vp, false, new Float32Array(vp)); gl.uniform1f(G.ub.r, R);
+    gl.uniform2f(G.ub.half, breite / 2, dMm / 2); gl.uniform1f(G.ub.soft, Math.max(hoch * 0.28, 25));
+    gl.uniform1f(G.ub.step, hMm >= 200 ? 100 : hMm >= 60 ? 50 : 20); gl.uniform3f(G.ub.bg, bg[0], bg[1], bg[2]); gl.uniform3f(G.ub.cam, eye[0], eye[1], eye[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disableVertexAttribArray(aP);
+
+    // Buchstaben
+    var c = hex(zustand.farbe[1]);
+    gl.useProgram(G.pl);
+    gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+    var aPos = gl.getAttribLocation(G.pl, 'aP'), aN = gl.getAttribLocation(G.pl, 'aN');
+    gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 24, 12);
+    gl.uniformMatrix4fv(G.ul.vp, false, new Float32Array(vp)); gl.uniform3f(G.ul.s, sk, sk, sz); gl.uniform3f(G.ul.c, cx, cy, cz);
+    gl.uniform3f(G.ul.col, Math.pow(c[0] / 255, 2.2) * 1.0 + .02, Math.pow(c[1] / 255, 2.2) * 1.0 + .02, Math.pow(c[2] / 255, 2.2) * 1.0 + .02);
+    gl.uniform3f(G.ul.cam, eye[0], eye[1], eye[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, netz.anzahl);
+    gl.disableVertexAttribArray(aPos); gl.disableVertexAttribArray(aN);
+  }
+  function zeichne() { if (gl) { zeichneGL(); } else { zeichne2d(); } }
+
   function schleife(ts) {
     if (ansicht.auto) { ansicht.t = ts / 1000; ansicht.yaw = Math.sin(ansicht.t * 0.7) * 0.75; ansicht.pitch = 0.2 + Math.sin(ansicht.t * 0.5) * 0.05; }
     zeichne();
@@ -171,6 +313,7 @@
   function laden(s) {
     if (geladen[s.id]) { return geladen[s.id]; }
     var p = document.fonts && document.fonts.load ? document.fonts.load(s.gew + ' 100px ' + s.fam, 'ÄÖÜäöüßAaBbHh').catch(function () {}) : Promise.resolve();
+    if (gl) { p = Promise.all([p, fontJson(s).catch(function () {})]); }
     geladen[s.id] = p; return p;
   }
 
@@ -200,8 +343,8 @@
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!zieht) { return; }
-    ansicht.yaw = Math.max(-1.15, Math.min(1.15, yaw0 + (e.clientX - x0) / 160));
-    if (e.pointerType === 'mouse') { ansicht.pitch = Math.max(-.45, Math.min(.6, pitch0 + (e.clientY - y0) / 220)); }
+    ansicht.yaw = gl ? yaw0 + (e.clientX - x0) / 140 : Math.max(-1.15, Math.min(1.15, yaw0 + (e.clientX - x0) / 160));
+    if (e.pointerType === 'mouse') { ansicht.pitch = Math.max(-.2, Math.min(1.2, pitch0 + (e.clientY - y0) / 200)); }
     requestAnimationFrame(zeichne);
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { zieht = false; }); });
