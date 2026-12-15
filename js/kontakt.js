@@ -31,6 +31,18 @@
         'Text: ' + g('text') + '\nSchrift: ' + g('schrift') + '\nBuchstabenhöhe: ' + g('hoehe') + ' cm\nDicke: ' + g('dicke') + ' mm\n' +
         'Gesamtbreite ca.: ' + g('breite') + ' cm\nMaterial: ' + g('material') + '\nFarbe: ' + g('farbe') + '\nStückzahl: ' + g('menge') + '\n\nWeitere Wünsche: ';
     }
+    // die im Schriftzugdesigner erzeugte STL-Datei automatisch anhängen
+    try {
+      var roh = sessionStorage.getItem('sz-stl'), eingabe = document.getElementById('f-dat');
+      if (roh && eingabe && typeof DataTransfer !== 'undefined') {
+        var d = JSON.parse(roh), bin = atob(d.daten), bytes = new Uint8Array(bin.length);
+        for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+        var dt = new DataTransfer(); dt.items.add(new File([bytes], d.name, { type: 'model/stl' }));
+        eingabe.files = dt.files;
+        eingabe.dispatchEvent(new Event('change'));
+        sessionStorage.removeItem('sz-stl');
+      }
+    } catch (x) { /* ohne Anhang weiter */ }
   })();
   art.addEventListener('change', umschalten);
   umschalten();

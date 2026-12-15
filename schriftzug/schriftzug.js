@@ -56,6 +56,23 @@
     anfrage.href = anfrageLink(m);
   }
 
+  var DATEI = { anton: 'anton', archivo: 'archivo-black', montserrat: 'montserrat-black', roboto: 'roboto-black', fira: 'fira-black', bitter: 'bitter-black', crimson: 'crimson-bold', comic: 'comic-bold' };
+  var stlText = function (t) { return (t || 'Schriftzug').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'Schriftzug'; };
+  // STL erzeugen und für das Kontaktformular zwischenspeichern, dann weiter zur Anfrage
+  anfrage.addEventListener('click', function (e) {
+    if (!window.SZ_STL || !window.fetch) { return; }
+    e.preventDefault();
+    var ziel = anfrage.href, m = masse(), t = text();
+    try { sessionStorage.removeItem('sz-stl'); } catch (x) { /* ignorieren */ }
+    anfrage.classList.add('laeuft');
+    fetch('fonts/' + DATEI[zustand.schrift.id] + '.json').then(function (r) { return r.json(); }).then(function (font) {
+      var netz = window.SZ_STL.erzeugeNetz(font, t, m.hoeheCm * 10, m.dickeMm);
+      var bytes = new Uint8Array(window.SZ_STL.binaerSTL(netz.dreiecke)), bin = '';
+      for (var i = 0; i < bytes.length; i += 8192) { bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); }
+      sessionStorage.setItem('sz-stl', JSON.stringify({ name: 'Schriftzug_' + stlText(t) + '_' + zahl(m.hoeheCm, 0) + 'cm.stl', daten: btoa(bin) }));
+    }).catch(function () { /* ohne STL weiter */ }).then(function () { location.href = ziel; });
+  });
+
   function anfrageLink(m) {
     var p = new URLSearchParams({
       schriftzug: '1', text: text(), schrift: zustand.schrift.name, hoehe: zahl(m.hoeheCm, 0), dicke: zahl(m.dickeMm, 0),
