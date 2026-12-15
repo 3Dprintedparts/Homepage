@@ -343,7 +343,7 @@
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!zieht) { return; }
-    ansicht.yaw = gl ? yaw0 + (e.clientX - x0) / 140 : Math.max(-1.15, Math.min(1.15, yaw0 + (e.clientX - x0) / 160));
+    ansicht.yaw = gl ? yaw0 - (e.clientX - x0) / 140 : Math.max(-1.15, Math.min(1.15, yaw0 + (e.clientX - x0) / 160));
     if (e.pointerType === 'mouse') { ansicht.pitch = Math.max(-.2, Math.min(1.2, pitch0 + (e.clientY - y0) / 200)); }
     requestAnimationFrame(zeichne);
   });
