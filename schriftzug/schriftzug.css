@@ -100,3 +100,10 @@ html[data-theme="dunkel"] .sz-wahl-liste [role=option][aria-selected="true"] { b
 .sz-schritte p { margin: 0; font-size: .97rem; line-height: 1.5; }
 html[data-theme="dunkel"] .sz-schritte li { background: #353b45; border-color: #4a525e; }
 html[data-theme="dunkel"] .sz-schritte li::before { background: #9fb0f5; color: #14171b; }
+
+.sz-beispiele { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.6rem 0 1rem; }
+@media (max-width: 700px) { .sz-beispiele { grid-template-columns: 1fr; } }
+.sz-beispiele figure { margin: 0; background: #fff; border: 1px solid var(--linie, #c9ccd2); border-radius: 10px; overflow: hidden; }
+.sz-beispiele img { display: block; width: 100%; height: auto; }
+.sz-beispiele figcaption { padding: .8rem 1rem 1rem; font-size: .97rem; line-height: 1.45; }
+html[data-theme="dunkel"] .sz-beispiele figure { background: #353b45; border-color: #4a525e; }

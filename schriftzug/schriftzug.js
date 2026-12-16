@@ -216,7 +216,7 @@
       'vec3 lit=amb+vec3(.95,.93,.9)*d1*.78+vec3(.5,.58,.75)*d2*.38+vec3(.4)*d3*.25;' +
       'vec3 c=uCol*lit;' +
       'vec3 H=normalize(L1+V);float sp=pow(max(dot(N,H),0.),48.)*.38;float fr=pow(1.-max(dot(N,V),0.),3.)*.14;' +
-      'c+=vec3(sp)+vec3(.55,.62,.75)*fr;gl_FragColor=vec4(pow(c,vec3(.95)),1.);}';
+      'c+=vec3(sp)+vec3(.55,.62,.75)*fr;gl_FragColor=vec4(pow(min(c*.9,vec3(1.)),vec3(1./2.2)),1.);}';
     var vsB = 'attribute vec2 aP;uniform mat4 uVP;uniform float uR;varying vec2 vP;void main(){vP=aP*uR;gl_Position=uVP*vec4(vP.x,0.,vP.y,1.);}';
     var fsB = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vP;uniform vec2 uHalf;uniform float uSoft;uniform float uStep;uniform float uR;uniform vec3 uBg;uniform vec3 uCam;' +
       'uniform vec3 uBase;uniform float uLn;uniform float uSh;void main(){vec3 base=uBase;' +
@@ -306,7 +306,7 @@
     gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 24, 0);
     gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(G.ul.vp, false, new Float32Array(vp)); gl.uniform3f(G.ul.s, sk, sk, sz); gl.uniform3f(G.ul.c, cx, cy, cz);
-    gl.uniform3f(G.ul.col, Math.pow(c[0] / 255, 2.2) * 1.0 + .02, Math.pow(c[1] / 255, 2.2) * 1.0 + .02, Math.pow(c[2] / 255, 2.2) * 1.0 + .02);
+    gl.uniform3f(G.ul.col, Math.pow(c[0] / 255, 2.2), Math.pow(c[1] / 255, 2.2), Math.pow(c[2] / 255, 2.2));
     gl.uniform3f(G.ul.cam, eye[0], eye[1], eye[2]);
     gl.drawArrays(gl.TRIANGLES, 0, netz.anzahl);
     gl.disableVertexAttribArray(aPos); gl.disableVertexAttribArray(aN);
