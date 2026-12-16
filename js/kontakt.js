@@ -37,7 +37,9 @@
     if (text && !text.value) {
       text.value = 'Anfrage aus dem 3D-Schriftzug-Konfigurator (freistehende 3D-gedruckte Buchstaben)\n\n' +
         'Text: ' + g('text') + '\nSchrift: ' + g('schrift') + '\nBuchstabenhöhe: ' + g('hoehe') + ' cm\nDicke: ' + g('dicke') + ' mm\n' +
-        'Gesamtbreite ca.: ' + g('breite') + ' cm\nMaterial: ' + g('material') + '\nFarbe: ' + g('farbe') + '\nStückzahl: ' + g('menge') + '\n\nWeitere Wünsche: ';
+        'Gesamtbreite ca.: ' + g('breite') + ' cm\nMaterial: ' + g('material') + '\nFarbe: ' + g('farbe') + '\nStückzahl: ' + g('menge') + '\n' +
+        'Befestigung: ' + (g('befestigung') === 'Schrauben' ? 'Aufhängen an Schrauben (Schlüsselloch-Aufnahme hinten in jedem Buchstaben)' : 'Klebepunkte') + '\n' +
+        (g('ohneauf') ? 'Hinweis: Bei den Buchstaben „' + g('ohneauf').split('').join('“, „') + '“ war im Entwurf kein Platz für die Aufnahme, Befestigung bitte abstimmen.\n' : '') + '\nWeitere Wünsche: ';
     }
     // die im 3D-Schriftzug-Konfigurator erzeugte STL-Datei automatisch anhängen
     try {

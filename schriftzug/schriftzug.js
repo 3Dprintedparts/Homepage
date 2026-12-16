@@ -55,7 +55,8 @@
   try { gl = canvas.getContext('webgl', { antialias: true, alpha: false }) || canvas.getContext('experimental-webgl', { antialias: true, alpha: false }); } catch (x) { gl = null; }
   if (!gl) { ctx = canvas.getContext('2d'); }
   var eingabe = el('sz-text'), hoehe = el('sz-hoehe'), dicke = el('sz-dicke'), material = el('sz-material'), menge = el('sz-menge');
-  var hoeheOut = el('sz-hoehe-out'), dickeOut = el('sz-dicke-out');
+  var hoeheOut = el('sz-hoehe-out'), dickeOut = el('sz-dicke-out'), befHinweis = el('sz-bef-hinweis');
+  function schrauben() { var r = document.querySelector('input[name=sz-bef]:checked'); return !!r && r.value === 'Schrauben'; }
   var schriftBox = el('sz-schriften'), farbBox = el('sz-farben'), farbName = el('sz-farbname'), masseBox = el('sz-masse'), anfrage = el('sz-anfrage');
   var reduziert = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -113,18 +114,21 @@
     try { sessionStorage.removeItem('sz-stl'); } catch (x) { /* ignorieren */ }
     anfrage.classList.add('laeuft');
     fontJson(zustand.schrift).then(function (font) {
-      var netz = window.SZ_STL.erzeugeNetz(font, t, m.hoeheCm * 10, m.dickeMm);
+      var sraub = schrauben(), netz = window.SZ_STL.erzeugeNetz(font, t, m.hoeheCm * 10, m.dickeMm, { aufnahme: sraub });
+      if (sraub && netz.ohneAufnahme.length) { var u = new URL(ziel, location.href); u.searchParams.set('ohneauf', netz.ohneAufnahme.filter(function (c, i, a) { return a.indexOf(c) === i; }).join('')); ziel = u.href; }
       var bytes = new Uint8Array(window.SZ_STL.binaerSTL(netz.dreiecke)), bin = '';
       for (var i = 0; i < bytes.length; i += 8192) { bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); }
-      sessionStorage.setItem('sz-stl', JSON.stringify({ name: 'Schriftzug_' + stlText(t) + '_' + zahl(m.hoeheCm, 0) + 'cm.stl', daten: btoa(bin) }));
+      sessionStorage.setItem('sz-stl', JSON.stringify({ name: 'Schriftzug_' + stlText(t) + '_' + zahl(m.hoeheCm, 0) + 'cm' + (sraub ? '_Schrauben' : '') + '.stl', daten: btoa(bin) }));
     }).catch(function () { /* ohne STL weiter */ }).then(function () { location.href = ziel; });
   });
 
   function anfrageLink(m) {
     var p = new URLSearchParams({
       schriftzug: '1', text: text(), schrift: zustand.schrift.name, hoehe: zahl(m.hoeheCm, 0), dicke: zahl(m.dickeMm, 0),
-      breite: zahl(m.breiteCm, 1), material: material.value, farbe: zustand.farbe[0], menge: menge.value || '1'
+      breite: zahl(m.breiteCm, 1), material: material.value, farbe: zustand.farbe[0], menge: menge.value || '1',
+      befestigung: schrauben() ? 'Schrauben' : 'Klebepunkte'
     });
+    if (schrauben() && netz && netz.ohne && netz.ohne.length) { p.set('ohneauf', netz.ohne.filter(function (c, i, a) { return a.indexOf(c) === i; }).join('')); }
     return '../kontakt/index.html?' + p.toString();
   }
 
@@ -233,8 +237,8 @@
   }
 
   // Netz bei Text-/Schriftwechsel (Höhe 100 mm, Dicke 10 mm; später nur skaliert) mit geglätteten Seitenwänden
-  function netzBauen(font, t) {
-    var r = window.SZ_STL.erzeugeNetz(font, t, 100, 10), d = r.dreiecke, n = d.length / 9, fn = new Float32Array(n * 3), karte = {};
+  function netzBauen(font, t, echt) {
+    var r = echt ? window.SZ_STL.erzeugeNetz(font, t, echt.h, echt.d, { aufnahme: true }) : window.SZ_STL.erzeugeNetz(font, t, 100, 10), d = r.dreiecke, n = d.length / 9, fn = new Float32Array(n * 3), karte = {};
     function key(i) { return Math.round(d[i] * 400) + ',' + Math.round(d[i + 1] * 400) + ',' + Math.round(d[i + 2] * 400); }
     var keys = new Array(n * 3);
     for (var f = 0; f < n; f++) {
@@ -253,17 +257,29 @@
         if (px < minx) { minx = px; } if (px > maxx) { maxx = px; } if (py < miny) { miny = py; } if (py > maxy) { maxy = py; }
       }
     }
-    return { daten: out, anzahl: n * 3, minx: minx, maxx: maxx, miny: miny, maxy: maxy };
+    return { daten: out, anzahl: n * 3, minx: minx, maxx: maxx, miny: miny, maxy: maxy, echt: !!echt, ohne: r.ohneAufnahme || [] };
   }
   function netzPruefen() {
     var fd = fontDaten[zustand.schrift.id], t = text();
     if (!fd || !fd.j) { return false; }
-    var k = zustand.schrift.id + '|' + t;
+    var echt = schrauben() ? { h: +hoehe.value * 10, d: +dicke.value } : null;
+    var k = zustand.schrift.id + '|' + t + (echt ? '|' + echt.h + '|' + echt.d : '');
     if (!netz || netz.key !== k) {
-      netz = netzBauen(fd.j, t); netz.key = k;
+      netz = netzBauen(fd.j, t, echt); netz.key = k; hinweisSetzen();
       gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, netz.daten, gl.STATIC_DRAW);
     }
     return true;
+  }
+
+  function hinweisSetzen() {
+    if (!befHinweis) { return; }
+    var txt = '';
+    if (schrauben()) {
+      if (netz && netz.ohne && netz.ohne.length) { txt = 'Bei den Buchstaben „' + netz.ohne.filter(function (c, i, a) { return a.indexOf(c) === i; }).join('“, „') + '“ ist in dieser Größe kein Platz für die Aufnahme. Wir sprechen die Befestigung dann mit Ihnen ab. Mit größeren Buchstaben passt sie meist.'; }
+      else { txt = 'Die Schlüsselloch-Aufnahmen sind in der Vorschau auf der Rückseite zu sehen: einfach den Schriftzug um 180° drehen.'; }
+    }
+    befHinweis.textContent = txt; befHinweis.hidden = !txt;
+    anfrage.href = anfrageLink(masse());
   }
 
   function zeichneGL() {
@@ -275,7 +291,7 @@
     gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!G) { glStart(); }
     if (!netzPruefen()) { return; }
-    var hMm = +hoehe.value * 10, dMm = +dicke.value, sk = hMm / 100, sz = dMm / 10;
+    var hMm = +hoehe.value * 10, dMm = +dicke.value, sk = netz.echt ? 1 : hMm / 100, sz = netz.echt ? 1 : dMm / 10;
     var breite = (netz.maxx - netz.minx) * sk, hoch = (netz.maxy - netz.miny) * sk;
     var cx = (netz.minx + netz.maxx) / 2, cy = netz.miny, cz = 5;
     var fov = 0.55, asp = W / H, tn = Math.tan(fov / 2);
@@ -430,6 +446,13 @@
   // Bedienung
   [eingabe, hoehe, dicke].forEach(function (f) { f.addEventListener('input', function () { zeigeMasse(); neu(); }); });
   menge.addEventListener('input', zeigeMasse);
+  [].forEach.call(document.querySelectorAll('input[name=sz-bef]'), function (r) {
+    r.addEventListener('change', function () {
+      dicke.min = schrauben() ? '8' : '3';
+      if (schrauben() && +dicke.value < 8) { dicke.value = '8'; }
+      zeigeMasse(); hinweisSetzen(); neu();
+    });
+  });
   material.addEventListener('input', function () { if (lager.length) { farbenFuerMaterial(); } zeigeMasse(); });
   var zieht = false, x0 = 0, y0 = 0, yaw0 = 0, pitch0 = 0, zeiger = {}, pinch0 = 0, zoom0 = 1;
   function zeigerAnzahl() { return Object.keys(zeiger).length; }

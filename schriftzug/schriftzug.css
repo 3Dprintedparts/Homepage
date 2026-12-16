@@ -107,3 +107,13 @@ html[data-theme="dunkel"] .sz-schritte li::before { background: #9fb0f5; color: 
 .sz-beispiele img { display: block; width: 100%; height: auto; }
 .sz-beispiele figcaption { padding: .8rem 1rem 1rem; font-size: .97rem; line-height: 1.45; }
 html[data-theme="dunkel"] .sz-beispiele figure { background: #353b45; border-color: #4a525e; }
+
+.sz-bef { border: 0; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .55rem; }
+.sz-bef legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
+.sz-radio { display: flex !important; align-items: flex-start; gap: .7rem; border: 1px solid var(--linie, #9aa0a6); border-radius: 8px; padding: .7rem .8rem; cursor: pointer; font-weight: 400 !important; }
+.sz-radio input { margin-top: .25rem; flex: none; width: 1.1rem; height: 1.1rem; accent-color: #010080; }
+.sz-radio span { display: grid; gap: .15rem; }
+.sz-radio small { font-size: .88rem; line-height: 1.4; opacity: .85; }
+.sz-radio:has(input:checked) { outline: 3px solid #010080; outline-offset: -1px; }
+html[data-theme="dunkel"] .sz-radio:has(input:checked) { outline-color: #9fb0f5; }
+html[data-theme="dunkel"] .sz-radio input { accent-color: #9fb0f5; }
