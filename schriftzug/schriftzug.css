@@ -92,3 +92,11 @@ html[data-theme="dunkel"] .sz-wahl-liste [role=option][aria-selected="true"] { b
 .sz-leinwand:fullscreen { border-radius: 0; background: #14171c; }
 .sz-leinwand:fullscreen canvas { width: 100%; height: 100vh; aspect-ratio: auto; }
 .sz-hinweis { color: #7b8490; }
+
+.sz-schritte { list-style: none; counter-reset: sz; margin: 1.6rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+.sz-schritte li { counter-increment: sz; position: relative; background: #fff; border: 1px solid var(--linie, #c9ccd2); border-radius: 10px; padding: 1.1rem 1.2rem 1.2rem 4rem; }
+.sz-schritte li::before { content: counter(sz); position: absolute; left: 1.1rem; top: 1.1rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #010080; color: #fff; font-weight: 700; display: grid; place-items: center; }
+.sz-schritte h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.sz-schritte p { margin: 0; font-size: .97rem; line-height: 1.5; }
+html[data-theme="dunkel"] .sz-schritte li { background: #353b45; border-color: #4a525e; }
+html[data-theme="dunkel"] .sz-schritte li::before { background: #9fb0f5; color: #14171b; }
