@@ -2,14 +2,48 @@
 (function () {
   'use strict';
   var SCHRIFTEN = [
-    { id: 'anton', name: 'Anton', fam: '"SZ Anton"', gew: 400 },
-    { id: 'archivo', name: 'Archivo Black', fam: '"SZ Archivo Black"', gew: 400 },
-    { id: 'montserrat', name: 'Montserrat', fam: '"SZ Montserrat Black"', gew: 400 },
-    { id: 'roboto', name: 'Roboto', fam: '"SZ Roboto Black"', gew: 400 },
-    { id: 'fira', name: 'Fira Sans', fam: '"SZ Fira Black"', gew: 400 },
-    { id: 'bitter', name: 'Bitter (Serife)', fam: '"SZ Bitter Black"', gew: 400 },
-    { id: 'crimson', name: 'Crimson (Serife)', fam: '"SZ Crimson Bold"', gew: 400 },
-    { id: 'comic', name: 'Comic Relief', fam: '"SZ Comic Bold"', gew: 400 }
+    { id: 'anton', name: 'Anton', datei: 'anton', fam: '"SZ Anton"', gew: 400, gruppe: 'Kräftig & schmal' },
+    { id: 'bebas', name: 'Bebas Neue', datei: 'bebas', fam: '"SZ Bebas Neue"', gew: 400, gruppe: 'Kräftig & schmal' },
+    { id: 'oswald', name: 'Oswald', datei: 'oswald', fam: '"SZ Oswald"', gew: 400, gruppe: 'Kräftig & schmal' },
+    { id: 'staatliches', name: 'Staatliches', datei: 'staatliches', fam: '"SZ Staatliches"', gew: 400, gruppe: 'Kräftig & schmal' },
+    { id: 'archivo', name: 'Archivo Black', datei: 'archivo-black', fam: '"SZ Archivo Black"', gew: 400, gruppe: 'Modern' },
+    { id: 'montserrat', name: 'Montserrat', datei: 'montserrat-black', fam: '"SZ Montserrat Black"', gew: 400, gruppe: 'Modern' },
+    { id: 'roboto', name: 'Roboto', datei: 'roboto-black', fam: '"SZ Roboto Black"', gew: 400, gruppe: 'Modern' },
+    { id: 'fira', name: 'Fira Sans', datei: 'fira-black', fam: '"SZ Fira Black"', gew: 400, gruppe: 'Modern' },
+    { id: 'poppins', name: 'Poppins', datei: 'poppins', fam: '"SZ Poppins"', gew: 400, gruppe: 'Modern' },
+    { id: 'nunito', name: 'Nunito', datei: 'nunito', fam: '"SZ Nunito"', gew: 400, gruppe: 'Modern' },
+    { id: 'raleway', name: 'Raleway', datei: 'raleway', fam: '"SZ Raleway"', gew: 400, gruppe: 'Modern' },
+    { id: 'lato', name: 'Lato', datei: 'lato', fam: '"SZ Lato"', gew: 400, gruppe: 'Modern' },
+    { id: 'rubik', name: 'Rubik', datei: 'rubik', fam: '"SZ Rubik"', gew: 400, gruppe: 'Modern' },
+    { id: 'josefin', name: 'Josefin Sans', datei: 'josefin', fam: '"SZ Josefin Sans"', gew: 400, gruppe: 'Modern' },
+    { id: 'bitter', name: 'Bitter', datei: 'bitter-black', fam: '"SZ Bitter Black"', gew: 400, gruppe: 'Serifen' },
+    { id: 'crimson', name: 'Crimson', datei: 'crimson-bold', fam: '"SZ Crimson Bold"', gew: 400, gruppe: 'Serifen' },
+    { id: 'ultra', name: 'Ultra', datei: 'ultra', fam: '"SZ Ultra"', gew: 400, gruppe: 'Serifen' },
+    { id: 'playfair', name: 'Playfair Display', datei: 'playfair', fam: '"SZ Playfair Display"', gew: 400, gruppe: 'Serifen' },
+    { id: 'abril', name: 'Abril Fatface', datei: 'abril', fam: '"SZ Abril Fatface"', gew: 400, gruppe: 'Serifen' },
+    { id: 'alfaslab', name: 'Alfa Slab One', datei: 'alfaslab', fam: '"SZ Alfa Slab One"', gew: 400, gruppe: 'Serifen' },
+    { id: 'merriweather', name: 'Merriweather', datei: 'merriweather', fam: '"SZ Merriweather"', gew: 400, gruppe: 'Serifen' },
+    { id: 'cinzel', name: 'Cinzel', datei: 'cinzel', fam: '"SZ Cinzel"', gew: 400, gruppe: 'Serifen' },
+    { id: 'comic', name: 'Comic Relief', datei: 'comic-bold', fam: '"SZ Comic Bold"', gew: 400, gruppe: 'Rund & verspielt' },
+    { id: 'fredoka', name: 'Fredoka', datei: 'fredoka', fam: '"SZ Fredoka"', gew: 400, gruppe: 'Rund & verspielt' },
+    { id: 'lilita', name: 'Lilita One', datei: 'lilita', fam: '"SZ Lilita One"', gew: 400, gruppe: 'Rund & verspielt' },
+    { id: 'chewy', name: 'Chewy', datei: 'chewy', fam: '"SZ Chewy"', gew: 400, gruppe: 'Rund & verspielt' },
+    { id: 'bungee', name: 'Bungee', datei: 'bungee', fam: '"SZ Bungee"', gew: 400, gruppe: 'Auffällig' },
+    { id: 'luckiest', name: 'Luckiest Guy', datei: 'luckiest', fam: '"SZ Luckiest Guy"', gew: 400, gruppe: 'Auffällig' },
+    { id: 'bangers', name: 'Bangers', datei: 'bangers', fam: '"SZ Bangers"', gew: 400, gruppe: 'Auffällig' },
+    { id: 'paytone', name: 'Paytone One', datei: 'paytone', fam: '"SZ Paytone One"', gew: 400, gruppe: 'Auffällig' },
+    { id: 'blackops', name: 'Black Ops One', datei: 'blackops', fam: '"SZ Black Ops One"', gew: 400, gruppe: 'Auffällig' },
+    { id: 'orbitron', name: 'Orbitron', datei: 'orbitron', fam: '"SZ Orbitron"', gew: 400, gruppe: 'Retro & Technik' },
+    { id: 'pressstart', name: 'Press Start 2P', datei: 'pressstart', fam: '"SZ Press Start 2P"', gew: 400, gruppe: 'Retro & Technik' },
+    { id: 'fugaz', name: 'Fugaz One', datei: 'fugaz', fam: '"SZ Fugaz One"', gew: 400, gruppe: 'Retro & Technik' },
+    { id: 'lobster', name: 'Lobster', datei: 'lobster', fam: '"SZ Lobster"', gew: 400, gruppe: 'Schreibschrift' },
+    { id: 'pacifico', name: 'Pacifico', datei: 'pacifico', fam: '"SZ Pacifico"', gew: 400, gruppe: 'Schreibschrift' },
+    { id: 'dancing', name: 'Dancing Script', datei: 'dancing', fam: '"SZ Dancing Script"', gew: 400, gruppe: 'Schreibschrift' },
+    { id: 'satisfy', name: 'Satisfy', datei: 'satisfy', fam: '"SZ Satisfy"', gew: 400, gruppe: 'Schreibschrift' },
+    { id: 'kaushan', name: 'Kaushan Script', datei: 'kaushan', fam: '"SZ Kaushan Script"', gew: 400, gruppe: 'Schreibschrift' },
+    { id: 'caveat', name: 'Caveat', datei: 'caveat', fam: '"SZ Caveat"', gew: 400, gruppe: 'Handschrift' },
+    { id: 'marker', name: 'Permanent Marker', datei: 'marker', fam: '"SZ Permanent Marker"', gew: 400, gruppe: 'Handschrift' },
+    { id: 'amatic', name: 'Amatic SC', datei: 'amatic', fam: '"SZ Amatic SC"', gew: 400, gruppe: 'Handschrift' }
   ];
   var STANDARDFARBEN = [
     ['Schwarz', '#1f2126'], ['Weiß', '#f2f2ee'], ['Grau', '#8d939c'], ['Rot', '#d93a2e'], ['Orange', '#f0801c'],
@@ -44,11 +78,10 @@
     var breite = m.measureText(text()).width;
     return { cap: cap, breite: breite, f: 200 };
   }
-  var DATEI = { anton: 'anton', archivo: 'archivo-black', montserrat: 'montserrat-black', roboto: 'roboto-black', fira: 'fira-black', bitter: 'bitter-black', crimson: 'crimson-bold', comic: 'comic-bold' };
   var fontDaten = {};
   function fontJson(sch) {
     if (!fontDaten[sch.id]) {
-      fontDaten[sch.id] = { p: fetch('fonts/' + DATEI[sch.id] + '.json').then(function (r) { return r.json(); }).then(function (j) { fontDaten[sch.id].j = j; return j; }) };
+      fontDaten[sch.id] = { p: fetch('fonts/' + sch.datei + '.json').then(function (r) { return r.json(); }).then(function (j) { fontDaten[sch.id].j = j; return j; }) };
     }
     return fontDaten[sch.id].p;
   }
@@ -285,16 +318,52 @@
   function neu() { if (ansicht.auto) { return; } requestAnimationFrame(zeichne); }
 
   // Schriften und Farben aufbauen
-  SCHRIFTEN.forEach(function (s, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = s.name; b.style.fontFamily = s.fam + ', sans-serif'; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-    b.addEventListener('click', function () {
-      zustand.schrift = s;
-      [].forEach.call(schriftBox.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-      laden(s).then(function () { zeigeMasse(); neu(); });
-    });
-    schriftBox.appendChild(b);
+  function waehleSchrift(s) {
+    zustand.schrift = s;
+    knopfText.textContent = s.name; knopfText.style.fontFamily = s.fam + ', sans-serif';
+    [].forEach.call(liste.querySelectorAll('[role=option]'), function (o) { o.setAttribute('aria-selected', o.getAttribute('data-id') === s.id ? 'true' : 'false'); });
+    laden(s).then(function () { zeigeMasse(); neu(); });
+  }
+  var knopf = document.createElement('button'), knopfText = document.createElement('span'), liste = document.createElement('ul'), aktiv = -1;
+  knopf.type = 'button'; knopf.className = 'sz-wahl-knopf'; knopf.setAttribute('aria-haspopup', 'listbox'); knopf.setAttribute('aria-expanded', 'false'); knopf.setAttribute('aria-labelledby', 'sz-schrift-l sz-wahl-text');
+  knopfText.id = 'sz-wahl-text'; knopf.appendChild(knopfText); knopf.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>');
+  liste.className = 'sz-wahl-liste'; liste.setAttribute('role', 'listbox'); liste.setAttribute('aria-labelledby', 'sz-schrift-l'); liste.tabIndex = -1; liste.hidden = true;
+  var gruppe = '';
+  SCHRIFTEN.forEach(function (s) {
+    if (s.gruppe !== gruppe) { gruppe = s.gruppe; var h = document.createElement('li'); h.setAttribute('role', 'presentation'); h.className = 'sz-wahl-gruppe'; h.textContent = gruppe; liste.appendChild(h); }
+    var o = document.createElement('li'); o.setAttribute('role', 'option'); o.setAttribute('data-id', s.id); o.setAttribute('aria-selected', 'false'); o.id = 'sz-opt-' + s.id;
+    o.textContent = s.name; o.style.fontFamily = s.fam + ', sans-serif';
+    o.addEventListener('click', function () { waehleSchrift(s); schliessen(true); });
+    liste.appendChild(o);
   });
+  schriftBox.appendChild(knopf); schriftBox.appendChild(liste);
+  function optionen() { return [].slice.call(liste.querySelectorAll('[role=option]')); }
+  function markiere(i) {
+    var o = optionen(); if (!o.length) { return; }
+    aktiv = Math.max(0, Math.min(o.length - 1, i));
+    o.forEach(function (x, k) { x.classList.toggle('aktiv', k === aktiv); });
+    liste.setAttribute('aria-activedescendant', o[aktiv].id); o[aktiv].scrollIntoView({ block: 'nearest' });
+  }
+  function oeffnen() {
+    liste.hidden = false; knopf.setAttribute('aria-expanded', 'true');
+    var o = optionen(), cur = 0; o.forEach(function (x, k) { if (x.getAttribute('data-id') === zustand.schrift.id) { cur = k; } });
+    liste.focus(); markiere(cur);
+  }
+  function schliessen(fokus) { liste.hidden = true; knopf.setAttribute('aria-expanded', 'false'); if (fokus) { knopf.focus(); } }
+  knopf.addEventListener('click', function () { if (liste.hidden) { oeffnen(); } else { schliessen(true); } });
+  knopf.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); oeffnen(); } });
+  liste.addEventListener('keydown', function (e) {
+    var o = optionen();
+    if (e.key === 'ArrowDown') { e.preventDefault(); markiere(aktiv + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); markiere(aktiv - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); markiere(0); }
+    else if (e.key === 'End') { e.preventDefault(); markiere(o.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o[aktiv].click(); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { schliessen(e.key === 'Escape'); }
+  });
+  document.addEventListener('click', function (e) { if (!liste.hidden && !schriftBox.contains(e.target)) { schliessen(false); } });
+  knopfText.textContent = zustand.schrift.name; knopfText.style.fontFamily = zustand.schrift.fam + ', sans-serif';
+  liste.querySelector('[data-id="' + zustand.schrift.id + '"]').setAttribute('aria-selected', 'true');
   function farbenZeichnen() {
     farbBox.innerHTML = '';
     zustand.farben.forEach(function (f) {
