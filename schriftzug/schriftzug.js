@@ -393,7 +393,7 @@
   var lager = [];
   function farbenFuerMaterial() {
     var typ = material.value, gesehen = {}, liste = [];
-    lager.forEach(function (f) { if (f.typ === typ && !gesehen[f.hex]) { gesehen[f.hex] = 1; liste.push([f.name, f.hex]); } });
+    lager.forEach(function (f) { if (f.typ === typ && !gesehen[f.hex + f.name]) { gesehen[f.hex + f.name] = 1; liste.push([f.name, f.hex]); } });
     if (!liste.length) { return; }
     var alt = zustand.farbe && zustand.farbe[1];
     zustand.farben = liste.slice(0, 60);
@@ -401,14 +401,22 @@
       zustand.farben.filter(function (f) { var c = hex(f[1]); return (c[0] + c[1] + c[2]) / 3 > 90; })[0] || zustand.farben[0];
     farbenZeichnen(); zeigeMasse(); neu();
   }
+  function hexNorm(h) {
+    h = String(h || '').trim(); if (!/^#[0-9a-f]{3,8}$/i.test(h)) { return ''; }
+    if (h.length === 4 || h.length === 5) { h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; }
+    return h.length >= 7 ? h.slice(0, 7).toLowerCase() : '';
+  }
   function sortiment() {
-    fetch('../api/filament-bestand.php', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok || !d.filamente) { return; }
+    // gleiche Quelle und gleiche Auswahl wie der Filament-Shop: Artikel mit Bestand und Preis
+    fetch('/api/filament-bestand.php?liste', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) { throw new Error('HTTP'); } return r.json(); }).then(function (d) {
+      if (!d || d.ok !== true || !Array.isArray(d.filamente)) { return; }
       d.filamente.forEach(function (f) {
-        if (!f.farbwert || !/^#[0-9a-f]{6}$/i.test(f.farbwert) || +f.bestand <= 0) { return; }
-        var typ = String(f.typ || '').trim(); if (!typ) { return; }
-        var name = String(f.farbe || f.name || 'Farbe').split('|')[0].replace(/^(Eco)?(PLA|PETG|ABS|ASA|TPU)\s+Filament\s*/i, '').trim() || 'Farbe';
-        lager.push({ typ: typ, hex: f.farbwert.toLowerCase(), name: name });
+        if (!f || !f.nr || (parseInt(f.bestand, 10) || 0) <= 0 || !(Number(f.preis) > 0)) { return; }
+        var farbwert = hexNorm(f.farbwert), typ = String(f.typ || '').trim() || 'Filament';
+        if (!farbwert) { return; }
+        var roh = String(f.farbe || '').trim() || String(f.name || '').split('|')[0].trim();
+        var name = roh.replace(/^(Eco)?(PLA|PETG|ABS|ASA|TPU)\+?\s*(Filament)?\s*/i, '').replace(/^Filament\s+/i, '').trim() || roh || 'Farbe';
+        lager.push({ typ: typ, hex: farbwert, name: name });
       });
       var zaehl = {}; lager.forEach(function (f) { zaehl[f.typ] = (zaehl[f.typ] || 0) + 1; });
       var typen = Object.keys(zaehl).sort(function (a, b) { return zaehl[b] - zaehl[a] || a.localeCompare(b, 'de'); });
