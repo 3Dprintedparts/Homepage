@@ -311,7 +311,7 @@
   function erzeugeNetz(schrift, text, hoeheMm, dickeMm, opt) {
     opt = opt || {};
     var f = hoeheMm / schrift.cap, tol = 0.03 / f, x = 0, out = [], ohne = [], mit = 0;
-    var breite = 0, tiefe = Math.max(2, Math.min(6, dickeMm - 2.5));
+    var teile = [], breite = 0, tiefe = Math.max(2, Math.min(6, dickeMm - 2.5));
     for (var i = 0; i < text.length; i++) {
       var ch = text[i], g = schrift.g[ch] || schrift.g[' '] || [schrift.upm * 0.3, ''];
       if (g[1]) {
@@ -319,10 +319,11 @@
         var K = null;
         if (opt.aufnahme && dickeMm >= 6) { K = aufnahmeSuchen(k); if (K) { mit++; } else { ohne.push(ch); } }
         buchstabeNetz(k, dickeMm, out, K, tiefe);
+        teile.push({ i: i, ende: out.length / 9 });
       }
       x += g[0]; breite = x * f;
     }
-    return { dreiecke: out, breite: breite, anzahl: out.length / 9, ohneAufnahme: ohne, mitAufnahme: mit };
+    return { dreiecke: out, breite: breite, anzahl: out.length / 9, ohneAufnahme: ohne, mitAufnahme: mit, teile: teile };
   }
 
   root.SZ_STL = { erzeugeNetz: erzeugeNetz, binaerSTL: binaerSTL, _intern: { pfadZuKonturen: pfadZuKonturen } };

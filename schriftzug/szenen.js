@@ -126,7 +126,7 @@ haustuer:o=>({fov:40,auge:[-450,1150,3700],ziel:[0,1080,0],licht:[.55,-.5,-.67],
   M.box(-120,1500,-97,260,34,6,'#b8bcc2',3);
   M.box(0,10,330,900,20,520,'#5b5750',0);
   M.cyl(-900,0,330,150,115,360,'#b5653f',0,32);busch(M,-900,640,330,230,7);
-  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,680,200,40),d:o.d,x:0,y:1850,z:-98,farben:[o.farbe]});
+  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,680,200,40),d:o.d,x:0,y:1850,z:-98,farben:o.farben||[o.farbe]});
   await M.letters({text:'14',fnt:o.fnt,h:100,d:8,x:860,y:1500,z:0,farben:[o.hell?'#2b2e35':'#2b2e35']});}}),
 kinderzimmer:o=>({fov:40,auge:[-350,1150,3400],ziel:[0,1130,0],licht:[.55,-.45,-.7],mitte:[0,1100,300],ausdehnung:2400,
  async bauen(M){M.box(0,1500,-100,9000,3000,200,o.hell?'#46606a':'#cfe6dc',1);M.box(0,-50,1500,9000,100,4400,'#b08a5e',2);M.box(0,45,10,9000,90,20,'#f4f2ee',0);
@@ -134,19 +134,19 @@ kinderzimmer:o=>({fov:40,auge:[-350,1150,3400],ziel:[0,1130,0],licht:[.55,-.45,-
   M.box(900,780,220,150,150,150,'#e0589a',0);M.box(1100,745,200,120,120,120,'#5fb4e0',0);M.box(1320,730,230,200,90,160,'#f2c431',0);
   M.sph(1270,880,240,60,'#a47148',0);M.sph(1270,960,240,42,'#a47148',0);
   M.cyl(-1350,0,250,16,16,1500,'#444a52',3,24);M.cyl(-1350,0,250,120,120,24,'#444a52',3,32);M.cyl(-1350,1450,250,170,115,260,'#f2e6c8',0,40);
-  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,900,320,60),d:o.d,x:-100,y:1450,z:0,farben:[o.farbe]});}}),
+  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,900,320,60),d:o.d,x:-100,y:1450,z:0,farben:o.farben||[o.farbe]});}}),
 wohnzimmer:o=>({fov:40,auge:[-500,1100,3700],ziel:[0,1000,0],licht:[.55,-.45,-.7],mitte:[0,1000,300],ausdehnung:2400,
  async bauen(M){M.box(0,1500,-100,9000,3000,200,o.hell?'#4a4e56':'#ddd7cd',1);M.box(0,-50,1500,9000,100,4400,'#a67c52',2);M.box(0,45,10,9000,90,20,'#f4f2ee',0);
   M.box(0,430,215,2000,540,430,'#a9794c',6);[-950,950].forEach(x=>{M.box(x,80,60,40,160,40,'#2b2b2b',0);M.box(x,80,370,40,160,40,'#2b2b2b',0)});
   [-333,333].forEach(x=>M.box(x,430,432,6,500,4,'#6e4a2a',0));[-170,170,500].forEach(x=>M.box(x,640,438,60,10,10,'#d8d4cc',3));
   M.cyl(650,700,220,95,50,330,'#e9e5dc',0,40);M.cyl(650,1030,220,50,36,60,'#e9e5dc',0,40);
   M.cyl(-720,700,200,70,70,20,'#2b2b2b',0,32);M.cyl(-720,720,200,16,16,210,'#2b2b2b',0,16);M.cyl(-720,900,200,150,115,230,'#f1ece1',0,40);
-  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,1300,320,60),d:o.d,x:0,y:1500,z:0,farben:[o.farbe]});}}),
+  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,1300,320,60),d:o.d,x:0,y:1500,z:0,farben:o.farben||[o.farbe]});}}),
 buero:o=>({fov:40,auge:[600,1150,3700],ziel:[0,1050,0],licht:[.55,-.45,-.7],mitte:[0,1050,300],ausdehnung:2500,
  async bauen(M){M.box(0,1500,-100,9000,3000,200,o.hell?'#3a3f46':'#dcdcd8',1);M.box(0,-50,1500,9000,100,4400,'#6c6f74',7);M.box(0,45,10,9000,90,20,o.hell?'#2c3036':'#bdbdb8',0);
   M.box(0,500,500,2200,1000,500,'#ecebe7',0);M.box(0,1020,500,2340,40,580,'#c9a46e',6);M.box(0,60,760,2100,40,6,'#bfc3c8',3);
   M.cyl(1600,0,300,170,140,420,'#2b2e35',0,40);busch(M,1600,760,300,260,11);
-  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,1400,260,60),d:o.d,x:0,y:1700,z:0,farben:[o.farbe]});}})
+  await M.letters({text:o.text,fnt:o.fnt,h:groesse(o,1400,260,60),d:o.d,x:0,y:1700,z:0,farben:o.farben||[o.farbe]});}})
 };
 window.SZ_SZENEN={rendern:function(name,o,w,ss){const s=SZ[name](o);s.w=w;s.ss=ss;return rendern(s)}};
 })();

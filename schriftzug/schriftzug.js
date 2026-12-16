@@ -60,7 +60,7 @@
   var schriftBox = el('sz-schriften'), farbBox = el('sz-farben'), farbName = el('sz-farbname'), masseBox = el('sz-masse'), anfrage = el('sz-anfrage');
   var reduziert = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var zustand = { schrift: SCHRIFTEN[0], farbe: STANDARDFARBEN[7], farben: STANDARDFARBEN.slice() };
+  var zustand = { schrift: SCHRIFTEN[0], farbe: STANDARDFARBEN[7], farben: STANDARDFARBEN.slice(), einzel: false, ef: [], sel: 0 };
   var ansicht = { yaw: 0.45, pitch: 0.2, auto: !reduziert, t: 0, zoom: 1, hg: 'auto' };
   var geladen = {};
 
@@ -68,6 +68,15 @@
   function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
   function schriftString(px) { return zustand.schrift.gew + ' ' + px + 'px ' + zustand.schrift.fam + ', sans-serif'; }
 
+  // Farbe je Buchstabe (Index im Text); ohne Einzelfärbung überall die Grundfarbe
+  function buchFarbe(i) { return zustand.einzel && zustand.ef[i] ? zustand.ef[i] : zustand.farbe; }
+  function aktFarbe() { return zustand.einzel ? buchFarbe(zustand.sel) : zustand.farbe; }
+  function helligkeit() {
+    var t = (eingabe.value || '').replace(/\s+/g, ' ').trim(), s = 0, n = 0;
+    for (var i = 0; i < t.length; i++) { if (t[i] !== ' ') { var c = hex(buchFarbe(i)[1]); s += (c[0] + c[1] + c[2]) / 3; n++; } }
+    return n ? s / n : 0;
+  }
+  function farbenListe() { var t = (eingabe.value || '').replace(/\s+/g, ' ').trim(), r = []; for (var i = 0; i < t.length; i++) { r.push(buchFarbe(i)[1]); } return r; }
   function text() { return (eingabe.value || '').replace(/\s+/g, ' ').trim() || ' '; }
 
   // Maße: Buchstabenhöhe = Höhe der Versalien (H) in cm
@@ -129,6 +138,11 @@
       breite: zahl(m.breiteCm, 1), material: material.value, farbe: zustand.farbe[0], menge: menge.value || '1',
       befestigung: schrauben() ? 'Schrauben' : 'Klebepunkte'
     });
+    if (zustand.einzel && zustand.ef.some(Boolean)) {
+      var tt = text(), lst = [];
+      for (var bi = 0; bi < tt.length; bi++) { if (tt[bi] !== ' ') { lst.push(tt[bi] + ' = ' + buchFarbe(bi)[0]); } }
+      p.set('bf', lst.join(', '));
+    }
     if (schrauben() && netz && netz.ohne && netz.ohne.length) { p.set('ohneauf', netz.ohne.filter(function (c, i, a) { return a.indexOf(c) === i; }).join('')); }
     return '../kontakt/index.html?' + p.toString();
   }
@@ -258,7 +272,7 @@
         if (px < minx) { minx = px; } if (px > maxx) { maxx = px; } if (py < miny) { miny = py; } if (py > maxy) { maxy = py; }
       }
     }
-    return { daten: out, anzahl: n * 3, minx: minx, maxx: maxx, miny: miny, maxy: maxy, echt: !!echt, ohne: r.ohneAufnahme || [] };
+    return { daten: out, anzahl: n * 3, minx: minx, maxx: maxx, miny: miny, maxy: maxy, echt: !!echt, ohne: r.ohneAufnahme || [], teile: r.teile || [] };
   }
   function netzPruefen() {
     var fd = fontDaten[zustand.schrift.id], t = text();
@@ -287,7 +301,7 @@
     groesse();
     var W = canvas.width, H = canvas.height;
     gl.viewport(0, 0, W, H);
-    var hc = hex(zustand.farbe[1]), hell = (hc[0] + hc[1] + hc[2]) / 3 > 200, dunkelModus = ansicht.hg === 'auto' ? hell : ansicht.hg === 'dunkel';
+    var hell = helligkeit() > 200, dunkelModus = ansicht.hg === 'auto' ? hell : ansicht.hg === 'dunkel';
     var bg = dunkelModus ? [.2, .23, .27] : [.93, .94, .955];
     gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!G) { glStart(); }
@@ -323,9 +337,12 @@
     gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 24, 0);
     gl.enableVertexAttribArray(aN); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 24, 12);
     gl.uniformMatrix4fv(G.ul.vp, false, new Float32Array(vp)); gl.uniform3f(G.ul.s, sk, sk, sz); gl.uniform3f(G.ul.c, cx, cy, cz);
-    gl.uniform3f(G.ul.col, Math.pow(c[0] / 255, 2.2), Math.pow(c[1] / 255, 2.2), Math.pow(c[2] / 255, 2.2));
     gl.uniform3f(G.ul.cam, eye[0], eye[1], eye[2]);
-    gl.drawArrays(gl.TRIANGLES, 0, netz.anzahl);
+    function farbSetzen(c) { gl.uniform3f(G.ul.col, Math.pow(c[0] / 255, 2.2), Math.pow(c[1] / 255, 2.2), Math.pow(c[2] / 255, 2.2)); }
+    if (zustand.einzel && netz.teile.length) {
+      var von = 0;
+      netz.teile.forEach(function (tl) { farbSetzen(hex(buchFarbe(tl.i)[1])); gl.drawArrays(gl.TRIANGLES, von * 3, (tl.ende - von) * 3); von = tl.ende; });
+    } else { farbSetzen(c); gl.drawArrays(gl.TRIANGLES, 0, netz.anzahl); }
     gl.disableVertexAttribArray(aPos); gl.disableVertexAttribArray(aN);
   }
   function zeichne() { if (gl) { zeichneGL(); } else { zeichne2d(); } }
@@ -384,20 +401,49 @@
   document.addEventListener('click', function (e) { if (!liste.hidden && !schriftBox.contains(e.target)) { schliessen(false); } });
   knopfText.textContent = zustand.schrift.name; knopfText.style.fontFamily = zustand.schrift.fam + ', sans-serif';
   liste.querySelector('[data-id="' + zustand.schrift.id + '"]').setAttribute('aria-selected', 'true');
+  var einzelBox = el('sz-einzel-box'), chips = el('sz-buchstaben'), einzelPruef = el('sz-einzel');
+  function chipsZeichnen() {
+    if (!einzelBox) { return; }
+    var t = (eingabe.value || '').replace(/\s+/g, ' ').trim();
+    if (!t || t[zustand.sel] === ' ' || zustand.sel >= t.length) { zustand.sel = Math.max(0, t.search(/\S/)); }
+    chips.innerHTML = '';
+    for (var i = 0; i < t.length; i++) {
+      if (t[i] === ' ') { var sp = document.createElement('span'); sp.style.width = '.6rem'; chips.appendChild(sp); continue; }
+      (function (idx) {
+        var f = buchFarbe(idx), c = hex(f[1]), b = document.createElement('button');
+        b.type = 'button'; b.textContent = t[idx]; b.style.background = f[1]; b.style.color = (c[0] + c[1] + c[2]) / 3 > 150 ? '#111' : '#fff';
+        b.title = f[0]; b.setAttribute('aria-label', 'Buchstabe ' + t[idx] + ', Farbe ' + f[0]); b.setAttribute('aria-pressed', idx === zustand.sel ? 'true' : 'false');
+        b.addEventListener('click', function () { zustand.sel = idx; chipsZeichnen(); farbenZeichnen(); });
+        chips.appendChild(b);
+      })(i);
+    }
+    zeigeMasse(); neu();
+  }
+  if (einzelPruef) {
+    einzelPruef.addEventListener('change', function () {
+      zustand.einzel = einzelPruef.checked; einzelBox.hidden = !zustand.einzel;
+      if (zustand.einzel) { chipsZeichnen(); }
+      farbenZeichnen(); zeigeMasse(); neu();
+    });
+    el('sz-alle').addEventListener('click', function () { zustand.farbe = buchFarbe(zustand.sel); zustand.ef = []; chipsZeichnen(); farbenZeichnen(); });
+    eingabe.addEventListener('input', function () { if (zustand.einzel) { chipsZeichnen(); } });
+  }
   function farbenZeichnen() {
     farbBox.innerHTML = '';
     zustand.farben.forEach(function (f) {
       var b = document.createElement('button');
       b.type = 'button'; b.style.background = f[1]; b.title = f[0]; b.setAttribute('aria-label', f[0]);
-      b.setAttribute('aria-pressed', f[1] === zustand.farbe[1] && f[0] === zustand.farbe[0] ? 'true' : 'false');
+      var af = aktFarbe();
+      b.setAttribute('aria-pressed', f[1] === af[1] && f[0] === af[0] ? 'true' : 'false');
       b.addEventListener('click', function () {
-        zustand.farbe = f; farbName.textContent = f[0];
+        if (zustand.einzel) { zustand.ef[zustand.sel] = f; chipsZeichnen(); } else { zustand.farbe = f; }
+        farbName.textContent = f[0];
         [].forEach.call(farbBox.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
         zeigeMasse(); neu();
       });
       farbBox.appendChild(b);
     });
-    farbName.textContent = zustand.farbe[0];
+    farbName.textContent = aktFarbe()[0];
   }
   function laden(s) {
     if (geladen[s.id]) { return geladen[s.id]; }
@@ -416,6 +462,8 @@
     zustand.farben = liste.slice(0, 60);
     zustand.farbe = zustand.farben.filter(function (f) { return f[1] === alt; })[0] ||
       zustand.farben.filter(function (f) { var c = hex(f[1]); return (c[0] + c[1] + c[2]) / 3 > 90; })[0] || zustand.farben[0];
+    zustand.ef = zustand.ef.map(function (f) { return f && zustand.farben.some(function (g) { return g[1] === f[1]; }) ? f : null; });
+    if (zustand.einzel) { chipsZeichnen(); }
     farbenZeichnen(); zeigeMasse(); neu();
   }
   function hexNorm(h) {
@@ -485,7 +533,7 @@
   wz('sz-minus', function () { zoomSetzen(ansicht.zoom / 1.25); });
   wz('sz-reset', function () { ansicht.zoom = 1; ansicht.yaw = 0.45; ansicht.pitch = 0.2; ansicht.auto = false; requestAnimationFrame(zeichne); });
   wz('sz-hg', function () {
-    var hc = hex(zustand.farbe[1]), aktuellDunkel = ansicht.hg === 'auto' ? (hc[0] + hc[1] + hc[2]) / 3 > 200 : ansicht.hg === 'dunkel';
+    var aktuellDunkel = ansicht.hg === 'auto' ? helligkeit() > 200 : ansicht.hg === 'dunkel';
     ansicht.hg = aktuellDunkel ? 'hell' : 'dunkel'; if (!ansicht.auto) { requestAnimationFrame(zeichne); }
   });
   var leinwand = canvas.parentNode, vollKnopf = wz('sz-voll', function () {
@@ -502,13 +550,13 @@
   function beispielePlanen() {
     if (!gl || !window.SZ_SZENEN || !bsp.figs.length || !bsp.sichtbar) { return; }
     var t = (eingabe.value || '').replace(/\s+/g, ' ').trim();
-    var c = hex(zustand.farbe[1]), key = [t, zustand.schrift.id, zustand.farbe[1], Math.min(+dicke.value, 20)].join('|');
+    var fl = farbenListe(), key = [t, zustand.schrift.id, fl.join(','), Math.min(+dicke.value, 20)].join('|');
     if (!t || key === bsp.schluessel) { return; }
     window.clearTimeout(bsp.timer);
     bsp.timer = window.setTimeout(function () {
       bsp.schluessel = key; var nr = ++bsp.nr;
       fontJson(zustand.schrift).then(function (font) {
-        var o = { text: t, fnt: font, farbe: zustand.farbe[1], d: Math.min(+dicke.value, 20), hell: (c[0] + c[1] + c[2]) / 3 > 150 };
+        var o = { text: t, fnt: font, farbe: zustand.farbe[1], farben: fl, d: Math.min(+dicke.value, 20), hell: helligkeit() > 150 };
         var breit = window.innerWidth < 700 ? 900 : 1200, ss = window.innerWidth < 700 ? 1 : 1.5;
         return bsp.figs.reduce(function (p, fig) {
           return p.then(function () {
