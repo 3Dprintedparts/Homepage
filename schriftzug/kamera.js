@@ -25,13 +25,14 @@
   knopf.addEventListener('click', function () {
     var daten = window.SZ_KAM.daten(), ov = document.createElement('div'), strom = null, zu = false;
     ov.className = 'sz-kam'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Schriftzug an der Wand ansehen');
-    ov.innerHTML = '<video playsinline autoplay muted></video><canvas></canvas><div class="sz-kam-a4">A4 (21 × 29,7 cm)</div><div class="sz-kam-fehler" hidden></div>' +
-      '<div class="sz-kam-bed"><p>Kamera auf die Wand richten und ein A4-Blatt an die Wand halten. Mit dem Regler den gestrichelten Rahmen auf das Blatt abstimmen, dann zeigt der Schriftzug seine echte Größe. Mit dem Finger verschieben.</p>' +
-      '<div class="sz-kam-zeile"><label for="sz-kam-d">Abstand</label><input id="sz-kam-d" type="range" min="0.4" max="6" step="0.05" value="2"><output for="sz-kam-d"></output></div>' +
-      '<div class="sz-kam-knoepfe"><button type="button" id="sz-kam-a4">A4-Rahmen aus</button><button type="button" id="sz-kam-foto">Foto speichern</button><button type="button" class="zu" id="sz-kam-zu">Schließen</button></div></div>';
+    ov.innerHTML = '<video playsinline autoplay muted></video><canvas></canvas><div class="sz-kam-a4"></div><div class="sz-kam-fehler" hidden></div>' +
+      '<div class="sz-kam-bed"><p>Kamera auf die Wand richten und eine Bankkarte an die Wand halten. Den gestrichelten Rahmen über die Karte schieben und die Größe per Regler oder mit zwei Fingern angleichen. Dann hat der Schriftzug seine echte Größe. Den Schriftzug verschieben Sie mit einem Finger.</p>' +
+      '<div class="sz-kam-zeile"><label for="sz-kam-ref">Maßstab</label><select id="sz-kam-ref"><option value="85.6x54">Bankkarte</option><option value="210x297">A4-Blatt</option><option value="80x80">Lichtschalter (ca.)</option></select></div>' +
+      '<div class="sz-kam-zeile"><label for="sz-kam-d">Abstand</label><input id="sz-kam-d" type="range" min="0.4" max="6" step="0.05" value="1.5"><output for="sz-kam-d"></output></div>' +
+      '<div class="sz-kam-knoepfe"><button type="button" id="sz-kam-a4">Rahmen aus</button><button type="button" id="sz-kam-foto">Foto speichern</button><button type="button" class="zu" id="sz-kam-zu">Schließen</button></div></div>';
     document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden';
     var video = ov.querySelector('video'), cv = ov.querySelector('canvas'), a4 = ov.querySelector('.sz-kam-a4'), fehler = ov.querySelector('.sz-kam-fehler');
-    var regler = ov.querySelector('#sz-kam-d'), aus = ov.querySelector('output');
+    var ref = ov.querySelector('#sz-kam-ref'), regler = ov.querySelector('#sz-kam-d'), aus = ov.querySelector('output');
     var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true, preserveDrawingBuffer: true });
     var st = { off: null, n: 0, buf: null, prog: null, U: {}, A: {} }, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -70,8 +71,9 @@
       var cw = ov.clientWidth, ch = ov.clientHeight, D = +regler.value * 1000, F = brennweite(cw, ch), ppm = F / D;
       if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
       if (!st.off) { st.off = [cw / 2, ch * 0.4]; }
+      if (!rahmenPos) { rahmenPos = [cw * 0.08, ch * 0.12]; setzeRahmen(); }
       aus.textContent = (+regler.value).toFixed(2).replace('.', ',') + ' m';
-      a4.style.width = (210 * ppm) + 'px'; a4.style.height = (297 * ppm) + 'px';
+      var rm = ref.value.split('x'); a4.style.width = (+rm[0] * ppm) + 'px'; a4.style.height = (+rm[1] * ppm) + 'px'; a4.textContent = ref.options[ref.selectedIndex].text;
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.useProgram(st.prog); gl.bindBuffer(gl.ARRAY_BUFFER, st.buf);
       gl.enableVertexAttribArray(st.A.aP); gl.vertexAttribPointer(st.A.aP, 3, gl.FLOAT, false, 36, 0);
@@ -85,14 +87,34 @@
       gl.uniform1f(st.U.uSh, 0); gl.uniform1f(st.U.uSF, 0); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
       gl.drawArrays(gl.TRIANGLES, 0, st.n);
     }
-    regler.addEventListener('input', zeichne); window.addEventListener('resize', zeichne);
+    regler.addEventListener('input', zeichne); ref.addEventListener('change', zeichne); window.addEventListener('resize', zeichne);
     video.addEventListener('loadedmetadata', zeichne);
-    ov.querySelector('#sz-kam-a4').addEventListener('click', function (e) { a4.hidden = !a4.hidden; e.target.textContent = a4.hidden ? 'A4-Rahmen an' : 'A4-Rahmen aus'; });
+    ov.querySelector('#sz-kam-a4').addEventListener('click', function (e) { a4.hidden = !a4.hidden; e.target.textContent = a4.hidden ? 'Rahmen an' : 'Rahmen aus'; });
 
-    var zieh = null;
-    cv.addEventListener('pointerdown', function (e) { zieh = { x: e.clientX, y: e.clientY, o: st.off.slice() }; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', function (e) { if (zieh) { st.off = [zieh.o[0] + e.clientX - zieh.x, zieh.o[1] + e.clientY - zieh.y]; zeichne(); } });
-    ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { zieh = null; }); });
+    // Ziehen: Schriftzug (ein Finger), Referenzrahmen (am Rahmen), Abstand per Zwei-Finger-Geste
+    var zeiger = {}, geste = null, rahmenPos = null;
+    function anzahl() { return Object.keys(zeiger).length; }
+    function abstand2() { var k = Object.keys(zeiger); return Math.hypot(zeiger[k[0]].x - zeiger[k[1]].x, zeiger[k[0]].y - zeiger[k[1]].y); }
+    function setzeRahmen() { if (rahmenPos) { a4.style.left = rahmenPos[0] + 'px'; a4.style.top = rahmenPos[1] + 'px'; } }
+    ov.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.sz-kam-bed')) { return; }
+      zeiger[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { ov.setPointerCapture(e.pointerId); } catch (x) { /* ignorieren */ }
+      if (anzahl() === 1) {
+        var r = a4.getBoundingClientRect(), imR = !a4.hidden && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        geste = imR ? { art: 'rahmen', x: e.clientX, y: e.clientY, p: [r.left, r.top] } : { art: 'text', x: e.clientX, y: e.clientY, o: st.off.slice() };
+      } else if (anzahl() === 2) { geste = { art: 'zoom', d0: abstand2(), D0: +regler.value }; }
+    });
+    ov.addEventListener('pointermove', function (e) {
+      if (!zeiger[e.pointerId] || !geste) { return; }
+      zeiger[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (geste.art === 'zoom' && anzahl() >= 2) { regler.value = Math.max(0.4, Math.min(6, geste.D0 * geste.d0 / Math.max(10, abstand2()))); }
+      else if (geste.art === 'rahmen') { rahmenPos = [geste.p[0] + e.clientX - geste.x, geste.p[1] + e.clientY - geste.y]; setzeRahmen(); }
+      else if (geste.art === 'text') { st.off = [geste.o[0] + e.clientX - geste.x, geste.o[1] + e.clientY - geste.y]; }
+      zeichne();
+    });
+    function ende(e) { delete zeiger[e.pointerId]; geste = anzahl() === 1 ? (function () { var k = Object.keys(zeiger)[0], p = zeiger[k]; return { art: 'text', x: p.x, y: p.y, o: st.off.slice() }; })() : null; }
+    ov.addEventListener('pointerup', ende); ov.addEventListener('pointercancel', ende);
 
     ov.querySelector('#sz-kam-foto').addEventListener('click', function () {
       var cw = cv.width, ch = cv.height, o = document.createElement('canvas'); o.width = cw; o.height = ch;
