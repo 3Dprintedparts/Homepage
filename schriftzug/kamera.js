@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   var knopf = document.getElementById('sz-kamera');
-  if (!knopf || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { return; }
+  if (!knopf) { return; }
+  var kameraOk = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   var test = document.createElement('canvas'), okGl = false;
   try { okGl = !!(test.getContext('webgl') || test.getContext('experimental-webgl')); } catch (e) { okGl = false; }
   if (!okGl) { return; }
@@ -22,7 +23,7 @@
 
   function hex(c) { var n = parseInt(c.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
 
-  knopf.addEventListener('click', function () {
+  function kameraAnsicht() {
     var daten = window.SZ_KAM.daten(), ov = document.createElement('div'), strom = null, zu = false;
     ov.className = 'sz-kam'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Schriftzug an der Wand ansehen');
     ov.innerHTML = '<video playsinline autoplay muted></video><canvas></canvas><div class="sz-kam-a4"></div><div class="sz-kam-fehler" hidden></div>' +
@@ -129,5 +130,73 @@
       if (zu) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
       strom = s; video.srcObject = s; video.play().catch(function () {});
     }).catch(function () { fehler.hidden = false; fehler.textContent = 'Die Kamera ist nicht verfügbar oder der Zugriff wurde abgelehnt. Sie sehen den Schriftzug trotzdem in Originalgröße, aber ohne Kamerabild.'; ov.style.background = '#555'; });
-  });
+  }
+
+  // ---------- AR: Schriftzug als 3D-Modell (GLB) in Originalgröße an der Wand platzieren (Android: Scene Viewer/WebXR, iPhone: AR Quick Look) ----------
+  function glbBauen(daten, font) {
+    var r = window.SZ_SZENEN.teile(font, daten.text), sk = daten.hMm / 100, sz = daten.dMm / 10, P = [], N = [], C = [], i, o;
+    r.teile.forEach(function (t) {
+      var col = hex(daten.farben[t.i] || '#cccccc').map(function (v) { return Math.pow(v, 2.2); }), bx = (t.x - r.breite / 2) * sk, m = t.m;
+      for (i = 0; i < m.n; i++) {
+        o = i * 6;
+        P.push((m.daten[o] * sk + bx) / 1000, (m.daten[o + 1] * sk - daten.hMm / 2) / 1000, (m.daten[o + 2] * sz) / 1000);
+        N.push(m.daten[o + 3], m.daten[o + 4], m.daten[o + 5]); C.push(col[0], col[1], col[2]);
+      }
+    });
+    var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    for (i = 0; i < P.length; i += 3) { for (var k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], P[i + k]); mx[k] = Math.max(mx[k], P[i + k]); } }
+    var bin = new Float32Array(P.length * 3); bin.set(P, 0); bin.set(N, P.length); bin.set(C, P.length * 2);
+    var bytes = P.length * 4, n = P.length / 3;
+    var json = {
+      asset: { version: '2.0', generator: '3Dprintedparts' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name: 'Schriftzug' }],
+      meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1, COLOR_0: 2 }, material: 0, mode: 4 }] }],
+      materials: [{ pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.55 }, doubleSided: true }],
+      accessors: [
+        { bufferView: 0, componentType: 5126, count: n, type: 'VEC3', min: mn, max: mx },
+        { bufferView: 1, componentType: 5126, count: n, type: 'VEC3' },
+        { bufferView: 2, componentType: 5126, count: n, type: 'VEC3' }],
+      bufferViews: [0, 1, 2].map(function (j) { return { buffer: 0, byteOffset: j * bytes, byteLength: bytes, target: 34962 }; }),
+      buffers: [{ byteLength: bytes * 3 }]
+    };
+    var js = new TextEncoder().encode(JSON.stringify(json)), pad = (4 - js.length % 4) % 4, jb = new Uint8Array(js.length + pad).fill(32); jb.set(js);
+    var total = 12 + 8 + jb.length + 8 + bin.byteLength, buf = new ArrayBuffer(total), dv = new DataView(buf), u8 = new Uint8Array(buf), p = 0;
+    dv.setUint32(p, 0x46546C67, true); dv.setUint32(p + 4, 2, true); dv.setUint32(p + 8, total, true); p += 12;
+    dv.setUint32(p, jb.length, true); dv.setUint32(p + 4, 0x4E4F534A, true); u8.set(jb, p + 8); p += 8 + jb.length;
+    dv.setUint32(p, bin.byteLength, true); dv.setUint32(p + 4, 0x004E4942, true); u8.set(new Uint8Array(bin.buffer), p + 8);
+    return new Blob([buf], { type: 'model/gltf-binary' });
+  }
+  var mvLaden = null;
+  function modelViewerLaden() {
+    if (customElements.get('model-viewer')) { return Promise.resolve(); }
+    if (!mvLaden) {
+      mvLaden = new Promise(function (ok, nein) {
+        var s = document.createElement('script'); s.type = 'module'; s.src = 'vendor/model-viewer.min.js?v=1'; s.onload = function () { customElements.whenDefined('model-viewer').then(ok); }; s.onerror = nein; document.head.appendChild(s);
+      });
+    }
+    return mvLaden;
+  }
+  function arAnsicht() {
+    var daten = window.SZ_KAM.daten(), ov = document.createElement('div'), url = null;
+    ov.className = 'sz-ar'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Schriftzug in Ihrem Raum ansehen');
+    ov.innerHTML = '<div class="sz-ar-kopf"><b>In Ihrem Raum ansehen</b><button type="button" class="sz-ar-zu" aria-label="Schließen">✕</button></div><div class="sz-ar-ziel"><p class="sz-ar-status">Modell wird berechnet …</p></div>' +
+      '<div class="sz-ar-fuss"><p class="sz-ar-text">Tippen Sie auf „In Ihrem Raum ansehen“, richten Sie die Kamera auf die Wand und bewegen Sie das Handy langsam. Der Schriftzug erscheint in Originalgröße und lässt sich verschieben.</p><button type="button" class="knopf hell sz-ar-alt" hidden>Einfache Kamera-Ansicht</button></div>';
+    document.body.appendChild(ov); document.documentElement.style.overflow = 'hidden';
+    var ziel = ov.querySelector('.sz-ar-ziel'), status = ov.querySelector('.sz-ar-status'), alt = ov.querySelector('.sz-ar-alt');
+    function zu() { if (url) { URL.revokeObjectURL(url); } document.documentElement.style.overflow = ''; ov.remove(); window.removeEventListener('keydown', taste); }
+    function taste(e) { if (e.key === 'Escape') { zu(); } }
+    window.addEventListener('keydown', taste);
+    ov.querySelector('.sz-ar-zu').addEventListener('click', zu);
+    alt.addEventListener('click', function () { zu(); kameraAnsicht(); });
+    daten.font.then(function (font) { url = URL.createObjectURL(glbBauen(daten, font)); return modelViewerLaden(); }).then(function () {
+      var mv = document.createElement('model-viewer');
+      mv.setAttribute('src', url); mv.setAttribute('alt', '3D-Schriftzug ' + daten.text); mv.setAttribute('ar', ''); mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+      mv.setAttribute('ar-placement', 'wall'); mv.setAttribute('ar-scale', 'fixed'); mv.setAttribute('camera-controls', ''); mv.setAttribute('shadow-intensity', '0.9');
+      mv.setAttribute('interaction-prompt', 'none'); mv.setAttribute('exposure', '1.05'); mv.setAttribute('touch-action', 'pan-y');
+      mv.innerHTML = '<button slot="ar-button" type="button" class="knopf sz-ar-start">In Ihrem Raum ansehen</button>';
+      ziel.innerHTML = ''; ziel.appendChild(mv);
+      window.setTimeout(function () { if (!mv.canActivateAR) { alt.hidden = !kameraOk; ov.querySelector('.sz-ar-text').textContent = 'AR wird auf diesem Gerät oder in diesem Browser nicht unterstützt (iPhone: Safari, Android: Chrome). Sie sehen den Schriftzug hier in 3D, oder nutzen die einfache Kamera-Ansicht.'; } }, 2500);
+    }).catch(function () { status.textContent = 'Die AR-Ansicht konnte nicht geladen werden.'; alt.hidden = !kameraOk; });
+  }
+  knopf.textContent = 'In Ihrem Raum ansehen (AR)';
+  knopf.addEventListener('click', arAnsicht);
 })();
