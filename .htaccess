@@ -46,7 +46,7 @@ DirectoryIndex index.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
   # HSTS: Browser nutzen für 6 Monate nur noch HTTPS (ohne Unterdomains)
   Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
 </IfModule>
