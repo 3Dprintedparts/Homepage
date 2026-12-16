@@ -41,12 +41,12 @@
 @font-face{font-family:"SZ Permanent Marker";src:url(fonts/marker.woff) format("woff");font-display:swap}
 @font-face{font-family:"SZ Amatic SC";src:url(fonts/amatic.woff) format("woff");font-display:swap}
 
-.sz-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.sz-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.8rem; align-items: start; }
 @media (max-width: 900px) { .sz-grid { grid-template-columns: 1fr; } }
 .sz-buehne { position: sticky; top: 5.5rem; }
 @media (max-width: 900px) { .sz-buehne { position: static; } }
 .sz-leinwand { position: relative; border-radius: 10px; overflow: hidden; background: #14171c; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.sz-leinwand canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; touch-action: pan-y; cursor: grab; }
+.sz-leinwand canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: pan-y; cursor: grab; }
 .sz-leinwand canvas:active { cursor: grabbing; }
 .sz-hinweis { position: absolute; left: .8rem; bottom: .6rem; font-size: .78rem; color: #9aa3ad; pointer-events: none; }
 .sz-masse { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .95rem; }
@@ -82,3 +82,13 @@ html[data-theme="dunkel"] .sz-wahl-liste { background: #2b3038; color: #eef0f3; 
 html[data-theme="dunkel"] .sz-wahl-gruppe { color: #a9b0bb; }
 html[data-theme="dunkel"] .sz-wahl-liste [role=option].aktiv, html[data-theme="dunkel"] .sz-wahl-liste [role=option]:hover { background: #3a4150; }
 html[data-theme="dunkel"] .sz-wahl-liste [role=option][aria-selected="true"] { box-shadow: inset 3px 0 0 #9fb0f5; }
+
+@media (max-width: 900px) { .sz-leinwand canvas { aspect-ratio: 1 / 1; } }
+.sz-werkzeug { position: absolute; top: .6rem; right: .6rem; display: flex; gap: .35rem; }
+.sz-werkzeug button { width: 2.4rem; height: 2.4rem; border: 0; border-radius: 8px; background: rgba(20,23,28,.62); color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); }
+.sz-werkzeug button:hover { background: rgba(20,23,28,.85); }
+.sz-werkzeug button:focus-visible { outline: 3px solid #9fb0f5; outline-offset: 1px; }
+.sz-werkzeug button[hidden] { display: none; }
+.sz-leinwand:fullscreen { border-radius: 0; background: #14171c; }
+.sz-leinwand:fullscreen canvas { width: 100%; height: 100vh; aspect-ratio: auto; }
+.sz-hinweis { color: #7b8490; }

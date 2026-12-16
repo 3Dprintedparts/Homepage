@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../css/style.css?v=208">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/main.js?v=37" defer></script>
-<link rel="stylesheet" href="schriftzug.css?v=2">
+<link rel="stylesheet" href="schriftzug.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://www.3dprintedparts.de/"}, {"@type": "ListItem", "position": 2, "name": "3D-Schriftzug-Konfigurator", "item": "https://www.3dprintedparts.de/schriftzug/"}]}</script>
 </head>
 <body>
@@ -45,7 +45,8 @@
 <p class="lead">Gestalten Sie Ihren Schriftzug aus 3D-gedruckten Einzelbuchstaben: Text, Schrift, Größe und Farbe wählen, in 3D drehen und den Entwurf direkt anfragen.</p></div></section>
 <section class="abschnitt"><div class="huelle"><div class="sz-grid">
 <div class="sz-buehne">
-<div class="sz-leinwand"><canvas id="sz-canvas" width="960" height="600" role="img" aria-label="3D-Vorschau Ihres Schriftzugs. Mit der Maus oder dem Finger nach links und rechts ziehen, um zu drehen."></canvas><span class="sz-hinweis">Zum Drehen ziehen</span></div>
+<div class="sz-leinwand"><canvas id="sz-canvas" width="960" height="600" role="img" aria-label="3D-Vorschau Ihres Schriftzugs. Mit der Maus oder dem Finger nach links und rechts ziehen, um zu drehen."></canvas><span class="sz-hinweis">Ziehen: drehen · Scrollen oder Kneifen: zoomen</span>
+<div class="sz-werkzeug" role="group" aria-label="Ansicht"><button type="button" id="sz-plus" aria-label="Vergrößern" title="Vergrößern">+</button><button type="button" id="sz-minus" aria-label="Verkleinern" title="Verkleinern">−</button><button type="button" id="sz-reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">⟲</button><button type="button" id="sz-hg" aria-label="Hintergrund hell oder dunkel" title="Hintergrund hell/dunkel">◐</button><button type="button" id="sz-voll" aria-label="Vollbild" title="Vollbild">⛶</button></div></div>
 <div class="sz-masse" id="sz-masse" aria-live="polite"></div>
 <p class="sz-klein">Die Vorschau ist eine Annäherung. Maße sind Richtwerte, den genauen Preis nennen wir Ihnen im Angebot nach Prüfung.</p>
 </div>
@@ -85,7 +86,7 @@
 </div></footer>
 <script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
 <script src="stl.js?v=1" defer></script>
-<script src="schriftzug.js?v=8" defer></script>
+<script src="schriftzug.js?v=9" defer></script>
 <script src="../js/consent.js?v=37" defer></script>
 </body>
 </html>

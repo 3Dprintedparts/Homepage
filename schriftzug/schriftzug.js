@@ -60,7 +60,7 @@
   var reduziert = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var zustand = { schrift: SCHRIFTEN[0], farbe: STANDARDFARBEN[7], farben: STANDARDFARBEN.slice() };
-  var ansicht = { yaw: 0.45, pitch: 0.2, auto: !reduziert, t: 0 };
+  var ansicht = { yaw: 0.45, pitch: 0.2, auto: !reduziert, t: 0, zoom: 1, hg: 'auto' };
   var geladen = {};
 
   function hex(c) { var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -130,7 +130,7 @@
 
   function groesse() {
     var r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.max(320, Math.round(r.width * dpr)), h = Math.round(w * 10 / 16);
+    var w = Math.max(320, Math.round(r.width * dpr)), h = Math.max(240, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
 
@@ -219,17 +219,17 @@
       'c+=vec3(sp)+vec3(.55,.62,.75)*fr;gl_FragColor=vec4(pow(c,vec3(.95)),1.);}';
     var vsB = 'attribute vec2 aP;uniform mat4 uVP;uniform float uR;varying vec2 vP;void main(){vP=aP*uR;gl_Position=uVP*vec4(vP.x,0.,vP.y,1.);}';
     var fsB = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vP;uniform vec2 uHalf;uniform float uSoft;uniform float uStep;uniform float uR;uniform vec3 uBg;uniform vec3 uCam;' +
-      'void main(){vec3 base=vec3(.24,.27,.32);' +
+      'uniform vec3 uBase;uniform float uLn;uniform float uSh;void main(){vec3 base=uBase;' +
       'vec2 g=abs(fract(vP/uStep-.5)-.5)*uStep;float w=uStep*.012+length(uCam-vec3(vP.x,0.,vP.y))*.0006;float line=1.-smoothstep(w*.5,w,min(g.x,g.y));' +
-      'base+=vec3(.05)*line;' +
-      'vec2 q=abs(vP-vec2(0.,uSoft*.15))-uHalf;float dd=length(max(q,0.));float sh=1.-smoothstep(0.,uSoft,dd);base*=1.-.62*sh*sh;' +
+      'base+=vec3(uLn)*line;' +
+      'vec2 q=abs(vP-vec2(0.,uSoft*.15))-uHalf;float dd=length(max(q,0.));float sh=1.-smoothstep(0.,uSoft,dd);base*=1.-uSh*sh*sh;' +
       'float far=smoothstep(uR*.18,uR*.98,length(vP));gl_FragColor=vec4(mix(base,uBg,far),1.);}';
     var pl = programm(vsL, fsL), pb = programm(vsB, fsB);
     var quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
     G = { pl: pl, pb: pb, quad: quad, buf: gl.createBuffer(),
       ul: { vp: gl.getUniformLocation(pl, 'uVP'), s: gl.getUniformLocation(pl, 'uS'), c: gl.getUniformLocation(pl, 'uC'), col: gl.getUniformLocation(pl, 'uCol'), cam: gl.getUniformLocation(pl, 'uCam') },
-      ub: { vp: gl.getUniformLocation(pb, 'uVP'), r: gl.getUniformLocation(pb, 'uR'), half: gl.getUniformLocation(pb, 'uHalf'), soft: gl.getUniformLocation(pb, 'uSoft'), step: gl.getUniformLocation(pb, 'uStep'), bg: gl.getUniformLocation(pb, 'uBg'), cam: gl.getUniformLocation(pb, 'uCam') } };
+      ub: { vp: gl.getUniformLocation(pb, 'uVP'), r: gl.getUniformLocation(pb, 'uR'), half: gl.getUniformLocation(pb, 'uHalf'), soft: gl.getUniformLocation(pb, 'uSoft'), step: gl.getUniformLocation(pb, 'uStep'), bg: gl.getUniformLocation(pb, 'uBg'), base: gl.getUniformLocation(pb, 'uBase'), ln: gl.getUniformLocation(pb, 'uLn'), sh: gl.getUniformLocation(pb, 'uSh'), cam: gl.getUniformLocation(pb, 'uCam') } };
   }
 
   // Netz bei Text-/Schriftwechsel (Höhe 100 mm, Dicke 10 mm; später nur skaliert) mit geglätteten Seitenwänden
@@ -270,7 +270,8 @@
     groesse();
     var W = canvas.width, H = canvas.height;
     gl.viewport(0, 0, W, H);
-    var bg = [.2, .23, .27];
+    var hc = hex(zustand.farbe[1]), hell = (hc[0] + hc[1] + hc[2]) / 3 > 200, dunkelModus = ansicht.hg === 'auto' ? hell : ansicht.hg === 'dunkel';
+    var bg = dunkelModus ? [.2, .23, .27] : [.93, .94, .955];
     gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!G) { glStart(); }
     if (!netzPruefen()) { return; }
@@ -278,7 +279,8 @@
     var breite = (netz.maxx - netz.minx) * sk, hoch = (netz.maxy - netz.miny) * sk;
     var cx = (netz.minx + netz.maxx) / 2, cy = netz.miny, cz = 5;
     var fov = 0.55, asp = W / H, tn = Math.tan(fov / 2);
-    var dist = Math.max((hoch * 0.5) / tn, (breite * 0.5) / (tn * asp)) * 1.05 + breite * 0.12 + dMm * 1.2 + 10;
+    var dist = Math.max((hoch * 0.5) / tn, (breite * 0.5) / (tn * asp)) * 1.0 + breite * 0.14 + dMm * 1.2 + 10;
+    dist /= ansicht.zoom;
     var yaw = ansicht.yaw, pit = ansicht.pitch, tgt = [0, hoch * 0.38, 0];
     var eye = [tgt[0] + dist * Math.sin(yaw) * Math.cos(pit), tgt[1] + dist * Math.sin(pit), tgt[2] + dist * Math.cos(yaw) * Math.cos(pit)];
     var vp = M4.mal(M4.persp(fov, asp, dist * 0.05, dist * 12), M4.blick(eye, tgt, [0, 1, 0]));
@@ -291,7 +293,8 @@
     var aP = gl.getAttribLocation(G.pb, 'aP'); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 8, 0);
     gl.uniformMatrix4fv(G.ub.vp, false, new Float32Array(vp)); gl.uniform1f(G.ub.r, R);
     gl.uniform2f(G.ub.half, breite / 2, dMm / 2); gl.uniform1f(G.ub.soft, Math.max(hoch * 0.28, 25));
-    gl.uniform1f(G.ub.step, hMm >= 200 ? 100 : hMm >= 60 ? 50 : 20); gl.uniform3f(G.ub.bg, bg[0], bg[1], bg[2]); gl.uniform3f(G.ub.cam, eye[0], eye[1], eye[2]);
+    gl.uniform1f(G.ub.step, hMm >= 200 ? 100 : hMm >= 60 ? 50 : 20); gl.uniform3f(G.ub.bg, bg[0], bg[1], bg[2]);
+    if (dunkelModus) { gl.uniform3f(G.ub.base, .24, .27, .32); gl.uniform1f(G.ub.ln, .05); gl.uniform1f(G.ub.sh, .62); } else { gl.uniform3f(G.ub.base, .9, .915, .935); gl.uniform1f(G.ub.ln, -.075); gl.uniform1f(G.ub.sh, .5); } gl.uniform3f(G.ub.cam, eye[0], eye[1], eye[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.disableVertexAttribArray(aP);
 
@@ -420,18 +423,46 @@
   [eingabe, hoehe, dicke].forEach(function (f) { f.addEventListener('input', function () { zeigeMasse(); neu(); }); });
   menge.addEventListener('input', zeigeMasse);
   material.addEventListener('input', function () { if (lager.length) { farbenFuerMaterial(); } zeigeMasse(); });
-  var zieht = false, x0 = 0, y0 = 0, yaw0 = 0, pitch0 = 0;
+  var zieht = false, x0 = 0, y0 = 0, yaw0 = 0, pitch0 = 0, zeiger = {}, pinch0 = 0, zoom0 = 1;
+  function zeigerAnzahl() { return Object.keys(zeiger).length; }
+  function pinchAbstand() { var k = Object.keys(zeiger); return Math.hypot(zeiger[k[0]][0] - zeiger[k[1]][0], zeiger[k[0]][1] - zeiger[k[1]][1]) || 1; }
+  function zoomSetzen(z) { ansicht.zoom = Math.max(0.35, Math.min(4, z)); ansicht.auto = false; requestAnimationFrame(zeichne); }
   canvas.addEventListener('pointerdown', function (e) {
-    zieht = true; x0 = e.clientX; y0 = e.clientY; yaw0 = ansicht.yaw; pitch0 = ansicht.pitch; ansicht.auto = false;
+    zeiger[e.pointerId] = [e.clientX, e.clientY];
+    ansicht.auto = false;
+    if (zeigerAnzahl() === 2) { zieht = false; pinch0 = pinchAbstand(); zoom0 = ansicht.zoom; }
+    else { zieht = true; x0 = e.clientX; y0 = e.clientY; yaw0 = ansicht.yaw; pitch0 = ansicht.pitch; }
     try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (zeiger[e.pointerId]) { zeiger[e.pointerId] = [e.clientX, e.clientY]; }
+    if (zeigerAnzahl() === 2) { if (gl) { zoomSetzen(zoom0 * pinchAbstand() / pinch0); } return; }
     if (!zieht) { return; }
     ansicht.yaw = gl ? yaw0 - (e.clientX - x0) / 140 : Math.max(-1.15, Math.min(1.15, yaw0 + (e.clientX - x0) / 160));
     if (e.pointerType === 'mouse') { ansicht.pitch = Math.max(-.2, Math.min(1.2, pitch0 + (e.clientY - y0) / 200)); }
     requestAnimationFrame(zeichne);
   });
-  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { zieht = false; }); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function (e) {
+    delete zeiger[e.pointerId];
+    if (zeigerAnzahl() === 1) { var k = Object.keys(zeiger)[0]; zieht = true; x0 = zeiger[k][0]; y0 = zeiger[k][1]; yaw0 = ansicht.yaw; pitch0 = ansicht.pitch; } else { zieht = false; }
+  }); });
+  canvas.addEventListener('wheel', function (e) { if (!gl) { return; } e.preventDefault(); zoomSetzen(ansicht.zoom * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  // Werkzeugleiste: Zoom, Zurücksetzen, Hintergrund, Vollbild
+  var wz = function (id, f) { var b = el(id); if (b) { b.addEventListener('click', f); } return b; };
+  wz('sz-plus', function () { zoomSetzen(ansicht.zoom * 1.25); });
+  wz('sz-minus', function () { zoomSetzen(ansicht.zoom / 1.25); });
+  wz('sz-reset', function () { ansicht.zoom = 1; ansicht.yaw = 0.45; ansicht.pitch = 0.2; ansicht.auto = false; requestAnimationFrame(zeichne); });
+  wz('sz-hg', function () {
+    var hc = hex(zustand.farbe[1]), aktuellDunkel = ansicht.hg === 'auto' ? (hc[0] + hc[1] + hc[2]) / 3 > 200 : ansicht.hg === 'dunkel';
+    ansicht.hg = aktuellDunkel ? 'hell' : 'dunkel'; if (!ansicht.auto) { requestAnimationFrame(zeichne); }
+  });
+  var leinwand = canvas.parentNode, vollKnopf = wz('sz-voll', function () {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (leinwand.requestFullscreen) { leinwand.requestFullscreen(); }
+  });
+  if (vollKnopf && !leinwand.requestFullscreen) { vollKnopf.hidden = true; }
+  if (!gl) { ['sz-plus', 'sz-minus', 'sz-hg'].forEach(function (i) { var b = el(i); if (b) { b.hidden = true; } }); }
+  document.addEventListener('fullscreenchange', function () { window.setTimeout(neu, 50); window.setTimeout(neu, 300); });
   window.addEventListener('resize', neu);
 
   farbenZeichnen();
