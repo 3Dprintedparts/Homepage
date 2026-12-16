@@ -152,10 +152,13 @@
   function flaechenInhalt(k) { var s = 0; for (var i = 0; i < k.length; i++) { var a = k[i], b = k[(i + 1) % k.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; }
 
   // Schlüsselloch-Aufnahme: großes Loch für den Schraubenkopf, darüber ein schmaler Schlitz (Buchstabe wird abgesenkt und hängt am Schraubenschaft)
+  function halbkreisUnten(cx, cy, r) { var p = [], i; for (i = 0; i <= 24; i++) { var t = -Math.PI * i / 24; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } return p; }   // von rechts nach links über die Unterseite
   function schluesselloch(cx, cy, kopf, schlitz, laenge) {
-    var r = kopf / 2, h = schlitz / 2, a0 = Math.asin(h / r), pts = [], n = 36, i;
+    var r = kopf / 2, h = schlitz / 2, a0 = Math.asin(h / r), pts = [], i;
     var t0 = Math.PI / 2 - a0, t1 = Math.PI / 2 + a0 - 2 * Math.PI;           // im Uhrzeigersinn über die Unterseite
-    for (i = 0; i <= n; i++) { var t = t0 + (t1 - t0) * i / n; pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+    for (i = 0; i < 8; i++) { var t = t0 * (1 - i / 8); pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+    pts = pts.concat(halbkreisUnten(cx, cy, r));                                // gleiche Eckpunkte wie der Hohlraum darunter
+    for (i = 1; i <= 8; i++) { var t2 = -Math.PI + (t1 + Math.PI) * i / 8; pts.push([cx + r * Math.cos(t2), cy + r * Math.sin(t2)]); }
     var top = cy + laenge;
     pts.push([cx - h, top]);
     for (i = 1; i < 8; i++) { var u = Math.PI - Math.PI * i / 8; pts.push([cx + h * Math.cos(u), top + h * Math.sin(u)]); }
@@ -164,7 +167,14 @@
   }
 
   // Sucht im Buchstaben eine Stelle, an der die Aufnahme mit Randabstand Platz hat (Abstandsfeld auf Raster)
-  var AUFNAHMEN = [{ kopf: 9, schlitz: 4.4, laenge: 9 }, { kopf: 7.2, schlitz: 3.6, laenge: 7 }];
+  var AUFNAHMEN = [{ kopf: 9, schlitz: 4.4, laenge: 6 }, { kopf: 7.2, schlitz: 3.6, laenge: 5 }];
+  var STEG = 1.6;   // Dicke des Stegs an der Rückseite, hinter dem der Schraubenkopf sitzt
+  // Hohlraum hinter dem Steg: Kapsel in Kopfbreite über die ganze Schlitzlänge
+  function kapsel(cx, cy, kopf, laenge) {
+    var r = kopf / 2, pts = halbkreisUnten(cx, cy, r).reverse(), i;           // links nach rechts, gleiche Punkte wie die Öffnung
+    for (i = 0; i <= 24; i++) { var u = Math.PI * i / 24; pts.push([cx + r * Math.cos(u), cy + laenge + r * Math.sin(u)]); }
+    return pts;
+  }
   function aufnahmeSuchen(konturen) {
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i, j;
     konturen.forEach(function (k) { k.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
@@ -214,8 +224,8 @@
     for (var gi = 0; gi < AUFNAHMEN.length; gi++) {
       var A = AUFNAHMEN[gi], r = A.kopf / 2, proben = [], sp = Math.max(g * 1.5, 0.8), px, py;
       for (px = -r; px <= r; px += sp) { for (py = -r; py <= r; py += sp) { if (px * px + py * py <= r * r) { proben.push([px, py]); } } }
-      for (py = 0; py <= A.laenge; py += sp) { for (px = -A.schlitz / 2; px <= A.schlitz / 2 + 1e-9; px += A.schlitz / 2) { proben.push([px, py]); } }
-      proben.push([0, A.laenge + A.schlitz / 2 * 0.9]);
+      for (py = 0; py <= A.laenge; py += sp) { for (px = -r; px <= r + 1e-9; px += sp) { proben.push([px, py]); } }
+      for (px = -r; px <= r; px += sp) { for (py = A.laenge; py <= A.laenge + r; py += sp) { if (px * px + (py - A.laenge) * (py - A.laenge) <= r * r) { proben.push([px, py]); } } }
       var beste = null, bestWert = 1e9;
       for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++) {
@@ -229,7 +239,7 @@
           if (ok) { bestWert = wert; beste = [cx, cy]; }
         }
       }
-      if (beste) { return schluesselloch(beste[0], beste[1], A.kopf, A.schlitz, A.laenge); }
+      if (beste) { return { K: schluesselloch(beste[0], beste[1], A.kopf, A.schlitz, A.laenge), W: kapsel(beste[0], beste[1], A.kopf, A.laenge) }; }
     }
     return null;
   }
@@ -248,21 +258,27 @@
       f0.rand.forEach(function (s) { wand(ausgabe, s[0], s[1], dicke); });
       return;
     }
-    var c = aufnahme.reduce(function (m, p) { return [m[0] + p[0] / aufnahme.length, m[1] + p[1] / aufnahme.length]; }, [0, 0]);
-    var wR = windungszahl(konturen, c[0], c[1]), K = aufnahme.slice();
-    if ((flaechenInhalt(K) > 0) === (wR > 0)) { K.reverse(); }               // Aussparung gegenläufig zur Buchstabenfläche
-    // gleiche y-Ebenen für alle drei Flächen, damit alle Kanten exakt aufeinander passen
-    var fRK = flaeche(konturen.concat([K])), ys = fRK.ebenen;
-    var fR = flaeche(konturen, ys), fK = flaeche([K], ys);
+    var c = aufnahme.K.reduce(function (m, p) { return [m[0] + p[0] / aufnahme.K.length, m[1] + p[1] / aufnahme.K.length]; }, [0, 0]);
+    var wR = windungszahl(konturen, c[0], c[1]);
+    function gleich(P, hohl) { var Q = P.slice(); if (((flaechenInhalt(Q) > 0) === (wR > 0)) === hohl) { Q.reverse(); } return Q; }
+    var Kn = gleich(aufnahme.K, true), Wn = gleich(aufnahme.W, true), Wp = gleich(aufnahme.W, false);
+    var lip = Math.min(STEG, tiefe / 2);
+    // gleiche y-Ebenen für alle Flächen, damit alle Kanten exakt aufeinander passen
+    var ys = flaeche(konturen.concat([Kn, Wn])).ebenen;
+    var fR = flaeche(konturen, ys), fRK = flaeche(konturen.concat([Kn]), ys), fRW = flaeche(konturen.concat([Wn]), ys);
+    var fW = flaeche([Wp], ys), fWK = flaeche([Wp, Kn], ys);
+    function z2(out, A, B, z0, z1) { out.push(A[0], A[1], z0, B[0], B[1], z0, B[0], B[1], z1, A[0], A[1], z0, B[0], B[1], z1, A[0], A[1], z1); }
+    function innen(seg, P) {
+      var dx = seg[1][0] - seg[0][0], dy = seg[1][1] - seg[0][1], l = Math.hypot(dx, dy) || 1;
+      return windungszahl([P], (seg[0][0] + seg[1][0]) / 2 + dy / l * 1e-3, (seg[0][1] + seg[1][1]) / 2 - dx / l * 1e-3) !== 0;
+    }
     deckel(fR, dicke, true, ausgabe);                                          // Vorderseite
     fR.rand.forEach(function (s) { wand(ausgabe, s[0], s[1], dicke); });       // Außenwände
-    deckel(fRK, 0, false, ausgabe);                                            // Rückseite mit Loch
-    deckel(fK, tiefe, false, ausgabe);                                         // Decke der Aussparung
-    fRK.rand.forEach(function (s) {                                            // Wände der Aussparung
-      var dx = s[1][0] - s[0][0], dy = s[1][1] - s[0][1], l = Math.hypot(dx, dy) || 1;
-      var mx = (s[0][0] + s[1][0]) / 2 + dy / l * 1e-3, my = (s[0][1] + s[1][1]) / 2 - dx / l * 1e-3;   // rechts der Richtung
-      if (windungszahl([K], mx, my) !== 0) { wand(ausgabe, s[0], s[1], tiefe); }
-    });
+    deckel(fRK, 0, false, ausgabe);                                            // Rückseite mit schmaler Öffnung
+    fRK.rand.forEach(function (s) { if (innen(s, Kn)) { z2(ausgabe, s[0], s[1], 0, lip); } });   // Wände der Öffnung (Steg)
+    deckel(fWK, lip, true, ausgabe);                                           // Oberseite des Stegs
+    fRW.rand.forEach(function (s) { if (innen(s, Wn)) { z2(ausgabe, s[0], s[1], lip, tiefe); } });   // Wände des Hohlraums
+    deckel(fW, tiefe, false, ausgabe);                                         // Decke des Hohlraums
   }
 
   function dreieck(out, a, b, c, z, oben) {
@@ -295,7 +311,7 @@
   function erzeugeNetz(schrift, text, hoeheMm, dickeMm, opt) {
     opt = opt || {};
     var f = hoeheMm / schrift.cap, tol = 0.03 / f, x = 0, out = [], ohne = [], mit = 0;
-    var breite = 0, tiefe = Math.max(1, Math.min(4.5, dickeMm - 3.5));
+    var breite = 0, tiefe = Math.max(2, Math.min(6, dickeMm - 2.5));
     for (var i = 0; i < text.length; i++) {
       var ch = text[i], g = schrift.g[ch] || schrift.g[' '] || [schrift.upm * 0.3, ''];
       if (g[1]) {

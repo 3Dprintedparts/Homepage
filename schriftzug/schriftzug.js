@@ -103,6 +103,7 @@
     dickeOut.textContent = zahl(m.dickeMm, 0) + ' mm';
     masseBox.innerHTML = '<span>Gesamtbreite ca. <b>' + zahl(m.breiteCm, 1) + ' cm</b></span><span>Höhe <b>' + zahl(m.hoeheCm, 0) + ' cm</b></span><span>Dicke <b>' + zahl(m.dickeMm, 0) + ' mm</b></span>';
     anfrage.href = anfrageLink(m);
+    beispielePlanen();
   }
 
   var stlText = function (t) { return (t || 'Schriftzug').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'Schriftzug'; };
@@ -495,6 +496,37 @@
   if (!gl) { ['sz-plus', 'sz-minus', 'sz-hg'].forEach(function (i) { var b = el(i); if (b) { b.hidden = true; } }); }
   document.addEventListener('fullscreenchange', function () { window.setTimeout(neu, 50); window.setTimeout(neu, 300); });
   window.addEventListener('resize', neu);
+
+  // Beispielbilder mit dem eingegebenen Text: gleiche Buchstaben wie in der Vorschau, in Szenen gerendert (nur mit WebGL)
+  var bsp = { figs: [].slice.call(document.querySelectorAll('.sz-beispiele figure[data-szene]')), schluessel: '', timer: 0, nr: 0, sichtbar: false };
+  function beispielePlanen() {
+    if (!gl || !window.SZ_SZENEN || !bsp.figs.length || !bsp.sichtbar) { return; }
+    var t = (eingabe.value || '').replace(/\s+/g, ' ').trim();
+    var c = hex(zustand.farbe[1]), key = [t, zustand.schrift.id, zustand.farbe[1], Math.min(+dicke.value, 20)].join('|');
+    if (!t || key === bsp.schluessel) { return; }
+    window.clearTimeout(bsp.timer);
+    bsp.timer = window.setTimeout(function () {
+      bsp.schluessel = key; var nr = ++bsp.nr;
+      fontJson(zustand.schrift).then(function (font) {
+        var o = { text: t, fnt: font, farbe: zustand.farbe[1], d: Math.min(+dicke.value, 20), hell: (c[0] + c[1] + c[2]) / 3 > 150 };
+        var breit = window.innerWidth < 700 ? 900 : 1200, ss = window.innerWidth < 700 ? 1 : 1.5;
+        return bsp.figs.reduce(function (p, fig) {
+          return p.then(function () {
+            if (nr !== bsp.nr) { return; }
+            return new Promise(function (ok) { window.setTimeout(ok, 30); }).then(function () {
+              var url = window.SZ_SZENEN.rendern(fig.getAttribute('data-szene'), o, breit, ss);
+              return url;
+            }).then(function (url) { if (nr === bsp.nr) { fig.querySelector('img').src = url; fig.classList.add('sz-live'); } });
+          });
+        }, Promise.resolve());
+      }).catch(function () { bsp.schluessel = ''; });
+    }, 700);
+  }
+  if (gl && window.IntersectionObserver && bsp.figs.length) {
+    new IntersectionObserver(function (e, ob) {
+      if (e.some(function (x) { return x.isIntersecting; })) { bsp.sichtbar = true; ob.disconnect(); beispielePlanen(); }
+    }, { rootMargin: '200px' }).observe(bsp.figs[0].parentNode);
+  }
 
   farbenZeichnen();
   laden(zustand.schrift).then(function () {
