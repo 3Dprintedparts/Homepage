@@ -386,25 +386,40 @@
     geladen[s.id] = p; return p;
   }
 
-  // Filament-Farben live aus dem Sortiment (wie im Shop), sonst Standardfarben
+  // Material und Farben live aus den verfügbaren Verkaufsfilamenten (wie im Shop), sonst Standardwerte
+  var lager = [];
+  function farbenFuerMaterial() {
+    var typ = material.value, gesehen = {}, liste = [];
+    lager.forEach(function (f) { if (f.typ === typ && !gesehen[f.hex]) { gesehen[f.hex] = 1; liste.push([f.name, f.hex]); } });
+    if (!liste.length) { return; }
+    var alt = zustand.farbe && zustand.farbe[1];
+    zustand.farben = liste.slice(0, 60);
+    zustand.farbe = zustand.farben.filter(function (f) { return f[1] === alt; })[0] ||
+      zustand.farben.filter(function (f) { var c = hex(f[1]); return (c[0] + c[1] + c[2]) / 3 > 90; })[0] || zustand.farben[0];
+    farbenZeichnen(); zeigeMasse(); neu();
+  }
   function sortiment() {
     fetch('../api/filament-bestand.php', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok || !d.filamente) { return; }
-      var gesehen = {}, liste = [];
       d.filamente.forEach(function (f) {
         if (!f.farbwert || !/^#[0-9a-f]{6}$/i.test(f.farbwert) || +f.bestand <= 0) { return; }
-        var k = f.farbwert.toLowerCase(); if (gesehen[k]) { return; }
-        gesehen[k] = 1; liste.push([(f.farbe || f.name || 'Farbe').replace(/^EcoPLA\s+Filament\s*/i, ''), k]);
+        var typ = String(f.typ || '').trim(); if (!typ) { return; }
+        var name = String(f.farbe || f.name || 'Farbe').split('|')[0].replace(/^(Eco)?(PLA|PETG|ABS|ASA|TPU)\s+Filament\s*/i, '').trim() || 'Farbe';
+        lager.push({ typ: typ, hex: f.farbwert.toLowerCase(), name: name });
       });
-      if (liste.length < 3) { return; }
-      zustand.farben = liste.slice(0, 40);
-      zustand.farbe = zustand.farben.filter(function (f) { var c = hex(f[1]); return (c[0] + c[1] + c[2]) / 3 > 90; })[0] || zustand.farben[0]; farbenZeichnen(); zeigeMasse(); neu();
+      var zaehl = {}; lager.forEach(function (f) { zaehl[f.typ] = (zaehl[f.typ] || 0) + 1; });
+      var typen = Object.keys(zaehl).sort(function (a, b) { return zaehl[b] - zaehl[a] || a.localeCompare(b, 'de'); });
+      if (!typen.length) { return; }
+      material.innerHTML = '';
+      typen.forEach(function (t) { var o = document.createElement('option'); o.textContent = t; material.appendChild(o); });
+      farbenFuerMaterial(); zeigeMasse();
     }).catch(function () {});
   }
 
   // Bedienung
   [eingabe, hoehe, dicke].forEach(function (f) { f.addEventListener('input', function () { zeigeMasse(); neu(); }); });
-  [material, menge].forEach(function (f) { f.addEventListener('input', zeigeMasse); });
+  menge.addEventListener('input', zeigeMasse);
+  material.addEventListener('input', function () { if (lager.length) { farbenFuerMaterial(); } zeigeMasse(); });
   var zieht = false, x0 = 0, y0 = 0, yaw0 = 0, pitch0 = 0;
   canvas.addEventListener('pointerdown', function (e) {
     zieht = true; x0 = e.clientX; y0 = e.clientY; yaw0 = ansicht.yaw; pitch0 = ansicht.pitch; ansicht.auto = false;

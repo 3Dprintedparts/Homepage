@@ -24,7 +24,15 @@
     var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 80); };
     art.value = '3D-Druck';
     var mat = document.getElementById('f-mat'), farbe = document.getElementById('f-farbe');
-    if (mat) { for (var i = 0; i < mat.options.length; i++) { if (mat.options[i].text === g('material')) { mat.selectedIndex = i; } } }
+    if (mat) {
+      var wunsch = g('material').toLowerCase(), best = -1, bl = 0;
+      for (var i = 0; i < mat.options.length; i++) {
+        var ot = mat.options[i].text.toLowerCase();
+        if (ot === wunsch) { best = i; break; }
+        if (ot && wunsch.indexOf(ot) !== -1 && ot.length > bl) { best = i; bl = ot.length; }
+      }
+      if (best >= 0) { mat.selectedIndex = best; }
+    }
     if (farbe) { farbe.value = g('farbe'); }
     if (text && !text.value) {
       text.value = 'Anfrage aus dem 3D-Schriftzug-Konfigurator (freistehende 3D-gedruckte Buchstaben)\n\n' +
