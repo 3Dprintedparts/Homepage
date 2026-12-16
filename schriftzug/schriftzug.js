@@ -547,16 +547,17 @@
 
   // Beispielbilder mit dem eingegebenen Text: gleiche Buchstaben wie in der Vorschau, in Szenen gerendert (nur mit WebGL)
   var bsp = { figs: [].slice.call(document.querySelectorAll('.sz-beispiele figure[data-szene]')), schluessel: '', timer: 0, nr: 0, sichtbar: false };
+  window.SZ_KAM = { daten: function () { return { text: text(), hMm: +hoehe.value * 10, dMm: +dicke.value, farben: farbenListe(), font: fontJson(zustand.schrift) }; } };
   function beispielePlanen() {
     if (!gl || !window.SZ_SZENEN || !bsp.figs.length || !bsp.sichtbar) { return; }
     var t = (eingabe.value || '').replace(/\s+/g, ' ').trim();
-    var fl = farbenListe(), key = [t, zustand.schrift.id, fl.join(','), Math.min(+dicke.value, 20)].join('|');
+    var fl = farbenListe(), key = [t, zustand.schrift.id, fl.join(','), Math.min(+dicke.value, 20), +hoehe.value].join('|');
     if (!t || key === bsp.schluessel) { return; }
     window.clearTimeout(bsp.timer);
     bsp.timer = window.setTimeout(function () {
       bsp.schluessel = key; var nr = ++bsp.nr;
       fontJson(zustand.schrift).then(function (font) {
-        var o = { text: t, fnt: font, farbe: zustand.farbe[1], farben: fl, d: Math.min(+dicke.value, 20), hell: helligkeit() > 150 };
+        var o = { text: t, fnt: font, farbe: zustand.farbe[1], farben: fl, h: +hoehe.value * 10, d: Math.min(+dicke.value, 20), hell: helligkeit() > 150 };
         var breit = window.innerWidth < 700 ? 900 : 1200, ss = window.innerWidth < 700 ? 1 : 1.5;
         return bsp.figs.reduce(function (p, fig) {
           return p.then(function () {

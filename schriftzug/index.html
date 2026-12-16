@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../css/style.css?v=208">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../js/main.js?v=37" defer></script>
-<link rel="stylesheet" href="schriftzug.css?v=6">
+<link rel="stylesheet" href="schriftzug.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://www.3dprintedparts.de/"}, {"@type": "ListItem", "position": 2, "name": "3D-Schriftzug-Konfigurator", "item": "https://www.3dprintedparts.de/schriftzug/"}]}</script>
 </head>
 <body>
@@ -48,6 +48,7 @@
 <div class="sz-leinwand"><canvas id="sz-canvas" width="960" height="600" role="img" aria-label="3D-Vorschau Ihres Schriftzugs. Mit der Maus oder dem Finger nach links und rechts ziehen, um zu drehen."></canvas><span class="sz-hinweis">Ziehen: drehen · Scrollen oder Kneifen: zoomen</span>
 <div class="sz-werkzeug" role="group" aria-label="Ansicht"><button type="button" id="sz-plus" aria-label="Vergrößern" title="Vergrößern">+</button><button type="button" id="sz-minus" aria-label="Verkleinern" title="Verkleinern">−</button><button type="button" id="sz-reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">⟲</button><button type="button" id="sz-hg" aria-label="Hintergrund hell oder dunkel" title="Hintergrund hell/dunkel">◐</button><button type="button" id="sz-voll" aria-label="Vollbild" title="Vollbild">⛶</button></div></div>
 <div class="sz-masse" id="sz-masse" aria-live="polite"></div>
+<button type="button" class="knopf hell sz-kamera" id="sz-kamera" hidden>An der Wand ansehen (Kamera)</button>
 <p class="sz-klein">Die Vorschau ist eine Annäherung. Maße sind Richtwerte, den genauen Preis nennen wir Ihnen im Angebot nach Prüfung.</p>
 </div>
 <div class="formular sz-felder">
@@ -86,7 +87,7 @@
 <figure data-szene="wohnzimmer"><img src="../img/schriftzug/beispiel-wohnzimmer.jpg" width="1600" height="1000" loading="lazy" alt="Beispiel: Schriftzug Zuhause in schwarzen 3D-Buchstaben über einem Sideboard"><figcaption><b>Wohnzimmer:</b> ein Wort als ruhiger Blickfang über dem Sideboard.</figcaption></figure>
 <figure data-szene="buero"><img src="../img/schriftzug/beispiel-buero.jpg" width="1600" height="1000" loading="lazy" alt="Beispiel: Schriftzug Besprechung in hellen 3D-Buchstaben auf einer dunklen Bürowand"><figcaption><b>Büro und Praxis:</b> Raumbezeichnungen und Beschriftungen an der Empfangswand.</figcaption></figure>
 </div>
-<p class="sz-klein">Beispieldarstellungen als Computergrafik, mit Ihrem Text, Ihrer Schrift und Farbe. Die Größe ist dem Bild angepasst. Wirkung, Größe und Farben hängen von Schrift, Material und Untergrund ab.</p>
+<p class="sz-klein">Beispieldarstellungen als Computergrafik, mit Ihrem Text, Ihrer Schrift und Farbe. Die Buchstaben haben die eingestellte Größe, Möbel und Türen sind normal groß. Wirkung, Größe und Farben hängen von Schrift, Material und Untergrund ab.</p>
 </div></section>
 <section class="abschnitt bett"><div class="huelle">
 <h2>So funktioniert der Konfigurator</h2>
@@ -125,8 +126,9 @@
 </div></footer>
 <script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
 <script src="stl.js?v=4" defer></script>
-<script src="szenen.js?v=3" defer></script>
-<script src="schriftzug.js?v=14" defer></script>
+<script src="szenen.js?v=4" defer></script>
+<script src="schriftzug.js?v=15" defer></script>
+<script src="kamera.js?v=1" defer></script>
 <script src="../js/consent.js?v=37" defer></script>
 </body>
 </html>
