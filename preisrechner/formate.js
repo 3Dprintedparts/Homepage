@@ -99,6 +99,7 @@
       var r = o.ReadStepFile(new Uint8Array(buf), null);
       if (!r || !r.success) { throw new Error('STEP nicht lesbar'); }
       if (!r.meshes || !r.meshes.length) { throw new Error('STEP leer'); }
+      // occt-import-js liefert Millimeter (Einheit der Datei wird umgerechnet, mit cube-m/-in/-mm geprüft)
       return window.netzeZuStl(r.meshes.map(function (m) { return { pos: m.attributes.position.array, idx: m.index && m.index.array }; }));
     });
   }
