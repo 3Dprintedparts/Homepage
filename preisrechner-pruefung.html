@@ -12,11 +12,34 @@
  * Gleiche Rechnung wie in der App (preload.js, hpStl). Ergebnis geht an /api/preis.php?rechnen.
  *
  *   const opt = await (await fetch('/api/preis.php?optionen')).json();
- *   const s = stlSchichten(await datei.arrayBuffer(), opt.schichthoehe);
- *   // s = { schichthoehe, L: [Umriss je Schicht, mm], A: [Querschnitt je Schicht, mm²], volumen_cm3, mass_mm: [x, y, z] }  oder null
- *   // an ?rechnen senden: { material, waende, boden, decke, fuellung, menge, schichthoehe: s.schichthoehe, L: s.L, A: s.A }
+ *   const s = stlSchichten(await datei.arrayBuffer(), opt.schichthoehe, opt.stuetzwinkel);
+ *   // s = { schichthoehe, L: [Umriss je Schicht, mm], A: [Querschnitt je Schicht, mm²], stuetzen_mm3, volumen_cm3, mass_mm: [x, y, z] }  oder null
+ *   // an ?rechnen senden: { material, waende, boden, decke, fuellung, menge, schichthoehe: s.schichthoehe, L: s.L, A: s.A, stuetzen_mm3: s.stuetzen_mm3 }
  */
-function stlSchichten(buf, lh) {
+/* Stützen schätzen: Raster über die Grundfläche; je Zelle Überhänge (nach unten, flacher als winkel) und tragende Flächen (nach oben) */
+function stuetzVolumen(T, sg, mn, mx, winkel, nurBett, lh) {
+  const cT = Math.cos(winkel * Math.PI / 180), w = mx[0] - mn[0], d = mx[1] - mn[1], c = Math.max(0.5, Math.max(w, d) / 250), nx = Math.max(1, Math.ceil(w / c)), ny = Math.max(1, Math.ceil(d / c));
+  const DN = new Map(), UP = new Map(), z0 = mn[2];
+  for (const t of T) {
+    const ux = t[3] - t[0], uy = t[4] - t[1], uz = t[5] - t[2], vx = t[6] - t[0], vy = t[7] - t[1], vz = t[8] - t[2];
+    const nX = (uy * vz - uz * vy) * sg, nY = (uz * vx - ux * vz) * sg, nZ = (ux * vy - uy * vx) * sg, l = Math.hypot(nX, nY, nZ); if (!l) continue;
+    const nz = nZ / l, down = nz < -cT, up = nz > 0.05; if (!down && !up) continue;
+    const x0 = Math.min(t[0], t[3], t[6]), x1 = Math.max(t[0], t[3], t[6]), y0 = Math.min(t[1], t[4], t[7]), y1 = Math.max(t[1], t[4], t[7]);
+    const i0 = Math.max(0, Math.floor((x0 - mn[0]) / c)), i1 = Math.min(nx - 1, Math.floor((x1 - mn[0]) / c)), j0 = Math.max(0, Math.floor((y0 - mn[1]) / c)), j1 = Math.min(ny - 1, Math.floor((y1 - mn[1]) / c));
+    const den = uy * vx - ux * vy; if (!den) continue;
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
+      const px = mn[0] + (i + 0.5) * c - t[0], py = mn[1] + (j + 0.5) * c - t[1];
+      const a = (py * vx - px * vy) / den, b = (px * uy - py * ux) / den; if (a < 0 || b < 0 || a + b > 1) continue;
+      const z = t[2] + a * uz + b * vz, k = i * ny + j;
+      if (down) { if (z > z0 + lh) { const L = DN.get(k); if (L) L.push(z); else DN.set(k, [z]); } }
+      else { const L = UP.get(k); if (L) L.push(z); else UP.set(k, [z]); }
+    }
+  }
+  let v = 0;
+  DN.forEach((Z, k) => { const U = UP.get(k) || []; for (const z of Z) { let b = z0, onPart = false; for (const u of U) if (u < z - 0.01 && u > b) { b = u; onPart = true; } if (nurBett && onPart) continue; const h = z - b - lh; if (h > 0) v += h * c * c; } });
+  return v; // mm³ Stützraum (voll); × Stützdichte = Material
+}
+function stlSchichten(buf, lh, winkel, nurBett) {
   const dv = new DataView(buf), n0 = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0, T = [];
   if (n0 > 0 && 84 + n0 * 50 === buf.byteLength) { for (let i = 0; i < n0; i++) { const o = 84 + i * 50 + 12, t = []; for (let k = 0; k < 9; k++) t.push(dv.getFloat32(o + k * 4, true)); T.push(t); } }
   else { const s = new TextDecoder().decode(buf), re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m, P = []; while ((m = re.exec(s))) { P.push(+m[1], +m[2], +m[3]); if (P.length === 9) { T.push(P); P = []; } } }
@@ -35,9 +58,8 @@ function stlSchichten(buf, lh) {
       let x1 = P[0], y1 = P[1], x2 = P[2], y2 = P[3]; const dx = x2 - x1, dy = y2 - y1; if (dy * nx - dx * ny < 0) { x1 = P[2]; y1 = P[3]; x2 = P[0]; y2 = P[1]; }
       L[k] += Math.hypot(dx, dy); A[k] += (x1 * y2 - x2 * y1) / 2; } }
   const r2 = (v) => Math.round(v * 100) / 100;
-  return { schichthoehe: lh, L: Array.from(L, r2), A: Array.from(A, (a) => r2(Math.max(0, a))), volumen_cm3: Math.abs(V) / 1000, mass_mm: mx.map((v, i) => Math.round((v - mn[i]) * 10) / 10) };
+  return { schichthoehe: lh, L: Array.from(L, r2), A: Array.from(A, (a) => r2(Math.max(0, a))), stuetzen_mm3: Math.round(stuetzVolumen(T, sg, mn, mx, winkel > 0 ? winkel : 30, !!nurBett, lh)), volumen_cm3: Math.abs(V) / 1000, mass_mm: mx.map((v, i) => Math.round((v - mn[i]) * 10) / 10) };
 }
-
 /*
  * STEP (.step/.stp) und 3MF: erst in Dreiecke umwandeln, dann wie eine STL-Datei schneiden.
  *   STEP: mit occt-import-js (OpenCascade als WebAssembly, LGPL-2.1, ca. 8 MB – auf dem eigenen Webspace ablegen):
@@ -61,11 +83,11 @@ fetch(API + '?optionen').then((r) => r.json()).then((o) => { OPT = o; if (!o.ok)
   $('m').innerHTML = o.materialien.map((x) => '<option value="' + x.id + '">' + x.name + '</option>').join('');
   $('fu').innerHTML = o.fuellung.stufen.map((x) => '<option value="' + x.id + '"' + (x.id === o.fuellung.std ? ' selected' : '') + '>' + x.name + '</option>').join('');
   $('w').value = o.waende.std; $('b').value = o.boden.std; $('d').value = o.decke.std;
-  out('Server: ' + (o.schichthoehe ? 'preis.php 2.x, Schichthöhe ' + o.schichthoehe + ' mm' : 'ALTE preis.php (1.0) – bitte 2.0 hochladen') + '\nStand der Daten: ' + o.stand); }).catch((e) => out('Fehler: ' + e));
-$('f').onchange = async () => { const f = $('f').files[0]; if (!f || !OPT) return; S = stlSchichten(await f.arrayBuffer(), OPT.schichthoehe || 0.2); if (!S) { out('STL konnte nicht gelesen werden.'); return; }
-  out('Datei: ' + f.name + '\nMaße: ' + S.mass_mm.join(' × ') + ' mm\nVolumen: ' + S.volumen_cm3.toFixed(2) + ' cm³\nSchichten: ' + S.L.length + '\nSumme Querschnitt × Schichthöhe: ' + (S.A.reduce((a, c) => a + c, 0) * S.schichthoehe / 1000).toFixed(2) + ' cm³'); };
+  out('Server: ' + (o.schichthoehe ? (o.stuetzwinkel ? 'preis.php 2.1' : 'preis.php 2.0 – bitte 2.1 hochladen') + ', Schichthöhe ' + o.schichthoehe + ' mm' : 'ALTE preis.php (1.0) – bitte 2.0 hochladen') + '\nStand der Daten: ' + o.stand); }).catch((e) => out('Fehler: ' + e));
+$('f').onchange = async () => { const f = $('f').files[0]; if (!f || !OPT) return; S = stlSchichten(await f.arrayBuffer(), OPT.schichthoehe || 0.2, OPT.stuetzwinkel || 30); if (!S) { out('STL konnte nicht gelesen werden.'); return; }
+  out('Datei: ' + f.name + '\nMaße: ' + S.mass_mm.join(' × ') + ' mm\nVolumen: ' + S.volumen_cm3.toFixed(2) + ' cm³\nSchichten: ' + S.L.length + '\nSumme Querschnitt × Schichthöhe: ' + (S.A.reduce((a, c) => a + c, 0) * S.schichthoehe / 1000).toFixed(2) + ' cm³\nStützraum: ' + (S.stuetzen_mm3 / 1000).toFixed(2) + ' cm³'); };
 $('go').onclick = async () => { if (!S) { out('Erst eine STL-Datei wählen.'); return; }
-  const body = { material: $('m').value, waende: +$('w').value, boden: +$('b').value, decke: +$('d').value, fuellung: $('fu').value, menge: +$('q').value, schichthoehe: S.schichthoehe, L: S.L, A: S.A };
+  const body = { material: $('m').value, waende: +$('w').value, boden: +$('b').value, decke: +$('d').value, fuellung: $('fu').value, menge: +$('q').value, schichthoehe: S.schichthoehe, L: S.L, A: S.A, stuetzen_mm3: S.stuetzen_mm3 };
   const r = await (await fetch(API + '?rechnen', { method: 'POST', body: JSON.stringify(body) })).json();
   $('preis').textContent = r.ok ? 'Stück ' + r.preis_stueck.toFixed(2).replace('.', ',') + ' € · Gesamt ' + r.preis_gesamt.toFixed(2).replace('.', ',') + ' €' : 'Fehler: ' + r.error; };
 </script></body></html>

@@ -45,7 +45,7 @@
   function rechnen() {
     if (!messung || !opt) { return; }
     var a = gewaehlt(), id = ++nr;
-    var koerper = Object.assign({}, a, { schichthoehe: messung.schichthoehe, L: messung.L, A: messung.A });
+    var koerper = Object.assign({}, a, { schichthoehe: messung.schichthoehe, L: messung.L, A: messung.A, stuetzen_mm3: messung.stuetzen_mm3 });
     erg.hidden = false; erg.classList.add('pr-laedt');
     var schluessel = dateiNr + JSON.stringify(a), bekannt = merk[schluessel];   // gleiche Angaben nicht erneut anfragen (die Schnittstelle begrenzt die Anfragen je Stunde)
     (bekannt ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(bekannt); }, status: 200 }) : fetch(API + '?rechnen', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(koerper) }))
@@ -88,7 +88,7 @@
       if (meine !== dateiNr) { return; }
       meldung.classList.remove('pr-info'); fehler('');
       var m;
-      try { m = stlSchichten(buf, opt.schichthoehe); } catch (e) { m = null; }
+      try { m = stlSchichten(buf, opt.schichthoehe, opt.stuetzwinkel); } catch (e) { m = null; }
       if (!m) { fehler('Die Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist und nicht höher als 1000 mm ist.'); datei.value = ''; return; }
       messung = m; dateiObj = f; el('pr-teil').hidden = false;
       el('pr-name').textContent = f.name;

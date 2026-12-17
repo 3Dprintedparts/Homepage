@@ -1,6 +1,7 @@
 <?php
 /*
  * 3D-Druck-Kalkulator → Homepage: Preisrechner (unverbindlicher Richtpreis aus einer STL-Datei)
+ * Version 2.1 (App 1.3.81): Stützen aus der Form (stuetzen_mm3 aus stlSchichten) statt pauschalem Zuschlag.
  * Version 2.0 (App 1.3.78): Rechnung Schicht für Schicht (Umriss und Querschnitt je Schicht aus der STL), Faktoren aus dem Abgleich mit dem Slicer
  *
  * Hochladen nach:  /api/preis.php   (nutzt /api/kalk-config.php wie filament-bestand.php)
@@ -12,7 +13,7 @@
  *   ?optionen   → Materialnamen und Auswahl (Wände, Boden, Decke, Füllung) – ohne Preise, ohne Sätze
  * POST  (öffentlich, für die Seite)
  *   ?rechnen    JSON {material, waende, boden, decke, fuellung (id der Stufe), menge,
- *                     schichthoehe, L: [Umriss je Schicht in mm], A: [Querschnitt je Schicht in mm²]}   (aus stlSchichten())
+ *                     schichthoehe, L: [Umriss je Schicht in mm], A: [Querschnitt je Schicht in mm²], stuetzen_mm3}   (aus stlSchichten())
  *               → {"ok":true,"preis_stueck":…,"preis_gesamt":…}   (nur der Preis, nichts anderes)
  *
  * Gespeichert wird /api/daten/preisrechner.json (Ordner per .htaccess gesperrt).
@@ -43,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   out(['ok' => true, 'stand' => (string)($d['stand'] ?? ''), 'materialien' => $M,
     'waende' => $a['waende'] ?? null, 'boden' => $a['boden'] ?? null, 'decke' => $a['decke'] ?? null,
     'fuellung' => ['stufen' => array_map(fn($f) => ['id' => (string)($f['id'] ?? ''), 'name' => (string)($f['name'] ?? ''), 'text' => (string)($f['text'] ?? '')], (array)($a['fuellung']['stufen'] ?? [])), 'std' => (string)($a['fuellung']['std'] ?? '')],
-    'menge_max' => 1000, 'schichthoehe' => num($d['rechen']['lh'] ?? 0.2)]);
+    'menge_max' => 1000, 'schichthoehe' => num($d['rechen']['lh'] ?? 0.2), 'stuetzwinkel' => num($d['rechen']['winkel'] ?? 30)]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(['ok' => false, 'error' => 'nur GET oder POST'], 405);
 
@@ -110,14 +111,14 @@ function preis(array $d, array $in): array {
   foreach ((array)($a['fuellung']['stufen'] ?? []) as $f) if ((string)($f['id'] ?? '') === $fid) { $fu = num($f['pct'] ?? 0); break; }
   if ($fu === null || $fu < 0 || $fu > 100) return ['error' => 'Ungültige Füllung.'];
   $q = (int)round(num($in['menge'] ?? 1, 0)); if ($q < 1 || $q > 1000) return ['error' => 'Stückzahl 1 bis 1000.'];
-  $R = $d['rechen'] ?? []; $lw = num($R['lw'] ?? 0.42); $lh = num($R['lh'] ?? 0.2); $sup = num($R['stuetzen'] ?? 0); $gf = num($R['gf'] ?? 1); $tf = num($R['tf'] ?? 1); $grund = num($R['grund'] ?? 0); $v = $R['v'] ?? [];
+  $R = $d['rechen'] ?? []; $lw = num($R['lw'] ?? 0.42); $lh = num($R['lh'] ?? 0.2); $sf = num($R['sf'] ?? 0); $sup = max(0.0, min(1e8, num($in['stuetzen_mm3'] ?? 0))) * $sf; /* Stützmaterial in mm³ */ $gf = num($R['gf'] ?? 1); $tf = num($R['tf'] ?? 1); $grund = num($R['grund'] ?? 0); $v = $R['v'] ?? [];
   $L = $in['L'] ?? null; $A = $in['A'] ?? null;
   if (!is_array($L) || !is_array($A) || count($L) !== count($A) || count($L) < 1 || count($L) > 5000 || abs(num($in['schichthoehe'] ?? 0) - $lh) > 1e-6) return ['error' => 'Die Datei konnte nicht ausgewertet werden.'];
   $L = array_map(fn($x) => max(0.0, num($x)), array_values($L)); $A = array_map(fn($x) => max(0.0, num($x)), array_values($A));
   if (max($A) <= 0 || max($A) > 250000) return ['error' => 'Die Datei konnte nicht ausgewertet werden.'];
   $raw = schichten($L, $A, $w, $bo, $de, $fu, $lw, $lh, num($v['vW'] ?? 80), num($v['vS'] ?? 120), num($v['vI'] ?? 200), num($v['tL'] ?? 1.5));
-  $g = $raw['mm3'] / 1000 * $gf * num($M['dichte'] ?? 1.24) * (1 + $sup / 100);
-  $h = ($raw['s'] * $tf + $grund * 60) / 3600; // Stunden je Stück (1 Teil je Platte)
+  $g = $raw['mm3'] / 1000 * $gf * num($M['dichte'] ?? 1.24) + $sup / 1000 * num($M['dichte'] ?? 1.24);
+  $h = (($raw['s'] + $sup / ($lw * $lh) / num($v['vI'] ?? 200)) * $tf + $grund * 60) / 3600; // Stunden je Stück (1 Teil je Platte)
   $S = $d['saetze']; $P = $d['start'] ?? []; $D = $d['drucker'] ?? []; $T = $d['trockner'] ?? [];
   $en = num($S['energy'] ?? 0); $wage = num($S['labor'] ?? 0);
   $mat = $g * $q / 1000 * num($M['preis_kg'] ?? 0);
