@@ -5,7 +5,7 @@
   var API = '/api/preis.php';
   var datei = el('pr-datei'), zone = el('pr-zone'), meldung = el('pr-meldung'), felder = el('pr-felder'), erg = el('pr-ergebnis');
   if (!datei) { return; }
-  var opt = null, messung = null, dateiObj = null, nr = 0, timer = 0, letzter = null;
+  var opt = null, messung = null, dateiObj = null, nr = 0, timer = 0, letzter = null, merk = {};
 
   function fehler(t) { meldung.textContent = t || ''; meldung.hidden = !t; }
   function euro(x) { return Number(x).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }); }
@@ -47,11 +47,13 @@
     var a = gewaehlt(), id = ++nr;
     var koerper = Object.assign({}, a, { volumen_cm3: messung.volumen_cm3, flaeche_unten_cm2: messung.flaeche_unten_cm2, flaeche_oben_cm2: messung.flaeche_oben_cm2, flaeche_seite_cm2: messung.flaeche_seite_cm2 });
     erg.hidden = false; erg.classList.add('pr-laedt');
-    fetch(API + '?rechnen', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(koerper) })
+    var schluessel = JSON.stringify(koerper), bekannt = merk[schluessel];   // gleiche Angaben nicht erneut anfragen (die Schnittstelle begrenzt die Anfragen je Stunde)
+    (bekannt ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(bekannt); }, status: 200 }) : fetch(API + '?rechnen', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: schluessel }))
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: r.status === 429 ? 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten noch einmal.' : 'Der Preis konnte gerade nicht berechnet werden.' }; }).then(function (j) { if (r.status === 429 && j && !j.error) { j.error = 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten noch einmal.'; } return j; }); })
       .then(function (j) {
         if (id !== nr) { return; }
         erg.classList.remove('pr-laedt');
+        if (j && j.ok) { merk[schluessel] = j; }
         if (!j || !j.ok) { fehler((j && j.error) || 'Der Preis konnte gerade nicht berechnet werden.'); el('pr-preise').hidden = true; el('pr-anfragen').hidden = true; letzter = null; return; }
         fehler('');
         letzter = { stueck: j.preis_stueck, gesamt: j.preis_gesamt, a: a };
@@ -61,7 +63,7 @@
         el('pr-preise').hidden = false; el('pr-anfragen').hidden = false;
       }).catch(function () { if (id !== nr) { return; } erg.classList.remove('pr-laedt'); fehler('Der Preis konnte gerade nicht berechnet werden. Bitte versuchen Sie es noch einmal.'); });
   }
-  function verzoegert() { window.clearTimeout(timer); timer = window.setTimeout(rechnen, 350); }
+  function verzoegert() { window.clearTimeout(timer); timer = window.setTimeout(rechnen, 600); }
 
   function dateiWaehlen(f) {
     fehler(''); erg.hidden = true; el('pr-preise').hidden = true; el('pr-anfragen').hidden = true; messung = null; dateiObj = null; felder.hidden = true; el('pr-gewaehlt').hidden = true;
