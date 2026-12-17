@@ -54,6 +54,38 @@
       }
     } catch (x) { /* ohne Anhang weiter */ }
   })();
+
+  // Anfrage aus dem 3D-Druck-Preisrechner (?preis=1&...): Thema, Material und Nachricht vorbelegen, STL aus dem Browser anhängen
+  (function () {
+    if (!/[?&]preis=1(&|$)/.test(location.search)) { return; }
+    var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 120); };
+    art.value = '3D-Druck';
+    var mat = document.getElementById('f-mat');
+    if (mat) {
+      var wunsch = g('material').toLowerCase();
+      for (var i = 0; i < mat.options.length; i++) { if (mat.options[i].text.toLowerCase() === wunsch) { mat.selectedIndex = i; break; } }
+    }
+    if (text && !text.value) {
+      text.value = 'Anfrage aus dem 3D-Druck-Preisrechner\n\nDatei: ' + g('datei') + '\nTeil: ' + g('mass') + '\nMaterial: ' + g('material') + '\nFüllung: ' + g('fuellung') +
+        '\nWände: ' + g('waende') + ', Bodenschichten: ' + g('boden') + ', Deckenschichten: ' + g('decke') + '\nMenge: ' + g('menge') +
+        '\nAngezeigter Richtpreis: ' + g('stueck') + ' € pro Stück, ' + g('gesamt') + ' € gesamt\n\nWeitere Wünsche: ';
+    }
+    try {
+      var rq = indexedDB.open('sz-datei', 1), eingabe = document.getElementById('f-dat');
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('d'); };
+      rq.onsuccess = function () {
+        var db = rq.result, get = db.transaction('d', 'readonly').objectStore('d').get('letzte');
+        get.onsuccess = function () {
+          var f = get.result;
+          if (f && eingabe && typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer(); dt.items.add(new File([f], f.name || 'Datei.stl', { type: 'model/stl' }));
+            eingabe.files = dt.files; eingabe.dispatchEvent(new Event('change'));
+            db.transaction('d', 'readwrite').objectStore('d').delete('letzte');
+          }
+        };
+      };
+    } catch (x) { /* ohne Anhang weiter */ }
+  })();
   art.addEventListener('change', umschalten);
   umschalten();
 })();

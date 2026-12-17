@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-Druck-Preisrechner: Richtpreis für Ihre STL-Datei | 3DPrintedParts</title>
+<meta name="description" content="STL-Datei hochladen und sofort einen unverbindlichen Richtpreis für Ihren 3D-Druck erhalten. Material, Füllung und Menge wählen. 3DPrintedParts, Walheim.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.3dprintedparts.de/preisrechner/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="3DPrintedParts">
+<meta property="og:title" content="3D-Druck-Preisrechner: Richtpreis für Ihre STL-Datei | 3DPrintedParts">
+<meta property="og:description" content="STL-Datei hochladen und sofort einen unverbindlichen Richtpreis für Ihren 3D-Druck erhalten. Material, Füllung und Menge wählen. 3DPrintedParts, Walheim.">
+<meta property="og:url" content="https://www.3dprintedparts.de/preisrechner/">
+<meta property="og:image" content="https://www.3dprintedparts.de/img/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3Dprintedparts: 3D-Druck, CAD und 3D-Scan aus Walheim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.3dprintedparts.de/img/og-bild.jpg">
+<link rel="icon" type="image/png" href="https://www.3dprintedparts.de/favicon.png">
+<link rel="apple-touch-icon" href="https://www.3dprintedparts.de/apple-touch-icon.png">
+<script src="/js/design.js?v=5"></script>
+<link rel="stylesheet" href="../css/style.css?v=208">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../js/main.js?v=37" defer></script>
+<link rel="stylesheet" href="preisrechner.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://www.3dprintedparts.de/"}, {"@type": "ListItem", "position": 2, "name": "3D-Druck-Preisrechner", "item": "https://www.3dprintedparts.de/preisrechner/"}]}</script>
+</head>
+<body>
+<a class="zurueck-sichtbar" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="huelle">
+<a class="logo" href="../index.html" aria-label="3Dprintedparts, zur Startseite"><img src="../img/logo.png?v=5" alt="3Dprintedparts" width="185" height="67" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'3Dprintedparts'}))"></a>
+<button class="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+<nav class="nav" id="nav" aria-label="Hauptmenü">
+<div class="mit-unter"><a href="../index.html#leistungen">Leistungen</a><div class="unter"><a href="../3d-druck/index.html">3D-Druck</a><a href="../3d-scan/index.html">3D-Scan</a><a href="../cad-konstruktion/index.html">CAD-Konstruktion</a><a href="../schriftzug/index.html">3D-Schriftzug-Konfigurator</a><a href="../preisrechner/index.html">3D-Druck-Preisrechner</a><a href="../filament/bestellen/index.html">Filament-Shop</a></div></div>
+<a href="../index.html#werkstoffe">Werkstoffe</a><a href="../index.html#referenzen">Referenzen</a><a href="../faq/index.html">FAQ</a><a href="../konto/">Kundenbereich</a>
+<a class="tel" href="tel:+497143959011">07143 959011</a>
+<a class="shop-link" href="../filament/bestellen/index.html"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6"/></svg>Filament-Shop</a>
+<a class="knopf klein" href="../kontakt/index.html">Angebot anfragen</a>
+</nav></div></header>
+<main id="inhalt">
+<section class="seitenkopf schichten kontakt"><div class="huelle"><p class="krumen"><a href="../index.html">Start</a> / 3D-Druck-Preisrechner</p><h1>3D-Druck-Preisrechner</h1>
+<p class="lead">STL-Datei auswählen, Material und Füllung festlegen und sofort einen unverbindlichen Richtpreis sehen.</p></div></section>
+<section class="abschnitt"><div class="huelle"><div class="pr-grid">
+<div>
+<label class="pr-zone" id="pr-zone" hidden><b>STL-Datei auswählen oder hierher ziehen</b><span>Nur STL, bis 10 MB. Die Datei bleibt auf Ihrem Gerät, für den Preis wird sie nicht hochgeladen.</span><input id="pr-datei" type="file" accept=".stl,model/stl"></label>
+<div class="pr-nichtda" id="pr-nichtda" hidden><b>Der Preisrechner ist gerade nicht verfügbar.</b><p>Bitte fragen Sie Ihr Angebot direkt an, wir melden uns mit einem Preis.</p><a class="knopf" href="../kontakt/index.html">Angebot anfragen</a></div>
+<p class="pr-meldung" id="pr-meldung" role="alert" hidden></p>
+<p class="pr-gewaehlt" id="pr-gewaehlt" hidden><b id="pr-name"></b><br>Teil: <span id="pr-mass"></span></p>
+<div class="pr-ergebnis" id="pr-ergebnis" hidden aria-live="polite">
+<div id="pr-preise" hidden>
+<div class="pr-preis"><span>Stückpreis</span><strong id="pr-stueck"></strong></div>
+<div class="pr-preis klein"><span>Gesamtpreis <small id="pr-menge-out"></small></span><strong id="pr-gesamt"></strong></div>
+<p class="pr-hinweis">Unverbindlicher Richtpreis, das genaue Angebot folgt. Preise ohne Ausweis der Umsatzsteuer (Kleinunternehmer nach § 19 UStG).</p>
+</div>
+<div id="pr-anfragen" hidden><button type="button" class="knopf" id="pr-anfrage">Angebot anfragen</button> <span class="sz-klein" style="font-size:.9rem">Datei und Auswahl werden in die Anfrage übernommen.</span></div>
+</div>
+</div>
+<div class="formular pr-felder" id="pr-felder" hidden>
+<h2 class="konto-h2">Ihre Auswahl</h2>
+<div class="pr-zeilen">
+<div><label for="pr-menge">Menge</label><input id="pr-menge" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric"></div>
+<div style="grid-column: span 2"><label for="pr-material">Material</label><select id="pr-material"></select></div>
+</div>
+<label id="pr-fuell-l">Füllung</label>
+<div class="pr-fuell" id="pr-fuellung" role="radiogroup" aria-labelledby="pr-fuell-l"></div>
+<div class="pr-zeilen">
+<div><label for="pr-waende">Wände</label><select id="pr-waende"></select></div>
+<div><label for="pr-boden">Bodenschichten</label><select id="pr-boden"></select></div>
+<div><label for="pr-decke">Deckenschichten</label><select id="pr-decke"></select></div>
+</div>
+</div>
+</div></div></section>
+<section class="abschnitt"><div class="huelle"><h2>So funktioniert es</h2>
+<ol class="pr-schritte"><li><b>STL-Datei wählen</b>Das Teil wird direkt in Ihrem Browser vermessen. Die Datei wird dafür nicht übertragen.</li><li><b>Auswahl treffen</b>Menge, Material, Füllung sowie Wände, Boden- und Deckenschichten festlegen. Die Vorgaben passen für die meisten Teile.</li><li><b>Richtpreis ansehen</b>Der Preis wird sofort berechnet. Mit „Angebot anfragen“ senden Sie uns Datei und Auswahl, das genaue Angebot folgt nach Prüfung.</li></ol>
+<p class="sz-klein" style="margin-top:1rem">Der Richtpreis ist eine Berechnung aus Ihrer Auswahl und der Form des Teils. Aufwändige Teile, zum Beispiel mit vielen Stützen, Nacharbeit oder besonderen Anforderungen, können im Angebot abweichen.</p></div></section>
+</main>
+<footer class="fuss"><div class="huelle">
+<div><h2>3Dprintedparts – Sascha Priwall</h2>
+<p>Bergstraße 5<br>74399 Walheim</p>
+<p><a href="tel:+497143959011">07143 959011</a><br><a href="mailto:kontakt@3dprintedparts.de">kontakt@3dprintedparts.de</a></p></div>
+<div><h2>Leistungen</h2><ul>
+<li><a href="../3d-druck/index.html">3D-Druck</a></li><li><a href="../3d-scan/index.html">3D-Scan</a></li><li><a href="../cad-konstruktion/index.html">CAD-Konstruktion</a></li><li><a href="../schriftzug/index.html">3D-Schriftzug-Konfigurator</a></li><li><a href="../preisrechner/index.html">3D-Druck-Preisrechner</a></li>
+<li><a href="../filament/bestellen/index.html">Filament-Shop</a></li><li><a href="../faq/index.html">FAQ</a></li></ul></div>
+<div><h2>Rechtliches</h2><ul>
+<li><a href="../impressum/index.html">Impressum</a></li><li><a href="../datenschutz/index.html">Datenschutz</a></li>
+<li><a href="../agb/index.html">AGB</a></li><li><a href="../widerruf/index.html">Widerrufsbelehrung</a></li><li><a href="#" data-cookie-einstellungen>Cookie-Einstellungen</a></li></ul></div>
+<div><h2>Folgen Sie uns</h2><ul><li><a href="https://www.facebook.com/profile.php?id=61576815359663" target="_blank" rel="noopener me">Facebook</a></li><li><a href="https://www.instagram.com/3dprintedparts_sp/" target="_blank" rel="noopener me">Instagram</a></li><li><a href="https://www.linkedin.com/company/3dprintedparts-sascha-priwall/" target="_blank" rel="noopener me">LinkedIn</a></li></ul></div>
+<p class="klein-text">© 2026 3Dprintedparts – Sascha Priwall. Alle Rechte vorbehalten.</p>
+</div></footer>
+<script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
+<script src="stl-messen.js?v=1" defer></script>
+<script src="preisrechner.js?v=1" defer></script>
+<script src="../js/consent.js?v=37" defer></script>
+</body>
+</html>
