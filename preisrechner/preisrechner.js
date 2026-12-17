@@ -72,7 +72,8 @@
     if (f.size > 10 * 1024 * 1024) { fehler('Die Datei ist größer als 10 MB. Bitte senden Sie uns die Datei direkt über die Anfrage.'); datei.value = ''; return; }
     f.arrayBuffer().then(function (buf) {
       var m;
-      try { m = window.stlMessen(buf); } catch (e) { fehler(e.message || 'Die STL-Datei konnte nicht gelesen werden.'); datei.value = ''; return; }
+      try { m = window.stlMessen(buf); } catch (e) { m = null; }
+      if (!m) { fehler('Die STL-Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist.'); datei.value = ''; return; }
       messung = m; dateiObj = f;
       el('pr-name').textContent = f.name;
       el('pr-mass').textContent = m.mass_mm.map(function (x) { return x.toLocaleString('de-DE', { maximumFractionDigits: 1 }); }).join(' × ') + ' mm';
