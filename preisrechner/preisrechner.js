@@ -5,7 +5,7 @@
   var API = '/api/preis.php';
   var datei = el('pr-datei'), zone = el('pr-zone'), meldung = el('pr-meldung'), felder = el('pr-felder'), erg = el('pr-ergebnis');
   if (!datei) { return; }
-  var opt = null, messung = null, dateiObj = null, nr = 0, timer = 0, letzter = null, merk = {};
+  var opt = null, messung = null, dateiObj = null, nr = 0, timer = 0, letzter = null, merk = {}, dateiNr = 0;
 
   function fehler(t) { meldung.textContent = t || ''; meldung.hidden = !t; }
   function euro(x) { return Number(x).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }); }
@@ -45,10 +45,10 @@
   function rechnen() {
     if (!messung || !opt) { return; }
     var a = gewaehlt(), id = ++nr;
-    var koerper = Object.assign({}, a, { volumen_cm3: messung.volumen_cm3, flaeche_unten_cm2: messung.flaeche_unten_cm2, flaeche_oben_cm2: messung.flaeche_oben_cm2, flaeche_seite_cm2: messung.flaeche_seite_cm2 });
+    var koerper = Object.assign({}, a, { schichthoehe: messung.schichthoehe, L: messung.L, A: messung.A });
     erg.hidden = false; erg.classList.add('pr-laedt');
-    var schluessel = JSON.stringify(koerper), bekannt = merk[schluessel];   // gleiche Angaben nicht erneut anfragen (die Schnittstelle begrenzt die Anfragen je Stunde)
-    (bekannt ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(bekannt); }, status: 200 }) : fetch(API + '?rechnen', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: schluessel }))
+    var schluessel = dateiNr + JSON.stringify(a), bekannt = merk[schluessel];   // gleiche Angaben nicht erneut anfragen (die Schnittstelle begrenzt die Anfragen je Stunde)
+    (bekannt ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(bekannt); }, status: 200 }) : fetch(API + '?rechnen', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(koerper) }))
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: r.status === 429 ? 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten noch einmal.' : 'Der Preis konnte gerade nicht berechnet werden.' }; }).then(function (j) { if (r.status === 429 && j && !j.error) { j.error = 'Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten noch einmal.'; } return j; }); })
       .then(function (j) {
         if (id !== nr) { return; }
@@ -72,9 +72,9 @@
     if (f.size > 10 * 1024 * 1024) { fehler('Die Datei ist größer als 10 MB. Bitte senden Sie uns die Datei direkt über die Anfrage.'); datei.value = ''; return; }
     f.arrayBuffer().then(function (buf) {
       var m;
-      try { m = window.stlMessen(buf); } catch (e) { m = null; }
-      if (!m) { fehler('Die STL-Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist.'); datei.value = ''; return; }
-      messung = m; dateiObj = f;
+      try { m = window.stlSchichten(buf, opt.schichthoehe); } catch (e) { m = null; }
+      if (!m) { fehler('Die STL-Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist und nicht höher als 1000 mm ist.'); datei.value = ''; return; }
+      messung = m; dateiObj = f; dateiNr++;
       el('pr-name').textContent = f.name;
       el('pr-mass').textContent = m.mass_mm.map(function (x) { return x.toLocaleString('de-DE', { maximumFractionDigits: 1 }); }).join(' × ') + ' mm';
       el('pr-gewaehlt').hidden = false; felder.hidden = false;

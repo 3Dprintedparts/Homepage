@@ -1,7 +1,7 @@
 <?php
 /*
  * 3D-Druck-Kalkulator → Homepage: Preisrechner (unverbindlicher Richtpreis aus einer STL-Datei)
- * Version 1.0 (App 1.3.77)
+ * Version 2.0 (App 1.3.78): Rechnung Schicht für Schicht (Umriss und Querschnitt je Schicht aus der STL), Faktoren aus dem Abgleich mit dem Slicer
  *
  * Hochladen nach:  /api/preis.php   (nutzt /api/kalk-config.php wie filament-bestand.php)
  *
@@ -12,7 +12,7 @@
  *   ?optionen   → Materialnamen und Auswahl (Wände, Boden, Decke, Füllung) – ohne Preise, ohne Sätze
  * POST  (öffentlich, für die Seite)
  *   ?rechnen    JSON {material, waende, boden, decke, fuellung (id der Stufe), menge,
- *                     volumen_cm3, flaeche_unten_cm2, flaeche_oben_cm2, flaeche_seite_cm2}
+ *                     schichthoehe, L: [Umriss je Schicht in mm], A: [Querschnitt je Schicht in mm²]}   (aus stlSchichten())
  *               → {"ok":true,"preis_stueck":…,"preis_gesamt":…}   (nur der Preis, nichts anderes)
  *
  * Gespeichert wird /api/daten/preisrechner.json (Ordner per .htaccess gesperrt).
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   out(['ok' => true, 'stand' => (string)($d['stand'] ?? ''), 'materialien' => $M,
     'waende' => $a['waende'] ?? null, 'boden' => $a['boden'] ?? null, 'decke' => $a['decke'] ?? null,
     'fuellung' => ['stufen' => array_map(fn($f) => ['id' => (string)($f['id'] ?? ''), 'name' => (string)($f['name'] ?? ''), 'text' => (string)($f['text'] ?? '')], (array)($a['fuellung']['stufen'] ?? [])), 'std' => (string)($a['fuellung']['std'] ?? '')],
-    'menge_max' => 1000]);
+    'menge_max' => 1000, 'schichthoehe' => num($d['rechen']['lh'] ?? 0.2)]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') out(['ok' => false, 'error' => 'nur GET oder POST'], 405);
 
@@ -57,7 +57,7 @@ if (isset($_GET['rechnen'])) {
   $T[] = $now; @file_put_contents($rf, implode("\n", $T), LOCK_EX);
 
   $d = $load(); if (!$d) out(['ok' => false, 'error' => 'Der Preisrechner ist noch nicht eingerichtet.'], 503);
-  $in = json_decode((string)file_get_contents('php://input', false, null, 0, 20000), true);
+  $in = json_decode((string)file_get_contents('php://input', false, null, 0, 600000), true);
   if (!is_array($in)) out(['ok' => false, 'error' => 'Ungültige Anfrage.'], 400);
   $r = preis($d, $in);
   if (isset($r['error'])) out(['ok' => false, 'error' => $r['error']], 400);
@@ -77,7 +77,8 @@ $raw = file_get_contents('php://input', false, null, 0, 200001);
 if ($raw === false || strlen($raw) > 200000) out(['ok' => false, 'error' => 'Daten fehlen oder sind zu groß'], 400);
 $d = json_decode($raw, true);
 if (!is_array($d) || ($d['typ'] ?? '') !== 'preisrechner' || empty($d['materialien']) || empty($d['saetze'])) out(['ok' => false, 'error' => 'Ungültige Daten'], 400);
-$test = preis($d, ['material' => $d['materialien'][0]['id'] ?? '', 'menge' => 1, 'volumen_cm3' => 10, 'flaeche_unten_cm2' => 5, 'flaeche_oben_cm2' => 5, 'flaeche_seite_cm2' => 20]);
+$lh0 = num($d['rechen']['lh'] ?? 0.2); $nt = max(1, (int)round(10 / $lh0));
+$test = preis($d, ['material' => $d['materialien'][0]['id'] ?? '', 'menge' => 1, 'schichthoehe' => $lh0, 'L' => array_fill(0, $nt, 40), 'A' => array_fill(0, $nt, 100)]);
 if (isset($test['error'])) out(['ok' => false, 'error' => 'Probe-Rechnung fehlgeschlagen: ' . $test['error']], 400);
 if (@file_put_contents($FILE, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX) === false) out(['ok' => false, 'error' => 'Konnte nicht gespeichert werden'], 500);
 out(['ok' => true, 'info' => count($d['materialien']) . ' Materialien gespeichert']);
@@ -86,6 +87,18 @@ out(['ok' => true, 'info' => count($d['materialien']) . ' Materialien gespeicher
 function opt(array $o, $v, string $k): ?int {
   $x = $o[$k] ?? null; if (!is_array($x)) return null; $mn = (int)($x['min'] ?? 0); $mx = (int)($x['max'] ?? 0); $sd = (int)($x['std'] ?? $mn);
   if ($v === null || $v === '') return $sd; $n = (int)round(num($v, -1)); return ($n >= $mn && $n <= $mx) ? $n : null;
+}
+/* Roh-Rechnung je Schicht – Spiegel von hpRoh() in der App: Wände, volle Flächen (unten/oben und an Absätzen), Füllung; Zeit aus Weglängen */
+function schichten(array $L, array $A, int $w, int $bo, int $de, float $pct, float $lw, float $lh, float $vW, float $vS, float $vI, float $tL): array {
+  $n = count($L); $vol = 0.0; $s = 0.0;
+  for ($i = 0; $i < $n; $i++) {
+    $wa = min($A[$i], $L[$i] * $w * $lw); $inn = $A[$i] - $wa; $up = INF; $dn = INF;
+    for ($j = 1; $j <= $de; $j++) $up = min($up, $i + $j < $n ? $A[$i + $j] : 0.0);
+    for ($j = 1; $j <= $bo; $j++) $dn = min($dn, $i - $j >= 0 ? $A[$i - $j] : 0.0);
+    $sol = min($inn, max(0.0, $A[$i] - $up, $A[$i] - $dn)); $inf = ($inn - $sol) * $pct / 100;
+    $vol += ($wa + $sol + $inf) * $lh; $s += $L[$i] * $w / $vW + $sol / $lw / $vS + $inf / $lw / $vI + $tL;
+  }
+  return ['mm3' => $vol, 's' => $s];
 }
 function preis(array $d, array $in): array {
   $M = null; foreach (($d['materialien'] ?? []) as $m) if ((string)($m['id'] ?? '') === (string)($in['material'] ?? '')) { $M = $m; break; }
@@ -97,15 +110,14 @@ function preis(array $d, array $in): array {
   foreach ((array)($a['fuellung']['stufen'] ?? []) as $f) if ((string)($f['id'] ?? '') === $fid) { $fu = num($f['pct'] ?? 0); break; }
   if ($fu === null || $fu < 0 || $fu > 100) return ['error' => 'Ungültige Füllung.'];
   $q = (int)round(num($in['menge'] ?? 1, 0)); if ($q < 1 || $q > 1000) return ['error' => 'Stückzahl 1 bis 1000.'];
-  $V = num($in['volumen_cm3'] ?? 0); $Au = num($in['flaeche_unten_cm2'] ?? 0); $Ao = num($in['flaeche_oben_cm2'] ?? 0); $As = num($in['flaeche_seite_cm2'] ?? 0);
-  if (!($V > 0) || $V > 100000 || $Au < 0 || $Ao < 0 || $As < 0 || $Au + $Ao + $As > 200000) return ['error' => 'Die Datei konnte nicht ausgewertet werden.'];
-  $R = $d['rechen'] ?? []; $lw = num($R['lw'] ?? 0.42); $lh = num($R['lh'] ?? 0.2); $sup = num($R['stuetzen'] ?? 0); $gh = num($R['gh'] ?? 18);
-  if (!($gh > 0)) return ['error' => 'Preisrechner nicht vollständig eingerichtet.'];
-  // Gewicht je Stück: Wände + Boden + Decke + Füllung des Rests, × Dichte, + Zuschlag für Stützen
-  $shell = $As * $w * $lw / 10 + $Au * $bo * $lh / 10 + $Ao * $de * $lh / 10; if ($shell > $V) $shell = $V;
-  $cm3 = $shell + ($V - $shell) * $fu / 100;
-  $g = $cm3 * num($M['dichte'] ?? 1.24) * (1 + $sup / 100);
-  $h = $g / $gh; // Stunden je Stück (1 Teil je Platte)
+  $R = $d['rechen'] ?? []; $lw = num($R['lw'] ?? 0.42); $lh = num($R['lh'] ?? 0.2); $sup = num($R['stuetzen'] ?? 0); $gf = num($R['gf'] ?? 1); $tf = num($R['tf'] ?? 1); $grund = num($R['grund'] ?? 0); $v = $R['v'] ?? [];
+  $L = $in['L'] ?? null; $A = $in['A'] ?? null;
+  if (!is_array($L) || !is_array($A) || count($L) !== count($A) || count($L) < 1 || count($L) > 5000 || abs(num($in['schichthoehe'] ?? 0) - $lh) > 1e-6) return ['error' => 'Die Datei konnte nicht ausgewertet werden.'];
+  $L = array_map(fn($x) => max(0.0, num($x)), array_values($L)); $A = array_map(fn($x) => max(0.0, num($x)), array_values($A));
+  if (max($A) <= 0 || max($A) > 250000) return ['error' => 'Die Datei konnte nicht ausgewertet werden.'];
+  $raw = schichten($L, $A, $w, $bo, $de, $fu, $lw, $lh, num($v['vW'] ?? 80), num($v['vS'] ?? 120), num($v['vI'] ?? 200), num($v['tL'] ?? 1.5));
+  $g = $raw['mm3'] / 1000 * $gf * num($M['dichte'] ?? 1.24) * (1 + $sup / 100);
+  $h = ($raw['s'] * $tf + $grund * 60) / 3600; // Stunden je Stück (1 Teil je Platte)
   $S = $d['saetze']; $P = $d['start'] ?? []; $D = $d['drucker'] ?? []; $T = $d['trockner'] ?? [];
   $en = num($S['energy'] ?? 0); $wage = num($S['labor'] ?? 0);
   $mat = $g * $q / 1000 * num($M['preis_kg'] ?? 0);
