@@ -78,7 +78,7 @@
     return zipEintrag(buf, function (n) { return /(^|\/)3dmodel\.model$/i.test(n); }).then(function (u8) {
       var T = modellZuDreiecken(new TextDecoder().decode(u8));
       if (!T.length) { throw new Error('leer'); }
-      return window.netzeZuStl([{ pos: T, idx: null }]);
+      return netzeZuStl([{ pos: T, idx: null }]);
     });
   }
   // --- STEP über occt-import-js (liegt unter /preisrechner/vendor/) ---
@@ -100,7 +100,7 @@
       if (!r || !r.success) { throw new Error('STEP nicht lesbar'); }
       if (!r.meshes || !r.meshes.length) { throw new Error('STEP leer'); }
       // occt-import-js liefert Millimeter (Einheit der Datei wird umgerechnet, mit cube-m/-in/-mm geprüft)
-      return window.netzeZuStl(r.meshes.map(function (m) { return { pos: m.attributes.position.array, idx: m.index && m.index.array }; }));
+      return netzeZuStl(r.meshes.map(function (m) { return { pos: m.attributes.position.array, idx: m.index && m.index.array }; }));
     });
   }
   window.PR_FORMATE = { von3mf: von3mf, vonStep: vonStep, stepVorhanden: function () { return ladeOcct().then(function () { return true; }, function () { return false; }); } };

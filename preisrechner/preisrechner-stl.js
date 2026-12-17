@@ -46,5 +46,3 @@ function netzeZuStl(netze) { // netze: [{ pos: [x,y,z, …], idx: [a,b,c, …] o
       for (let k = 0; k < 3; k++) { const v = m.idx ? m.idx[i * 3 + k] : i * 3 + k; dv.setFloat32(o + k * 12, m.pos[v * 3], true); dv.setFloat32(o + k * 12 + 4, m.pos[v * 3 + 1], true); dv.setFloat32(o + k * 12 + 8, m.pos[v * 3 + 2], true); } } }
   return buf;
 }
-
-window.stlSchichten = stlSchichten; window.netzeZuStl = netzeZuStl;

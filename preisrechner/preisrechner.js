@@ -88,7 +88,7 @@
       if (meine !== dateiNr) { return; }
       meldung.classList.remove('pr-info'); fehler('');
       var m;
-      try { m = window.stlSchichten(buf, opt.schichthoehe); } catch (e) { m = null; }
+      try { m = stlSchichten(buf, opt.schichthoehe); } catch (e) { m = null; }
       if (!m) { fehler('Die Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist und nicht höher als 1000 mm ist.'); datei.value = ''; return; }
       messung = m; dateiObj = f; el('pr-teil').hidden = false;
       el('pr-name').textContent = f.name;
