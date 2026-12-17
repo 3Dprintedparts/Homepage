@@ -42,19 +42,21 @@
 </nav></div></header>
 <main id="inhalt">
 <section class="seitenkopf schichten kontakt"><div class="huelle"><p class="krumen"><a href="../index.html">Start</a> / 3D-Druck-Preisrechner</p><h1>3D-Druck-Preisrechner</h1>
-<p class="lead">STL-Datei auswählen, Material und Füllung festlegen und sofort einen unverbindlichen Richtpreis sehen.</p></div></section>
+<p class="lead">STL-, STEP- oder 3MF-Datei auswählen, Material und Füllung festlegen und sofort einen unverbindlichen Richtpreis sehen.</p></div></section>
 <section class="abschnitt"><div class="huelle"><div class="pr-grid">
 <div>
-<label class="pr-zone" id="pr-zone" hidden><b>STL-Datei auswählen oder hierher ziehen</b><span>Nur STL, bis 10 MB. Die Datei bleibt auf Ihrem Gerät, für den Preis wird sie nicht hochgeladen.</span><input id="pr-datei" type="file" accept=".stl,model/stl"></label>
+<label class="pr-zone" id="pr-zone" hidden><b>STL-, STEP- oder 3MF-Datei auswählen oder hierher ziehen</b><span>Bis 10 MB. Die Datei bleibt auf Ihrem Gerät, für den Preis wird sie nicht hochgeladen.</span><input id="pr-datei" type="file" accept=".stl,.step,.stp,.3mf"></label>
 <div class="pr-nichtda" id="pr-nichtda" hidden><b>Der Preisrechner ist gerade nicht verfügbar.</b><p>Bitte fragen Sie Ihr Angebot direkt an, wir melden uns mit einem Preis.</p><a class="knopf" href="../kontakt/index.html">Angebot anfragen</a></div>
 <p class="pr-meldung" id="pr-meldung" role="alert" hidden></p>
-<p class="pr-gewaehlt" id="pr-gewaehlt" hidden><b id="pr-name"></b><br>Teil: <span id="pr-mass"></span></p>
+<div class="pr-vorschau" id="pr-vorschau" hidden><canvas id="pr-canvas" aria-label="3D-Vorschau Ihrer Datei, mit der Maus oder dem Finger drehbar" role="img"></canvas><small>Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen</small></div>
+<p class="pr-gewaehlt" id="pr-gewaehlt" hidden><b id="pr-name"></b><br><span id="pr-teil">Teil: <span id="pr-mass"></span></span></p>
 <div class="pr-ergebnis" id="pr-ergebnis" hidden aria-live="polite">
 <div id="pr-preise" hidden>
 <div class="pr-preis"><span>Stückpreis</span><strong id="pr-stueck"></strong></div>
 <div class="pr-preis klein"><span>Gesamtpreis <small id="pr-menge-out"></small></span><strong id="pr-gesamt"></strong></div>
 <p class="pr-hinweis">Unverbindlicher Richtpreis, das genaue Angebot folgt. Preise ohne Ausweis der Umsatzsteuer (Kleinunternehmer nach § 19 UStG).</p>
 </div>
+<p class="pr-hinweis" id="pr-step" hidden>Diese STEP-Datei können wir hier nicht automatisch auswerten. Senden Sie sie mit der Anfrage, wir melden uns mit Ihrem Preis.</p>
 <div id="pr-anfragen" hidden><button type="button" class="knopf" id="pr-anfrage">Angebot anfragen</button> <span class="sz-klein" style="font-size:.9rem">Datei und Auswahl werden in die Anfrage übernommen.</span></div>
 </div>
 </div>
@@ -74,7 +76,7 @@
 </div>
 </div></div></section>
 <section class="abschnitt"><div class="huelle"><h2>So funktioniert es</h2>
-<ol class="pr-schritte"><li><b>STL-Datei wählen</b>Das Teil wird direkt in Ihrem Browser vermessen. Die Datei wird dafür nicht übertragen.</li><li><b>Auswahl treffen</b>Menge, Material, Füllung sowie Wände, Boden- und Deckenschichten festlegen. Die Vorgaben passen für die meisten Teile.</li><li><b>Richtpreis ansehen</b>Der Preis wird sofort berechnet. Mit „Angebot anfragen“ senden Sie uns Datei und Auswahl, das genaue Angebot folgt nach Prüfung.</li></ol>
+<ol class="pr-schritte"><li><b>Datei wählen</b>Das Teil wird direkt in Ihrem Browser vermessen. Die Datei wird dafür nicht übertragen.</li><li><b>Auswahl treffen</b>Menge, Material, Füllung sowie Wände, Boden- und Deckenschichten festlegen. Die Vorgaben passen für die meisten Teile.</li><li><b>Richtpreis ansehen</b>Der Preis wird sofort berechnet. Mit „Angebot anfragen“ senden Sie uns Datei und Auswahl, das genaue Angebot folgt nach Prüfung.</li></ol>
 <p class="sz-klein" style="margin-top:1rem">Der Richtpreis ist eine Berechnung aus Ihrer Auswahl und der Form des Teils. Aufwändige Teile, zum Beispiel mit vielen Stützen, Nacharbeit oder besonderen Anforderungen, können im Angebot abweichen.</p></div></section>
 </main>
 <footer class="fuss"><div class="huelle">
@@ -91,8 +93,10 @@
 <p class="klein-text">© 2026 3Dprintedparts – Sascha Priwall. Alle Rechte vorbehalten.</p>
 </div></footer>
 <script>window.DATENSCHUTZ_URL="/datenschutz/index.html";</script>
-<script src="stl-messen.js?v=3" defer></script>
-<script src="preisrechner.js?v=4" defer></script>
+<script src="stl-messen.js?v=4" defer></script>
+<script src="formate.js?v=1" defer></script>
+<script src="vorschau.js?v=1" defer></script>
+<script src="preisrechner.js?v=6" defer></script>
 <script src="../js/consent.js?v=37" defer></script>
 </body>
 </html>

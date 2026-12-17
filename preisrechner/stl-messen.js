@@ -28,4 +28,23 @@ function stlSchichten(buf, lh) {
   const r2 = (v) => Math.round(v * 100) / 100;
   return { schichthoehe: lh, L: Array.from(L, r2), A: Array.from(A, (a) => r2(Math.max(0, a))), volumen_cm3: Math.abs(V) / 1000, mass_mm: mx.map((v, i) => Math.round((v - mn[i]) * 10) / 10) };
 }
-window.stlSchichten = stlSchichten;
+
+/*
+ * STEP (.step/.stp) und 3MF: erst in Dreiecke umwandeln, dann wie eine STL-Datei schneiden.
+ *   STEP: mit occt-import-js (OpenCascade als WebAssembly, LGPL-2.1, ca. 8 MB – auf dem eigenen Webspace ablegen):
+ *     const occt = await occtimportjs(); const r = occt.ReadStepFile(new Uint8Array(buf), null);
+ *     if (!r.success) → Fehler;  const s = stlSchichten(netzeZuStl(r.meshes.map((m) => ({ pos: m.attributes.position.array, idx: m.index && m.index.array }))), opt.schichthoehe);
+ *   3MF: ZIP (z. B. JSZip) → 3D/3dmodel.model (XML) → <vertex x y z> und <triangle v1 v2 v3> je Objekt → netzeZuStl([{ pos, idx }]).
+ *     Achtung: Bauteile mit <item transform="…"> bzw. <component> vorher umrechnen; Einheit steht in <model unit="…"> (Standard: Millimeter).
+ * Maßeinheit muss Millimeter sein (bei STEP üblich).
+ */
+function netzeZuStl(netze) { // netze: [{ pos: [x,y,z, …], idx: [a,b,c, …] oder null }]
+  let n = 0; for (const m of netze) n += (m.idx ? m.idx.length : m.pos.length / 3) / 3;
+  n = Math.floor(n); const buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf); dv.setUint32(80, n, true); let t = 0;
+  for (const m of netze) { const c = (m.idx ? m.idx.length : m.pos.length / 3) / 3;
+    for (let i = 0; i < c; i++, t++) { const o = 84 + t * 50 + 12;
+      for (let k = 0; k < 3; k++) { const v = m.idx ? m.idx[i * 3 + k] : i * 3 + k; dv.setFloat32(o + k * 12, m.pos[v * 3], true); dv.setFloat32(o + k * 12 + 4, m.pos[v * 3 + 1], true); dv.setFloat32(o + k * 12 + 8, m.pos[v * 3 + 2], true); } } }
+  return buf;
+}
+
+window.stlSchichten = stlSchichten; window.netzeZuStl = netzeZuStl;

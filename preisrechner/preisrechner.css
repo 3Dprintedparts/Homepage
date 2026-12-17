@@ -33,3 +33,12 @@
 html[data-theme="dunkel"] .pr-zone, html[data-theme="dunkel"] .pr-gewaehlt, html[data-theme="dunkel"] .pr-nichtda, html[data-theme="dunkel"] .pr-ergebnis, html[data-theme="dunkel"] .pr-schritte li { background: #1d2230; }
 html[data-theme="dunkel"] .pr-meldung { background: #3b1a18; color: #ffd9d6; }
 html[data-theme="dunkel"] .pr-stufe:has(input:checked), html[data-theme="dunkel"] .pr-zone:hover { background: rgba(120,140,255,.12); }
+
+.pr-vorschau { margin: .9rem 0 0; border: 1px solid var(--linie); border-radius: 12px; background: linear-gradient(#f4f6fb, #e4e8f3); overflow: hidden; }
+.pr-vorschau canvas { display: block; width: 100%; height: 320px; cursor: grab; }
+.pr-vorschau canvas:active { cursor: grabbing; }
+.pr-vorschau small { display: block; text-align: center; padding: .35rem; color: #555; }
+html[data-theme="dunkel"] .pr-vorschau { background: linear-gradient(#232a3d, #171b28); }
+html[data-theme="dunkel"] .pr-vorschau small { color: #b8bfd0; }
+.pr-meldung.pr-info { background: #eef2ff; border-color: #010080; color: #010080; }
+html[data-theme="dunkel"] .pr-meldung.pr-info { background: #1d2230; color: #c9d1ff; }

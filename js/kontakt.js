@@ -34,7 +34,9 @@
       if (best >= 0) { mat.selectedIndex = best; }
     }
     if (farbe) { farbe.value = g('farbe'); }
-    if (text && !text.value) {
+    if (text && !text.value && g('step')) {
+      text.value = 'Anfrage aus dem 3D-Druck-Preisrechner\n\nDatei: ' + g('datei') + ' (STEP, Preis bitte im Angebot)\n\nGewünschte Menge, Material und Wünsche: ';
+    } else if (text && !text.value) {
       text.value = 'Anfrage aus dem 3D-Schriftzug-Konfigurator (freistehende 3D-gedruckte Buchstaben)\n\n' +
         'Text: ' + g('text') + '\nSchrift: ' + g('schrift') + '\nBuchstabenhöhe: ' + g('hoehe') + ' cm\nDicke: ' + g('dicke') + ' mm\n' +
         'Gesamtbreite ca.: ' + g('breite') + ' cm\nMaterial: ' + g('material') + '\nFarbe: ' + g('farbe') + (g('bf') ? '\nFarben je Buchstabe: ' + g('bf') : '') + '\nStückzahl: ' + g('menge') + '\n' +
@@ -65,7 +67,9 @@
       var wunsch = g('material').toLowerCase();
       for (var i = 0; i < mat.options.length; i++) { if (mat.options[i].text.toLowerCase() === wunsch) { mat.selectedIndex = i; break; } }
     }
-    if (text && !text.value) {
+    if (text && !text.value && g('step')) {
+      text.value = 'Anfrage aus dem 3D-Druck-Preisrechner\n\nDatei: ' + g('datei') + ' (STEP, Preis bitte im Angebot)\n\nGewünschte Menge, Material und Wünsche: ';
+    } else if (text && !text.value) {
       text.value = 'Anfrage aus dem 3D-Druck-Preisrechner\n\nDatei: ' + g('datei') + '\nTeil: ' + g('mass') + '\nMaterial: ' + g('material') + '\nFüllung: ' + g('fuellung') +
         '\nWände: ' + g('waende') + ', Bodenschichten: ' + g('boden') + ', Deckenschichten: ' + g('decke') + '\nMenge: ' + g('menge') +
         '\nAngezeigter Richtpreis: ' + g('stueck') + ' € pro Stück, ' + g('gesamt') + ' € gesamt\n\nWeitere Wünsche: ';
@@ -78,7 +82,7 @@
         get.onsuccess = function () {
           var f = get.result;
           if (f && eingabe && typeof DataTransfer !== 'undefined') {
-            var dt = new DataTransfer(); dt.items.add(new File([f], f.name || 'Datei.stl', { type: 'model/stl' }));
+            var dt = new DataTransfer(); dt.items.add(new File([f], f.name || 'Datei.stl', { type: f.type || 'model/stl' }));
             eingabe.files = dt.files; eingabe.dispatchEvent(new Event('change'));
             db.transaction('d', 'readwrite').objectStore('d').delete('letzte');
           }

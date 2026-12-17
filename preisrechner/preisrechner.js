@@ -65,21 +65,44 @@
   }
   function verzoegert() { window.clearTimeout(timer); timer = window.setTimeout(rechnen, 600); }
 
+  function stepOhnePreis(f) {
+    // occt-import-js liegt (noch) nicht auf dem Server: Anfrage mit Datei, Preis im Angebot
+    dateiObj = f; dateiNr++;
+    el('pr-name').textContent = f.name; el('pr-teil').hidden = true; el('pr-gewaehlt').hidden = false;
+    erg.hidden = false; el('pr-preise').hidden = true; felder.hidden = true;
+    el('pr-anfragen').hidden = false; el('pr-step').hidden = false; letzter = { step: true, a: {} };
+  }
   function dateiWaehlen(f) {
-    fehler(''); erg.hidden = true; el('pr-preise').hidden = true; el('pr-anfragen').hidden = true; messung = null; dateiObj = null; felder.hidden = true; el('pr-gewaehlt').hidden = true;
+    fehler(''); erg.hidden = true; el('pr-preise').hidden = true; el('pr-anfragen').hidden = true; el('pr-step').hidden = true; messung = null; dateiObj = null; felder.hidden = true; el('pr-gewaehlt').hidden = true; el('pr-vorschau').hidden = true; letzter = null;
     if (!f) { return; }
-    if (!/\.stl$/i.test(f.name)) { fehler('Bitte eine STL-Datei wählen.'); datei.value = ''; return; }
+    var art = /\.stl$/i.test(f.name) ? 'stl' : /\.(step|stp)$/i.test(f.name) ? 'step' : /\.3mf$/i.test(f.name) ? '3mf' : '';
+    if (!art) { fehler('Bitte eine STL-, STEP- oder 3MF-Datei wählen.'); datei.value = ''; return; }
     if (f.size > 10 * 1024 * 1024) { fehler('Die Datei ist größer als 10 MB. Bitte senden Sie uns die Datei direkt über die Anfrage.'); datei.value = ''; return; }
+    var meine = ++dateiNr;
+    if (art !== 'stl') { fehler(''); meldung.textContent = 'Datei wird ausgewertet …'; meldung.hidden = false; meldung.classList.add('pr-info'); }
     f.arrayBuffer().then(function (buf) {
+      if (art === 'stl') { return buf; }
+      if (art === '3mf') { return window.PR_FORMATE.von3mf(buf); }
+      return window.PR_FORMATE.vonStep(buf).catch(function (e) { if (e && /occt fehlt/.test(e.message)) { e.ohneOcct = true; } throw e; });
+    }).then(function (buf) {
+      if (meine !== dateiNr) { return; }
+      meldung.classList.remove('pr-info'); fehler('');
       var m;
       try { m = window.stlSchichten(buf, opt.schichthoehe); } catch (e) { m = null; }
-      if (!m) { fehler('Die STL-Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist und nicht höher als 1000 mm ist.'); datei.value = ''; return; }
-      messung = m; dateiObj = f; dateiNr++;
+      if (!m) { fehler('Die Datei konnte nicht ausgewertet werden. Bitte prüfen Sie, ob das Modell geschlossen ist und nicht höher als 1000 mm ist.'); datei.value = ''; return; }
+      messung = m; dateiObj = f; el('pr-teil').hidden = false;
       el('pr-name').textContent = f.name;
       el('pr-mass').textContent = m.mass_mm.map(function (x) { return x.toLocaleString('de-DE', { maximumFractionDigits: 1 }); }).join(' × ') + ' mm';
       el('pr-gewaehlt').hidden = false; felder.hidden = false;
+      try { el('pr-vorschau').hidden = false; if (!window.stlVorschau(el('pr-canvas'), buf)) { el('pr-vorschau').hidden = true; } } catch (e) { el('pr-vorschau').hidden = true; }
       rechnen();
-    }).catch(function () { fehler('Die Datei konnte nicht gelesen werden.'); });
+    }).catch(function (e) {
+      if (meine !== dateiNr) { return; }
+      meldung.classList.remove('pr-info'); fehler('');
+      if (art === 'step' && e && e.ohneOcct) { stepOhnePreis(f); return; }
+      fehler(art === 'step' ? 'Die STEP-Datei konnte nicht ausgewertet werden. Sie können sie trotzdem mit der Anfrage senden.' : art === '3mf' ? 'Die 3MF-Datei konnte nicht gelesen werden.' : 'Die Datei konnte nicht gelesen werden.');
+      if (art !== 'stl') { stepOhnePreis(f); } else { datei.value = ''; }
+    });
   }
 
   datei.addEventListener('change', function () { dateiWaehlen(datei.files[0]); });
@@ -91,8 +114,12 @@
   // „Angebot anfragen“: Datei kurz im Browser (IndexedDB) ablegen, das Kontaktformular hängt sie an
   el('pr-anfrage').addEventListener('click', function () {
     if (!letzter || !dateiObj) { return; }
+    if (letzter.step) { weiterMit(new URLSearchParams({ preis: '1', datei: dateiObj.name, step: '1' })); return; }
     var a = letzter.a, p = new URLSearchParams({ preis: '1', datei: dateiObj.name, material: el('pr-material').selectedOptions[0].text, fuellung: (opt.fuellung.stufen.filter(function (s) { return s.id === a.fuellung; })[0] || {}).name || a.fuellung,
       waende: a.waende, boden: a.boden, decke: a.decke, menge: a.menge, stueck: letzter.stueck, gesamt: letzter.gesamt, mass: el('pr-mass').textContent });
+    weiterMit(p);
+  });
+  function weiterMit(p) {
     var weiter = function () { location.href = '../kontakt/index.html?' + p.toString(); };
     try {
       var rq = indexedDB.open('sz-datei', 1);
@@ -100,7 +127,7 @@
       rq.onsuccess = function () { var tx = rq.result.transaction('d', 'readwrite'); tx.objectStore('d').put(dateiObj, 'letzte'); tx.oncomplete = weiter; tx.onerror = weiter; };
       rq.onerror = weiter;
     } catch (e) { weiter(); }
-  });
+  }
 
   optionenLaden();
 })();
