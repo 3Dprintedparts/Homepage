@@ -19,7 +19,6 @@ Kontakt: kontakt@3dprintedparts.de · Tel. +49 7143 959011 · Bergstraße 5, 743
 - [FAQ](https://www.3dprintedparts.de/faq/): Anfrage und Ablauf, Kosten, 3D-Druck (Werkstoffe, Bauraum, Toleranzen, Mehrfarbdruck), 3D-Scan, Reverse Engineering, CAD-Konstruktion, Abholung
 - [Kontakt und Angebot anfragen](https://www.3dprintedparts.de/kontakt/)
 - [3D-Schriftzug-Konfigurator: 3D-gedruckte Buchstaben gestalten](https://www.3dprintedparts.de/schriftzug/)
-- [3D-Druck-Preisrechner: Richtpreis für Ihre STL-Datei](https://www.3dprintedparts.de/preisrechner/)
 - [Startseite mit Werkstoff-Übersicht und Referenzen](https://www.3dprintedparts.de/)
 
 ## Rechtliches
