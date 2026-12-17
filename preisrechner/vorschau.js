@@ -62,7 +62,7 @@
         ptr[e.pointerId] = [e.clientX, e.clientY]; var A = ptr[ids[0]], B = ptr[ids[1]], d = Math.hypot(A[0] - B[0], A[1] - B[1]);
         if (abstand) { zoom = Math.max(0.2, Math.min(3, zoom * d / abstand)); } abstand = d; neu(); return;
       }
-      yaw += (e.clientX - ptr[e.pointerId][0]) * 0.01; pit = Math.max(-1.5, Math.min(1.5, pit + (e.clientY - ptr[e.pointerId][1]) * 0.01));
+      yaw -= (e.clientX - ptr[e.pointerId][0]) * 0.01; pit = Math.max(-1.5, Math.min(1.5, pit - (e.clientY - ptr[e.pointerId][1]) * 0.01));
       ptr[e.pointerId] = [e.clientX, e.clientY]; neu();
     };
     canvas.onwheel = function (e) { e.preventDefault(); zoom = Math.max(0.2, Math.min(3, zoom * Math.exp(-e.deltaY * 0.0015))); neu(); };
