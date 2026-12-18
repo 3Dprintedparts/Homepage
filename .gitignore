@@ -7,4 +7,4 @@ konfig/kundendateien/*
 *.sqlite
 *.sqlite3
 .DS_Store
-konfig/recaptcha.php
+konfig/captcha.key

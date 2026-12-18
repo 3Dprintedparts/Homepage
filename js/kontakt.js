@@ -94,39 +94,53 @@
   umschalten();
 })();
 
-// Spam-Schutz: Google reCAPTCHA (Kontrollkästchen). Wird geladen, wenn im Cookie-Banner „Externe Inhalte“ erlaubt ist.
-// Wer abgelehnt hat, kann es hier einmalig per Knopf „Spam-Schutz laden“ erlauben. Ohne Website-Schlüssel bleibt alles aus.
+// Spam-Schutz ohne Google: Der Browser löst im Hintergrund eine kleine Rechenaufgabe (captcha.php), während das Formular
+// ausgefüllt wird. Keine Cookies, keine Daten an Dritte. Beim Absenden geht die Lösung im Feld „captcha“ mit.
 (function () {
-  var RECAPTCHA_SITEKEY = ''; // Website-Schlüssel (öffentlich) aus der reCAPTCHA-Verwaltung eintragen
-  var box = document.getElementById('recaptcha'), form = document.querySelector('form.formular');
-  if (!box || !form || !RECAPTCHA_SITEKEY) { return; }
-  var KEY = 'einwilligung-v2', geladen = false, widget = null;
-  var btn = document.getElementById('rc-laden'), feld = document.getElementById('rc-feld'), hinweis = document.getElementById('rc-hinweis');
-  function gespeichert() { try { var w = JSON.parse(localStorage.getItem(KEY)) || {}; return !!(w.recaptcha || w.extern); } catch (e) { return false; } }
-  function merken() { try { var w = JSON.parse(localStorage.getItem(KEY)) || { notwendig: true }; w.recaptcha = true; localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {} }
-  window.rcBereit = function () {
-    widget = window.grecaptcha.enterprise.render(feld, { sitekey: RECAPTCHA_SITEKEY, action: 'KONTAKT', hl: 'de' });
-    btn.hidden = true; hinweis.hidden = true; box.classList.add('rc-aktiv');
-  };
-  function laden(eigene) {
-    if (geladen) { return; }
-    geladen = true; if (eigene === true) { merken(); }
-    box.hidden = false; btn.hidden = true;
-    var sc = document.createElement('script');
-    sc.src = 'https://www.google.com/recaptcha/enterprise.js?onload=rcBereit&render=explicit&hl=de'; sc.async = true; sc.defer = true;
-    sc.onerror = function () { geladen = false; btn.hidden = false; hinweis.hidden = false; hinweis.textContent = 'Der Spam-Schutz konnte nicht geladen werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.'; };
-    document.head.appendChild(sc);
+  var form = document.querySelector('form.formular'), feld = document.getElementById('f-captcha'), status = document.getElementById('sp-status');
+  if (!form || !feld || !status) { return; }
+  var fertig = false, laeuft = false, wartet = false;
+  function zeige(t, fehler) { status.textContent = t; status.classList.toggle('sp-fehler', !!fehler); }
+  function hex(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) { s += (a[i] < 16 ? '0' : '') + a[i].toString(16); } return s; }
+  function loesen() {
+    if (laeuft || fertig) { return; }
+    if (!window.crypto || !window.crypto.subtle || !window.fetch) { zeige('Dieser Browser kann den Spam-Schutz nicht ausführen. Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.', true); return; }
+    laeuft = true; zeige('Spam-Schutz wird vorbereitet …');
+    var enc = new TextEncoder();
+    fetch('../captcha.php', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
+      var n = 0, max = c.maxnumber;
+      function runde() {
+        var pakete = [], ende = Math.min(n + 400, max + 1), start = n;
+        for (var i = start; i < ende; i++) { pakete.push(crypto.subtle.digest('SHA-256', enc.encode(c.salt + i))); }
+        return Promise.all(pakete).then(function (h) {
+          for (var j = 0; j < h.length; j++) {
+            if (hex(h[j]) === c.challenge) {
+              feld.value = btoa(JSON.stringify({ algorithm: c.algorithm, challenge: c.challenge, number: start + j, salt: c.salt, signature: c.signature }));
+              fertig = true; laeuft = false; zeige('Spam-Schutz: bestätigt ✓');
+              if (wartet) { form.requestSubmit(); }
+              return;
+            }
+          }
+          n = ende;
+          if (n > max) { throw new Error('keine Lösung'); }
+          return runde();
+        });
+      }
+      return runde();
+    }).catch(function () {
+      laeuft = false; wartet = false;
+      zeige('Der Spam-Schutz konnte nicht ausgeführt werden. Bitte laden Sie die Seite neu oder rufen Sie uns an.', true);
+    });
   }
-  btn.addEventListener('click', function () { laden(true); });
-  if (gespeichert()) { laden(); } else { box.hidden = false; }
-  // Cookie-Banner erst jetzt bestätigt: Kästchen sofort nachladen
-  document.addEventListener('einwilligung-geaendert', function () { if (gespeichert()) { laden(); } });
+  // Start, sobald jemand mit dem Formular beginnt (oder nach kurzer Zeit)
+  form.addEventListener('focusin', loesen);
+  form.addEventListener('input', loesen);
+  setTimeout(loesen, 4000);
   form.addEventListener('submit', function (e) {
-    if (widget === null || !window.grecaptcha || !window.grecaptcha.enterprise || !window.grecaptcha.enterprise.getResponse(widget)) {
-      e.preventDefault();
-      hinweis.hidden = false;
-      hinweis.textContent = widget === null ? 'Bitte laden Sie den Spam-Schutz und bestätigen Sie „Ich bin kein Roboter“, bevor Sie die Anfrage senden.' : 'Bitte bestätigen Sie „Ich bin kein Roboter“, bevor Sie die Anfrage senden.';
-      box.scrollIntoView({ block: 'center' });
-    }
+    if (fertig) { return; }
+    e.preventDefault();
+    wartet = true;
+    if (!laeuft) { loesen(); }
+    zeige('Einen Moment, der Spam-Schutz wird abgeschlossen …');
   });
 })();
