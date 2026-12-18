@@ -30,7 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /kontakt/', true,
 // Spamschutz: verstecktes Feld und zu schnelles Absenden
 if (feld('web', 100) !== '') { header('Location: /kontakt/danke/?b=1', true, 303); exit; }
 $zeit = (int) feld('t', 20);
-if ($zeit > 0 && time() - $zeit < 3) { seite('Bitte kurz warten', 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es in ein paar Sekunden erneut.', 429); }
+// Nur echte Zeitspannen zählen: geht die Uhr des Besuchers vor (negativer Wert), wird nicht gesperrt
+if ($zeit > 0 && time() - $zeit >= 0 && time() - $zeit < 3) { seite('Bitte kurz warten', 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es in ein paar Sekunden erneut.', 429); }
 
 // Begrenzung je Absender (nur ein Hash der IP-Adresse, nach einer Stunde gelöscht)
 $dir = sys_get_temp_dir() . '/3dpp_form';
