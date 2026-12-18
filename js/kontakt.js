@@ -105,7 +105,7 @@
   function gespeichert() { try { var w = JSON.parse(localStorage.getItem(KEY)) || {}; return !!(w.recaptcha || w.extern); } catch (e) { return false; } }
   function merken() { try { var w = JSON.parse(localStorage.getItem(KEY)) || { notwendig: true }; w.recaptcha = true; localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {} }
   window.rcBereit = function () {
-    widget = window.grecaptcha.render(feld, { sitekey: RECAPTCHA_SITEKEY, hl: 'de' });
+    widget = window.grecaptcha.enterprise.render(feld, { sitekey: RECAPTCHA_SITEKEY, action: 'KONTAKT', hl: 'de' });
     btn.hidden = true; hinweis.hidden = true; box.classList.add('rc-aktiv');
   };
   function laden(eigene) {
@@ -113,7 +113,7 @@
     geladen = true; if (eigene === true) { merken(); }
     box.hidden = false; btn.hidden = true;
     var sc = document.createElement('script');
-    sc.src = 'https://www.google.com/recaptcha/api.js?onload=rcBereit&render=explicit&hl=de'; sc.async = true; sc.defer = true;
+    sc.src = 'https://www.google.com/recaptcha/enterprise.js?onload=rcBereit&render=explicit&hl=de'; sc.async = true; sc.defer = true;
     sc.onerror = function () { geladen = false; btn.hidden = false; hinweis.hidden = false; hinweis.textContent = 'Der Spam-Schutz konnte nicht geladen werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.'; };
     document.head.appendChild(sc);
   }
@@ -122,7 +122,7 @@
   // Cookie-Banner erst jetzt bestätigt: Kästchen sofort nachladen
   document.addEventListener('einwilligung-geaendert', function () { if (gespeichert()) { laden(); } });
   form.addEventListener('submit', function (e) {
-    if (widget === null || !window.grecaptcha || !window.grecaptcha.getResponse(widget)) {
+    if (widget === null || !window.grecaptcha || !window.grecaptcha.enterprise || !window.grecaptcha.enterprise.getResponse(widget)) {
       e.preventDefault();
       hinweis.hidden = false;
       hinweis.textContent = widget === null ? 'Bitte laden Sie den Spam-Schutz und bestätigen Sie „Ich bin kein Roboter“, bevor Sie die Anfrage senden.' : 'Bitte bestätigen Sie „Ich bin kein Roboter“, bevor Sie die Anfrage senden.';

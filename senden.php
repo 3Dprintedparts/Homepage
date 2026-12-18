@@ -40,20 +40,35 @@ $zahl = is_file($datei) ? (int) file_get_contents($datei) : 0;
 if ($zahl >= PRO_STUNDE) { seite('Zu viele Anfragen', 'Von Ihrem Anschluss kamen in der letzten Stunde schon mehrere Anfragen. Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.', 429); }
 foreach (glob($dir . '/*') ?: [] as $alt) { if (filemtime($alt) < time() - 7200) { @unlink($alt); } }
 
-// reCAPTCHA (nur aktiv, wenn konfig/recaptcha.php mit dem geheimen Schlüssel existiert)
+// reCAPTCHA (nur aktiv, wenn konfig/recaptcha.php existiert). Zwei Wege:
+//  - Enterprise-Schlüssel (Google Cloud): 'project_id', 'api_key', 'site_key' → Prüfung über die Bewertungs-Schnittstelle
+//  - klassischer Schlüssel: 'secret' → Prüfung über siteverify
 $rcDatei = __DIR__ . '/konfig/recaptcha.php';
 if (is_file($rcDatei)) {
     $rc = require $rcDatei;
-    $geheim = is_array($rc) ? (string) ($rc['secret'] ?? '') : '';
-    if ($geheim !== '') {
+    $rc = is_array($rc) ? $rc : [];
+    $enterprise = !empty($rc['project_id']) && !empty($rc['api_key']) && !empty($rc['site_key']);
+    $klassisch = !empty($rc['secret']);
+    if ($enterprise || $klassisch) {
         $token = feld('g-recaptcha-response', 4000);
         if ($token === '') { seite('Spam-Schutz fehlt', 'Bitte bestätigen Sie im Formular „Ich bin kein Roboter“. Alternativ erreichen Sie uns per Telefon oder E-Mail.', 422); }
-        $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 6, 'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => http_build_query(['secret' => $geheim, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''])]]);
-        $antwort = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $ctx);
-        $j = $antwort !== false ? json_decode($antwort, true) : null;
-        // Nur bei ausdrücklicher Ablehnung sperren; ist Google nicht erreichbar, greifen weiter die übrigen Schutzmaßnahmen
-        if (is_array($j) && empty($j['success'])) { seite('Spam-Schutz nicht bestanden', 'Die Prüfung „Ich bin kein Roboter“ war nicht erfolgreich. Bitte laden Sie das Formular neu und versuchen Sie es erneut.', 422); }
+        if ($enterprise) {
+            $url = 'https://recaptchaenterprise.googleapis.com/v1/projects/' . rawurlencode((string) $rc['project_id']) . '/assessments?key=' . rawurlencode((string) $rc['api_key']);
+            $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 6, 'ignore_errors' => true, 'header' => "Content-Type: application/json\r\n",
+                'content' => json_encode(['event' => ['token' => $token, 'siteKey' => (string) $rc['site_key'], 'userIpAddress' => $_SERVER['REMOTE_ADDR'] ?? '']])]]);
+            $antwort = @file_get_contents($url, false, $ctx);
+            $j = $antwort !== false ? json_decode($antwort, true) : null;
+            // Nur sperren, wenn Google das Token ausdrücklich als ungültig meldet. Fehler der Schnittstelle (z. B. falscher API-Schlüssel) sperren Kunden nicht aus.
+            if (is_array($j) && isset($j['tokenProperties']['valid']) && $j['tokenProperties']['valid'] !== true) {
+                seite('Spam-Schutz nicht bestanden', 'Die Prüfung „Ich bin kein Roboter“ war nicht erfolgreich. Bitte laden Sie das Formular neu und versuchen Sie es erneut.', 422);
+            }
+        } else {
+            $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 6, 'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+                'content' => http_build_query(['secret' => (string) $rc['secret'], 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''])]]);
+            $antwort = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $ctx);
+            $j = $antwort !== false ? json_decode($antwort, true) : null;
+            if (is_array($j) && empty($j['success'])) { seite('Spam-Schutz nicht bestanden', 'Die Prüfung „Ich bin kein Roboter“ war nicht erfolgreich. Bitte laden Sie das Formular neu und versuchen Sie es erneut.', 422); }
+        }
     }
 }
 
