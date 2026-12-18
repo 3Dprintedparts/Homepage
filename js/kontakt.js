@@ -93,3 +93,36 @@
   art.addEventListener('change', umschalten);
   umschalten();
 })();
+
+// Spam-Schutz: Google reCAPTCHA (Kontrollkästchen), erst nach Klick auf „Spam-Schutz laden“. Ohne Website-Schlüssel bleibt alles aus.
+(function () {
+  var RECAPTCHA_SITEKEY = ''; // Website-Schlüssel (öffentlich) aus der reCAPTCHA-Verwaltung eintragen
+  var box = document.getElementById('recaptcha'), form = document.querySelector('form.formular');
+  if (!box || !form || !RECAPTCHA_SITEKEY) { return; }
+  var KEY = 'einwilligung-v2', geladen = false, widget = null;
+  box.hidden = false;
+  var btn = document.getElementById('rc-laden'), feld = document.getElementById('rc-feld'), hinweis = document.getElementById('rc-hinweis');
+  function gespeichert() { try { var w = JSON.parse(localStorage.getItem(KEY)) || {}; return !!w.recaptcha; } catch (e) { return false; } }
+  function merken() { try { var w = JSON.parse(localStorage.getItem(KEY)) || { notwendig: true }; w.recaptcha = true; localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {} }
+  window.rcBereit = function () {
+    widget = window.grecaptcha.render(feld, { sitekey: RECAPTCHA_SITEKEY, hl: 'de' });
+    btn.hidden = true;
+  };
+  function laden() {
+    if (geladen) { return; }
+    geladen = true; merken();
+    var sc = document.createElement('script');
+    sc.src = 'https://www.google.com/recaptcha/api.js?onload=rcBereit&render=explicit&hl=de'; sc.async = true; sc.defer = true;
+    sc.onerror = function () { geladen = false; hinweis.textContent = 'Der Spam-Schutz konnte nicht geladen werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.'; };
+    document.head.appendChild(sc);
+  }
+  btn.addEventListener('click', laden);
+  if (gespeichert()) { laden(); }
+  form.addEventListener('submit', function (e) {
+    if (widget === null || !window.grecaptcha || !window.grecaptcha.getResponse(widget)) {
+      e.preventDefault();
+      hinweis.textContent = 'Bitte laden Sie den Spam-Schutz und bestätigen Sie „Ich bin kein Roboter“, bevor Sie die Anfrage senden.';
+      box.scrollIntoView({ block: 'center' });
+    }
+  });
+})();

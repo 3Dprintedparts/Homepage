@@ -1313,3 +1313,10 @@ html[data-theme="dunkel"] .refs li { background: #b9bfc9; border: 0; border-radi
 .hero-knoepfe-sub .knopf { display: flex; align-items: center; justify-content: center; gap: .5rem; text-align: center; padding: .8rem .9rem; }
 .hero-knoepfe-sub .knopf svg { flex: none; }
 @media (max-width: 760px) { .hero-knoepfe-sub { grid-template-columns: 1fr; } }
+
+/* reCAPTCHA im Kontaktformular */
+.recaptcha { margin: 1rem 0 .4rem; padding: 1rem 1.1rem; border: 1px solid var(--linie); border-radius: 10px; background: rgba(255,255,255,.35); }
+.recaptcha .klein-text { margin: 0 0 .7rem; }
+.recaptcha .knopf { margin-top: 0; }
+#rc-feld { margin-top: .7rem; min-height: 0; }
+html[data-theme="dunkel"] .recaptcha { background: rgba(255,255,255,.04); }

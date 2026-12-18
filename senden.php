@@ -40,6 +40,23 @@ $zahl = is_file($datei) ? (int) file_get_contents($datei) : 0;
 if ($zahl >= PRO_STUNDE) { seite('Zu viele Anfragen', 'Von Ihrem Anschluss kamen in der letzten Stunde schon mehrere Anfragen. Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.', 429); }
 foreach (glob($dir . '/*') ?: [] as $alt) { if (filemtime($alt) < time() - 7200) { @unlink($alt); } }
 
+// reCAPTCHA (nur aktiv, wenn konfig/recaptcha.php mit dem geheimen Schlüssel existiert)
+$rcDatei = __DIR__ . '/konfig/recaptcha.php';
+if (is_file($rcDatei)) {
+    $rc = require $rcDatei;
+    $geheim = is_array($rc) ? (string) ($rc['secret'] ?? '') : '';
+    if ($geheim !== '') {
+        $token = feld('g-recaptcha-response', 4000);
+        if ($token === '') { seite('Spam-Schutz fehlt', 'Bitte bestätigen Sie im Formular „Ich bin kein Roboter“. Alternativ erreichen Sie uns per Telefon oder E-Mail.', 422); }
+        $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 6, 'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => http_build_query(['secret' => $geheim, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? ''])]]);
+        $antwort = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $ctx);
+        $j = $antwort !== false ? json_decode($antwort, true) : null;
+        // Nur bei ausdrücklicher Ablehnung sperren; ist Google nicht erreichbar, greifen weiter die übrigen Schutzmaßnahmen
+        if (is_array($j) && empty($j['success'])) { seite('Spam-Schutz nicht bestanden', 'Die Prüfung „Ich bin kein Roboter“ war nicht erfolgreich. Bitte laden Sie das Formular neu und versuchen Sie es erneut.', 422); }
+    }
+}
+
 $name = kopf(feld('name', 100));
 $mail = kopf(feld('email', 150));
 $tel  = kopf(feld('telefon', 40));
