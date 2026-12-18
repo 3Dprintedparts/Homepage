@@ -27,11 +27,9 @@ function kopf(string $s): string { return trim(preg_replace('/[\r\n]+/', ' ', $s
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /kontakt/', true, 303); exit; }
 
-// Spamschutz: verstecktes Feld und zu schnelles Absenden
+// Spamschutz: verstecktes Feld
 if (feld('web', 100) !== '') { header('Location: /kontakt/danke/?b=1', true, 303); exit; }
-$zeit = (int) feld('t', 20);
-// Nur echte Zeitspannen zählen: geht die Uhr des Besuchers vor (negativer Wert), wird nicht gesperrt
-if ($zeit > 0 && time() - $zeit >= 0 && time() - $zeit < 3) { seite('Bitte kurz warten', 'Das Formular wurde zu schnell abgeschickt. Bitte versuchen Sie es in ein paar Sekunden erneut.', 429); }
+// (Die frühere Zeitprüfung über die Uhr des Besuchers entfällt: Die Rechenaufgabe von captcha.php übernimmt diese Aufgabe.)
 
 // Begrenzung je Absender (nur ein Hash der IP-Adresse, nach einer Stunde gelöscht)
 $dir = sys_get_temp_dir() . '/3dpp_form';
